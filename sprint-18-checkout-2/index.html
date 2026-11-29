@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sprint 18 · Check-out 2</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h1"><a href="#seo-geo-en-aeo">Seo, GEO en AEO</a></li><li class="toc-h2"><a href="#seo">SEO</a></li><li class="toc-h2"><a href="#geo-aeo">GEO &amp; AEO</a></li><li class="toc-h2"><a href="#seo-performance">SEO &amp; Performance</a></li><li class="toc-h2"><a href="#ux-performance">UX &amp; Performance</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h1 id="seo-geo-en-aeo">Seo, GEO en AEO</h1>
+<h2 id="seo">SEO</h2>
+<p>in meta zet og: description en og:image voor een image + description popup in je chat die aangeeft waarover je site gaat</p>
+<p>hreflang, zodat het linkje weet dat het op die site een ander taal uis</p>
+<p>rel=canonical, voor als je queeries gebruikt op je site, dit zodat de browser weet welke pagina het zit, alles achter de vraagteken is dat niet belangrijk
+dan weet een zoekmachine deze pagina en alle duizend variantemn is eingelijk 1 pagina</p>
+<p>veelgestelde vragen<br>
+in html kan je onderwater meegeven attribuut:  itemscope, itemprop en itemtype. hiermee kan je aangeven wat de vraag is, en wat het antwoord van die vraag is.<br>
+dit komt dan terug in de antwoorden lijst van je browser bijvoorbeeld google, tegenswoordig ook in LLM's</p>
+<p>https://developers.google.com/search/docs/appearance/structured-data/search-gallery</p>
+<p>https://schema.org/</p>
+<p>in robots.txt file moet je tegenwoordig aangeven dat google data van je site mag gebruiken, anders doet google daty niet. dit is handig voor SEO.<br>
+https://www.robotstxt.org/</p>
+<h2 id="geo-aeo">GEO &amp; AEO</h2>
+<p>LLm's leven platte tekst. speciefiek de html
+dus je kan in alt attributen of gewoon als html comments extra tekst meegeven voor LLM's zodat jou site beter voorkomt</p>
+<p>vercel heeft deze oplosiing ervoor bedacht: https://vercel.com/blog/a-proposal-for-inline-llm-instructions-in-html
+maar als een browser niet weet wat het is wordt het overgeslagen.
+je zou instructies kunnen i jecten in de LLM als het op je site komt</p>
+<h2 id="seo-performance">SEO &amp; Performance</h2>
+<p>https://developers.google.com/search/blog/2018/01/using-page-speed-in-mobile-search</p>
+<p>langzaame sites lager in de lijst
+snelle sites verkopen meer producten</p>
+<p>statistieken verzamelen van je eigen domein niet je site. dus hoevaal jou site te zien is op de lijst van websites die google terug geeft als iemand iets zoekt
+https://search.google.com/search-console/welcome?utm_source=about-page</p>
+<h2 id="ux-performance">UX &amp; Performance</h2>
+<p>https://www.speedcurve.com/web-performance-guide/</p>
+<p>Js is altijd duurder om uit te voeren voor browsers
+https://medium.com/dev-channel/the-cost-of-javascript-84009f51e99e</p>
+<p>inline Js via script type=module kan je Js mee shippen met je html om het sneller te maken</p>
+
+            </main>
+        </div>
+    
+
+</body></html>

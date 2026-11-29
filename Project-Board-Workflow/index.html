@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Project Board Workflow</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h1"><a href="#project-board-workflow">Project Board Workflow</a></li><li class="toc-h2"><a href="#table-of-contents">Table of Contents</a></li><li class="toc-h2"><a href="#setting-up-the-project-board">Setting up the project board</a></li><li class="toc-h2"><a href="#columns">Columns</a></li><li class="toc-h2"><a href="#issues-project-board-fields">Issues – Project Board Fields</a></li><li class="toc-h3"><a href="#customizing-these-fields">Customizing These Fields</a></li><li class="toc-h3"><a href="#visible-fields">Visible Fields</a></li><li class="toc-h3"><a href="#labels">Labels</a></li><li class="toc-h3"><a href="#type">Type</a></li><li class="toc-h3"><a href="#issue-templates">Issue Templates</a></li><li class="toc-h2"><a href="#branches">Branches</a></li><li class="toc-h3"><a href="#pull-request-template">Pull Request Template</a></li><li class="toc-h2"><a href="#charts">Charts</a></li><li class="toc-h2"><a href="#automations">Automations</a></li><li class="toc-h3"><a href="#editing-default-workflows">Editing Default Workflows</a></li><li class="toc-h4"><a href="#auto-add-to-project">Auto add to project</a></li><li class="toc-h4"><a href="#item-added-to-project">Item added to project</a></li><li class="toc-h4"><a href="#pull-request-linked-to-issue">Pull request linked to issue</a></li><li class="toc-h2"><a href="#links">Links</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h1 id="project-board-workflow">Project Board Workflow</h1>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#setting-up-the-project-board">Setting up the project board</a></li>
+<li><a href="#columns">Columns</a></li>
+<li><a href="#issues--project-board-fields">Issues – Project Board Fields</a>
+<ul>
+<li><a href="#customizing-these-fields">Customizing These Fields</a></li>
+<li><a href="#visible-fields">Visible Fields</a></li>
+<li><a href="#labels">Labels</a></li>
+<li><a href="#type">Type</a></li>
+<li><a href="#issue-templates">Issue Templates</a></li>
+</ul>
+</li>
+<li><a href="#Branches">Branches</a>
+<ul>
+<li><a href="#pull-request-template">Pull Request Template</a></li>
+</ul>
+</li>
+<li><a href="#charts">Charts</a></li>
+<li><a href="#automations">Automations</a></li>
+</ul>
+<hr>
+<h2 id="setting-up-the-project-board">Setting up the project board</h2>
+<p>In the repository, go to Projects and click the green <code>+ New project</code> button.<br>
+Here, select <code>Team planning</code>, the first option.</p>
+<!-- <img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/77bd2a70-e21b-4ec5-bee1-2cb1d42266ce" /> -->  
+<p>And  then I enable <code>Bulk import items</code>, which ensures that issues created in the repository’s Issues tab are automatically added to the project board.</p>
+<!-- <img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/f4475714-76c5-4ebf-bb83-74910fdf50d2" /> -->
+<hr>
+<h2 id="columns">Columns</h2>
+<p>After creating the project board, I find it useful to immediately set up all columns and adjust their descriptions.</p>
+<ul>
+<li><code>Epic</code>: A larger feature made up of several related user stories.</li>
+<li><code>Backlog</code>: User stories, tasks, and bugs that are planned but not yet selected for a sprint.</li>
+<li><code>Todo</code>: Items selected for the current sprint and ready to be worked on.</li>
+<li><code>In progress</code>: Work that is currently being actively developed.</li>
+<li><code>Review</code>: Completed work awaiting review, testing, or approval.</li>
+<li><code>Done</code>: Work that meets the Definition of Done.</li>
+</ul>
+<hr>
+<h2 id="issues-project-board-fields">Issues – Project Board Fields</h2>
+<p>In each issue, you can find several fields on the right-hand side. These fields are also reflected in the project board.<br>
+<img width="300" height="350" alt="image" src="https://github.com/user-attachments/assets/c2e96360-e139-4b6f-964a-59b85a6a5606"></p>
+<ul>
+<li><code>Priority</code>: Used to apply the MoSCoW method (Must, Should, Could, Won’t) to indicate the importance of an issue.</li>
+<li><code>Size</code>: Indicates how complex you think the work is, estimated using Planning Poker with a Fibonacci scale.</li>
+<li><code>Estimate</code>: The expected time needed to complete the issue (I use hours). The total of all estimates is visible per column.</li>
+<li><code>Iteration</code>: Used to assign issues to sprints. Filtering by iteration shows all work completed within a specific sprint.</li>
+<li><code>start date</code> and <code>target date</code>: Used to set deadlines. Especially useful when reviewing or planning work in the roadmap.</li>
+</ul>
+<h3 id="customizing-these-fields">Customizing These Fields</h3>
+<p>In the top-right corner, click the <code>three dots</code> and then <code>Settings</code>.<br>
+<img width="800" height="100" alt="image" src="https://github.com/user-attachments/assets/2e52b87a-e42d-4174-8195-2f0a684fc576"></p>
+<ul>
+<li><code>status</code>: These represent the columns we created earlier on the project board.</li>
+<li><code>sub-issues progress</code>: I find this field distracting, so I disable it. <em><strong>I will show how to do this later.</strong></em></li>
+<li><code>priority</code>: Here I define my MoSCoW fields, based on sprints, each with a short description</li>
+<li><code>size</code>: Here I create values based on the Fibonacci sequence, used for Planning Poker estimates.</li>
+<li><code>estimate</code>: I only adjust the name by adding <code>in hours</code> to make the meaning clearer.</li>
+<li><code>itteration</code>: Used for sprints. I prefer two-week sprints, so I leave this setting unchanged.</li>
+<li><code>start date</code> and <code>target date</code>: I also leave these fields as they are.</li>
+</ul>
+<h3 id="visible-fields">Visible Fields</h3>
+<p>In the project board, you can see which fields are selected for that issues. I find the default layout unclear, so I customize it via <code>View → Fields</code>:<br>
+<img width="800" height="700" alt="image" src="https://github.com/user-attachments/assets/3c13a723-f9e5-4c9a-9c94-bb62bbf06e7c"></p>
+<p>The fields I keep visible are:</p>
+<ul>
+<li>Priority</li>
+<li>Size</li>
+<li>Estimate</li>
+<li>Labels</li>
+<li>Parent issue</li>
+<li>Assignees</li>
+</ul>
+<p>The order of these fields determines how they appear in the issue view. (drag and drop to youyr preference)</p>
+<h3 id="labels">Labels</h3>
+<p>How to create or modify labels:<br>
+<code>open an issue</code> → <code>click the settings icon next to Labels</code> → <code>Then click Edit labels at the bottom</code><br>
+By default, a bug label already exists, so I do not change anything here.</p>
+<p>I usually do not work with labels. With labels, you can add multiple values to a single issue, such as multiple MoSCoW priorities or multiple sizes.<br>
+In the fields that we adjusted earlier, only one option can be selected by default. Selecting multiple options is not possible, and when you change the value, it is updated rather than added.</p>
+<h3 id="type">Type</h3>
+<p>In my FDND agency project from semester 3, there was a field called Type.<br>
+This field was used to indicate what kind of issue it was, for example an epic, feature, or task.<br>
+It is similar to labels, but only one option can be selected.<br>
+The Type field does not exist by default in GitHub Projects, you need to create it yourself.</p>
+<p>In Project settings (the three dots in the top right corner of the project board → Settings),<br>
+you can create custom fields by clicking the <code>+</code> button.<br>
+<img width="515" height="393" alt="image" src="https://github.com/user-attachments/assets/8c2c4ac4-07a0-46a2-8636-a7a8f2df6d0c"></p>
+<p>I named the field <code>Type</code>,<br>
+set the field type to <code>Single select</code>,<br>
+and created the following options:</p>
+<ul>
+<li><code>EPIC</code></li>
+<li><code>USER-STORY</code></li>
+<li><code>FEATURE</code></li>
+<li><code>TASK</code></li>
+<li><code>BUG</code></li>
+<li><code>FEEDBACK</code></li>
+<li><code>DOCUMENTATION</code>
+I use uppercase names so they are easier to distinguish visually on the project board.</li>
+</ul>
+<h3 id="issue-templates">Issue Templates</h3>
+<p>To ensure that issues are written clearly and consistently, you can create issue templates that help guide users when creating an issue.<br>
+In your repository settings, under Issues:<br>
+<img width="800" height="60" alt="image" src="https://github.com/user-attachments/assets/0e847782-e219-42dc-9744-12510bf8b3aa"><br>
+<img width="800" height="275" alt="image" src="https://github.com/user-attachments/assets/5155a632-4475-4e80-9089-ba544b5a459a"><br>
+GitHub provides default templates, but you can also create custom templates tailored to your project.</p>
+<p>You can also create a <code>.github/ISSUE_TEMPLATE</code> folder in the root of your project and write all your issue templates there.<br>
+After that, you can push them to GitHub.</p>
+<p>After creating the issue templates, GitHub automatically shows all available issue template options when you create a new issue. You can then select the appropriate template and fill in the required information.</p>
+<hr>
+<h2 id="branches">Branches</h2>
+<p>When creating a branch, I prefer to start from the issue.<br>
+In the right hand column of the issue, you can find the option to <code>create a branch</code>, which is then automatically linked to that issue.<br>
+This also ensures a consistent branch naming convention by including the <code>issue number</code> and <code>issue title</code><br>
+<img width="460" height="141" alt="image" src="https://github.com/user-attachments/assets/4a4ef9a0-8d92-4015-81d4-a8e4ea0c3019"></p>
+<p>You can click <code>Create branch</code> and follow the steps in the popup to create a new branch.<br>
+By selecting <code>Checkout locally</code>, GitHub provides the terminal commands that you can copy and paste into the terminal of your project directory.<br>
+You can also use <code>GitHub Desktop</code>. Both options are convenient because the branch is created for you and you are automatically switched to that branch.</p>
+<h3 id="pull-request-template">Pull Request Template</h3>
+<p>In the <code>.github/</code> folder, you can also create pull request templates.<br>
+The file must be named <code>PULL_REQUEST_TEMPLATE.md</code><br>
+Just like with issues, the contents of this template are automatically shown when a pull request is created.</p>
+<hr>
+<h2 id="charts">Charts</h2>
+<p>When you click <code>Insights</code> in the top-right corner of the project board, you can access the charts view.</p>
+<!-- <img width="800" height="100" alt="image" src="https://github.com/user-attachments/assets/7e1f8c9a-0492-43c9-af33-3faa495e7eff" /> -->
+<p>Some charts, such as the burn-up chart, are available by default, but you can also create custom charts.<br>
+What’s important when creating charts is that they use the fields we just created and customized, as these fields determine what data can be visualized.</p>
+<p>I don’t have enough "data" in my project board to experiment with this. I’ll come back to it after a few sprints.</p>
+<hr>
+<h2 id="automations">Automations</h2>
+<p>With workflows, you can configure what your project board does automatically:<br>
+<img width="800" height="100" alt="image" src="https://github.com/user-attachments/assets/2e52b87a-e42d-4174-8195-2f0a684fc576"></p>
+<h3 id="editing-default-workflows">Editing Default Workflows</h3>
+<h4 id="auto-add-to-project">Auto add to project</h4>
+<p>By default, only open issues are added to the project board: <code>is:issue is:open</code><br>
+By adding pull requests to the filter, PRs will also be added to the project board: <code>is:issue,pr is:open</code></p>
+<h4 id="item-added-to-project">Item added to project</h4>
+<p>Issues and pull requests are now added to the project board, but by default they are placed in a <strong>New</strong> column with the status <code>No status</code>.</p>
+<p>In the workflow <code>Item added to project</code>, you can change this behavior.<br>
+If you change the <code>Set value</code> field to <code>Backlog</code>, newly created issues and PRs will automatically be placed in the Backlog instead of ending up in a <code>No status</code> column on the project board.</p>
+<h4 id="pull-request-linked-to-issue">Pull request linked to issue</h4>
+<p>I was stuck on this for quite a while.</p>
+<p>I wanted pull requests to be automatically moved to the <code>Review</code> column, but all the examples I found online used either
+<a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/automating-projects-using-actions">GitHub Actions</a>
+or additional / <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically#duplicating-the-auto-add-workflow">duplicate workflows</a>.</p>
+<p>However, on the free GitHub plan there is a limited number of workflows available, so I couldn’t use those options.</p>
+<p>I then took another look at the default workflows and noticed that I wasn’t really using <code>Auto close issue</code>.
+That workflow automatically closes an issue when it is <code>dragged to the Done column</code>.
+I don’t use this flow, I always close issues manually from the issue page instead of dragging them to Done.</p>
+<p>So I thought: I’ve disabled a workflow, which means I should now be able to create a duplicate one.
+Unfortunately, that’s not how it works.</p>
+<p>After that, I noticed the <code>Pull request linked to issue</code> workflow.
+When you create a PR from an issue using <code>Create a branch</code>, this workflow allows you to move the issue to a different column when the PR is created.</p>
+<p>In this workflow, I changed the <code>Set value</code> to <code>Review</code>.
+Now, the <strong>issue</strong> is automatically moved to the <strong>Review</strong> column as soon as a PR is created, without using GitHub Actions.</p>
+<p>Note: this only moves the <code>issue</code>, not the PR itself. The <code>PR</code> will still remain in the <code>Backlog</code>.<br>
+Which is not what I originally wanted, but good enough.
+Also, the issue stays in its current column until you create a PR for the branch, which is ideal because it allows the issue to remain in <code>In Progress</code> while you’re still working on the branch.</p>
+<p>If you didn’t create the PR from the issue, you can still link it afterward by adding the PR to the issue manually:<br>
+<img width="425" height="116" src="https://github.com/user-attachments/assets/58a8f145-7668-48fc-8321-e7feb0947d8a"></p>
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://dev.to/jorenrui/a-look-into-how-i-manage-my-personal-projects-my-git-github-workflow-1e7h#project-boards">project setup blog by Joeylene</a></li>
+<li><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically">github workflows</a></li>
+<li><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/automating-projects-using-actions">PR to review column with github actions</a></li>
+</ul>
+
+            </main>
+        </div>
+    
+
+</body></html>

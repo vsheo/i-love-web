@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SvelteKit Remote Functions</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h1"><a href="#sveltekit-remote-functions">SvelteKit Remote Functions</a></li><li class="toc-h2"><a href="#what-are-remote-functions">What are Remote Functions?</a></li><li class="toc-h2"><a href="#which-type-of-remote-function-is-used-and-why">Which Type of Remote Function Is Used (and Why)</a></li><li class="toc-h3"><a href="#remote-function-form">Remote Function - Form</a></li><li class="toc-h2"><a href="#what-you-need-to-use-remote-functions">What You Need to Use Remote Functions</a></li><li class="toc-h3"><a href="#my-data-structure-choice">My data structure choice</a></li><li class="toc-h2"><a href="#what-i-did-wrong">What I did wrong</a></li><li class="toc-h2"><a href="#final-notes">Final Notes</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h1 id="sveltekit-remote-functions">SvelteKit Remote Functions</h1>
+<blockquote>
+<p>This blog post focuses on using <strong>form-based remote functions in SvelteKit</strong> to handle server-side filtering in a component-based architecture. It explains <em>why</em> this approach was chosen, <em>how</em> data flows between the server and components, and <em>which pitfalls to avoid</em>.<br>
+To keep the post concise, it does not include code examples. Instead, a <strong><a href="https://github.com/vsheo/SvelteKit-Remote-Functions">GitHub repository</a></strong> with a fully working form-based remote function and inline comments is provided for reference.<br>
+<a href="https://sveltekit-remote-functions.netlify.app/form-filter">live link</a></p>
+</blockquote>
+<p><em><strong>Files in the Repository</strong></em><br>
+The following files and directories are needed for this project:</p>
+<ul>
+<li><strong>Remote functions:</strong> <a href="https://github.com/vsheo/SvelteKit-Remote-Functions/blob/main/src/lib/remote/filter.remote.ts"><code>src/lib/remote/</code></a></li>
+<li><strong>Server data:</strong> <a href="https://github.com/vsheo/SvelteKit-Remote-Functions/blob/main/src/lib/server/images.js"><code>src/lib/server/</code></a></li>
+<li><strong>Reusable components:</strong> <a href="https://github.com/vsheo/SvelteKit-Remote-Functions/tree/main/src/lib/components"><code>src/lib/components/</code></a></li>
+<li><strong>Filter page - +layout.server.js:</strong> <a href="https://github.com/vsheo/SvelteKit-Remote-Functions/blob/main/src/routes/(form-filter)/form-filter/%2Blayout.server.js"><code>src/routes/(form-filter)/form-filter/+layout.server.ts</code></a></li>
+<li><strong>Filter page - +page.svelte:</strong> <a href="https://github.com/vsheo/SvelteKit-Remote-Functions/blob/main/src/routes/(form-filter)/form-filter/%2Bpage.svelte"><code>src/routes/(form-filter)/form-filter/+page.svelte</code></a></li>
+<li><strong>Remote functions configuration:</strong> Remote functions are enabled in <a href="https://github.com/vsheo/SvelteKit-Remote-Functions/blob/main/svelte.config.js"><code>svelte.config.js</code></a></li>
+</ul>
+<p><em>You can change the directory to your preference as long as it is inside lib. I chose this structure because I plan to experiment with additional remote functions here as well</em></p>
+<h2 id="what-are-remote-functions">What are Remote Functions?</h2>
+<p><a href="https://svelte.dev/docs/kit/remote-functions">Remote functions</a> are a tool for type-safe communication between client and server. They can be called anywhere in your app, but always run on the server, meaning they can safely access server-only modules containing things like environment variables and database clients.</p>
+<p>Combined with Svelte’s experimental support for await, it allows you to load and manipulate data directly inside your components.</p>
+<p>In practice, this means you write server logic once, and components can call that logic directly</p>
+<h2 id="which-type-of-remote-function-is-used-and-why">Which Type of Remote Function Is Used (and Why)</h2>
+<p>SvelteKit remote functions come in <strong>four official flavours</strong>: <strong>query</strong>, <strong>form</strong>, <strong>command</strong>, and <strong>prerender</strong>. Each one is designed for a different kind of client–server interaction.<br>
+This blog is about using the form.</p>
+<h3 id="remote-function-form">Remote Function - Form</h3>
+<p><code>form</code> is the right choice when you want to submit data from an HTML <code>&lt;form&gt;</code>.</p>
+<p><strong>What it’s good at</strong></p>
+<ul>
+<li>Handling <code>&lt;form&gt;</code> submissions</li>
+<li>Validating submitted <code>FormData</code> on the server</li>
+<li>Writing your own JavaScript logic to process the form request</li>
+<li>Returning results back to a component</li>
+</ul>
+<p>In <a href="https://designingforrecognition.dev.fdnd.nl/">this project</a>, I initially got the filtering working <strong>without</strong> remote functions. The checkboxes submitted correctly (the URL got updated with the filter request), but after applying filters I only saw the updated results <strong>after a full page reload</strong>. I’m not entirely sure why it behaved this way in my setup.</p>
+<p>Instead of forcing a manual refresh, I followed my teachers’ advice and explored whether <strong>remote functions</strong> could solve it in a cleaner way.</p>
+<p>That turned out to be a great fit, because the project was structured around components:</p>
+<ul>
+<li>a <strong>Filter component</strong> (where the user selects options)</li>
+<li>a <strong>results component</strong> (where the filtered projects are displayed)</li>
+</ul>
+<p>With a remote function, I can:</p>
+<ul>
+<li>call the remote function from the <strong>Filter component</strong> to submit the form and apply the filters <strong>server-side</strong>, updating the project list on the server</li>
+<li>use the <strong>same</strong> remote function in the <strong>ProjectCardContainer</strong> to read the updated filtered list and render it</li>
+</ul>
+<p>Because both components use the same remote function, the filtering logic stays remains on the server and does not depend on +page.svelte.<br>
+This meansthat when the remote function is called:</p>
+<ul>
+<li>the filtered data is not first returned to the Filter component and does not have to go through +page.svelte to reach the results component.</li>
+<li>Instead, each component communicates directly with the server through the same remote function.</li>
+<li>The Filter component submits the filter values, while the ProjectCardContainer independently requests the filtered project list.</li>
+</ul>
+<h2 id="what-you-need-to-use-remote-functions">What You Need to Use Remote Functions</h2>
+<p>To implement this setup, you need:</p>
+<ul>
+<li><strong>SvelteKit</strong> with support for remote functions<br>
+Remote functions are experimental and must be explicitly enabled in your <code>svelte.config.js</code>.</li>
+<li><strong>data</strong><br>
+Data that is fetched and will later be used for filtering.</li>
+<li>A <strong>remote function file</strong><br>
+This file must follow the naming convention<br>
+<code>your-function.remote.ts</code> or <code>your-function.remote.js</code>.</li>
+<li><strong>Valibot</strong>
+Valibot ensures that only trusted and well-structured data reaches your server and helps protect against malicious input.</li>
+<li>Components that:
+<ul>
+<li>submit data via a form</li>
+<li>showcase the returned result from the remote function</li>
+</ul>
+</li>
+</ul>
+<h3 id="my-data-structure-choice">My data structure choice</h3>
+<p>I placed the data fetching logic in a shared location so it can be used by both <code>layout.server.js</code> and the <code>remote function</code><br>
+<em>While writing this, I realized I could also have written a separate fetch directly inside the remote function, but this makes the fetch reusable.</em></p>
+<ul>
+<li>In <code>src/lib/server/projectData.js</code>, I defined a function that fetches the full projects dataset.</li>
+<li>When the page loads, this function is called from <code>layout.server.js</code>. From there, the complete project list is passed down to the result component as initial data.
+<ul>
+<li>after the page is loaded the fetch inside the layout.server.js is not called again</li>
+</ul>
+</li>
+<li>In the remote function, I call the same data-fetching function again to retrieve projects.</li>
+<li>This fetch is executed on every filter submit so the filtering logic always works with the most up-to-date data.</li>
+</ul>
+<h2 id="what-i-did-wrong">What I did wrong</h2>
+<p>At the time I was working on this, there were very few practical examples available onlinefor my specific case.<br>
+<em>There were, however, many examples of login implementations</em></p>
+<p>Reading the documentation was difficult for me, and the lack of concrete examples made it hard to understand the concepts at first. I read the Svelte documentation multiple times, but I still did not fully understand how remote functions were meant to work.</p>
+<p>These are the things I did not understand at first or did incorrectly:</p>
+<ul>
+<li>I initially tried to write remote function logic inside <code>page.server.js</code> and <code>layout.server.js</code>.
+<ul>
+<li>This does not work: remote functions must be defined in a separate file named <code>*.remote.ts</code>.</li>
+</ul>
+</li>
+<li>I tried to directly adapt the filtering code I already had into a remote function.
+<ul>
+<li>I eventually had to take a step back and start from scratch in a clean project.</li>
+</ul>
+</li>
+<li>After many attempts, I still could not get it working.
+<ul>
+<li>I then copied the example from the Svelte documentation, and that version did work.</li>
+<li>I had previously removed <a href="https://svelte.dev/docs/kit/remote-functions#form">imports</a> I thought I did not need (such as <code>import { form } from '$app/server';</code>).</li>
+<li>While some imports were indeed unnecessary for my case, removing others caused the example to break.</li>
+</ul>
+</li>
+<li>From there, I started making small changes, removing or modifying one line at a time to understand what each part did.</li>
+<li>I initially tried to access data fetched in <code>+layout.server.js</code>, but later realized that this data is sent to the client, so remote functions cannot access it</li>
+<li>I later realized that the HTML structure of the form must be written in a specific way for form based remote functions.
+<ul>
+<li>You need to let SvelteKit generate the attributes on the <code>&lt;form&gt;</code> and <code>&lt;input&gt;</code> elements.</li>
+<li>I initially assumed that a standard <code>action</code> attribute on the form would be sufficient, but this does not work with form based remote functions. You need something like <a href="https://svelte.dev/docs/kit/remote-functions#form-Fields">this</a></li>
+</ul>
+</li>
+<li>Lastly, I skipped a lot of SvelteKit concepts I actually needed, such as <strong>runes</strong>. Even after my remote function worked, I still had to figure out how to display the updated results in the browser.
+<ul>
+<li>For this, I needed runes (<code>$effect</code>, <code>$state</code>, and <code>$derived</code>) to ensure the results reactively update whenever the remote function is called.</li>
+</ul>
+</li>
+</ul>
+<h2 id="final-notes">Final Notes</h2>
+<p>While the learning curve was steeper than expected, once I understood the missing pieces, the purpose of remote functions became much clearer. At first, I did not see how they were helpful or better than other approaches.</p>
+<p>That changed after discussing it with a teacher, who pointed out that remote functions can be called directly from components, allowing those components to work independently from each other.</p>
+<p>In my first working version, I called the remote function from the Filter component and then passed the filtered list through <code>+page.svelte</code> to the results component. Using a shared remote function instead removed that dependency and resulted in a cleaner, more component-focused architecture.</p>
+
+            </main>
+        </div>
+    
+
+</body></html>

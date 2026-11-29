@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sprint 19 · Cyber security · Netwerken deel 4</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h1"><a href="#packet-tracer-routing-geavanceerde-router-configuratie-samenvatting">Packet Tracer Routing &amp; Geavanceerde Router Configuratie - Samenvatting</a></li><li class="toc-h2"><a href="#1-routing-overzicht">1. Routing Overzicht</a></li><li class="toc-h3"><a href="#routingproces">Routingproces</a></li><li class="toc-h2"><a href="#2-manieren-van-routing-table-vullen">2. Manieren van Routing Table vullen</a></li><li class="toc-h3"><a href="#2-1-static-routing">2.1 Static Routing</a></li><li class="toc-h3"><a href="#2-2-dynamische-routing-protocollen">2.2 Dynamische Routing protocollen</a></li><li class="toc-h2"><a href="#3-ip-adressering-subnetting">3. IP-adressering &amp; Subnetting</a></li><li class="toc-h3"><a href="#classfull-vs-classless">Classfull vs Classless</a></li><li class="toc-h2"><a href="#4-routing-protocollen">4. Routing Protocollen</a></li><li class="toc-h3"><a href="#4-1-rip-rip-v2">4.1 RIP / RIP v2</a></li><li class="toc-h3"><a href="#4-2-ospf">4.2 OSPF</a></li><li class="toc-h3"><a href="#4-3-eigrp">4.3 EIGRP</a></li><li class="toc-h2"><a href="#5-ipv6-routing">5. IPv6 Routing</a></li><li class="toc-h3"><a href="#5-1-verschillen-ipv4-vs-ipv6">5.1 Verschillen IPv4 vs IPv6</a></li><li class="toc-h3"><a href="#5-2-ipv6-configuratie">5.2 IPv6 Configuratie</a></li><li class="toc-h3"><a href="#5-3-ipv6-dynamische-protocollen">5.3 IPv6 Dynamische protocollen</a></li><li class="toc-h4"><a href="#ripng-ipv6">RIPNG (IPv6)</a></li><li class="toc-h4"><a href="#ospfv3-ipv6">OSPFv3 (IPv6)</a></li><li class="toc-h4"><a href="#eigrp-for-ipv6">EIGRP for IPv6</a></li><li class="toc-h2"><a href="#6-praktische-tips">6. Praktische Tips</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h1 id="packet-tracer-routing-geavanceerde-router-configuratie-samenvatting">Packet Tracer Routing &amp; Geavanceerde Router Configuratie - Samenvatting</h1>
+<hr>
+<h2 id="1-routing-overzicht">1. Routing Overzicht</h2>
+<p>Routing is complex en heeft impact op grote delen van de infrastructuur. Dit deel gaat over:</p>
+<ul>
+<li>Configureren van routing-protocollen</li>
+<li>Verbinden van verschillende netwerken</li>
+<li>Beveiliging en internetconnectiviteit komen later</li>
+</ul>
+<h3 id="routingproces">Routingproces</h3>
+<ol>
+<li>PC0 (192.168.1.2) wil een bericht sturen naar PC1 (192.168.3.2). Omdat het buiten zijn netwerk valt, stuurt hij het naar zijn gateway (192.168.1.1).</li>
+<li>R1 ontvangt het pakket en kijkt in de routing-table. Stuurt het door naar next-hop (192.168.2.2, R2).</li>
+<li>R2 ontvangt het pakket en stuurt het direct naar PC1 via zijn FastEthernet-poort.</li>
+<li>PC1 ontvangt het pakket.</li>
+</ol>
+<p><strong>Tracert</strong> laat zien hoeveel hops een bericht aflegt. Alternatieve paden kunnen worden ingesteld door routing-tables anders te vullen.</p>
+<hr>
+<h2 id="2-manieren-van-routing-table-vullen">2. Manieren van Routing Table vullen</h2>
+<h3 id="2-1-static-routing">2.1 Static Routing</h3>
+<ul>
+<li>Handmatig routes instellen: <code>ip route &lt;network-id&gt; &lt;subnet-mask&gt; &lt;next-hop-ip&gt;</code></li>
+<li>Geschikt voor kleine netwerken, tijdrovend bij veel routers</li>
+</ul>
+<h3 id="2-2-dynamische-routing-protocollen">2.2 Dynamische Routing protocollen</h3>
+<p><strong>Categorieën:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Voorbeelden</th>
+<th>Werking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance Vector</td>
+<td>RIP, RIP v2</td>
+<td>Beste pad op basis van aantal hops</td>
+</tr>
+<tr>
+<td>Link-State</td>
+<td>OSPF</td>
+<td>Berekening op basis van kosten (cost), selecteert pad met laagste cost</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>EIGRP</td>
+<td>Combinatie van beide; snel detecteren netwerkveranderingen, minder CPU-intensief</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="3-ip-adressering-subnetting">3. IP-adressering &amp; Subnetting</h2>
+<h3 id="classfull-vs-classless">Classfull vs Classless</h3>
+<ul>
+<li>Classfull: inefficiënt, grote broadcastomgevingen</li>
+<li>Classless (CIDR/VLSM): flexibel, efficiënter gebruik van IP-adressen</li>
+</ul>
+<p><strong>Voorbeeld subnetting:</strong></p>
+<ul>
+<li>Nodig: 4 bruikbare IP's per subnet, 6 subnets</li>
+<li>Formule: <code>Aantal hosts + 2 = 2^N</code> → 4 + 2 = 6 → 2^3 = 8</li>
+<li>Subnetmask: 255.255.255.248 (/29)</li>
+<li>Magic number: 256 - 248 = 8 → netwerk-ID's: 0, 8, 16, 24, 32, 40, 48</li>
+</ul>
+<p><strong>Subnettabel:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Netwerk</th>
+<th>Netwerk-ID</th>
+<th>Start IP</th>
+<th>Eind IP</th>
+<th>Broadcast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>192.168.1.0</td>
+<td>192.168.1.1</td>
+<td>192.168.1.6</td>
+<td>192.168.1.7</td>
+</tr>
+<tr>
+<td>2</td>
+<td>192.168.1.8</td>
+<td>192.168.1.9</td>
+<td>192.168.1.14</td>
+<td>192.168.1.15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>192.168.1.16</td>
+<td>192.168.1.17</td>
+<td>192.168.1.22</td>
+<td>192.168.1.23</td>
+</tr>
+<tr>
+<td>4</td>
+<td>192.168.1.24</td>
+<td>192.168.1.25</td>
+<td>192.168.1.30</td>
+<td>192.168.1.31</td>
+</tr>
+<tr>
+<td>5</td>
+<td>192.168.1.32</td>
+<td>192.168.1.33</td>
+<td>192.168.1.38</td>
+<td>192.168.1.39</td>
+</tr>
+<tr>
+<td>6</td>
+<td>192.168.1.40</td>
+<td>192.168.1.41</td>
+<td>192.168.1.46</td>
+<td>192.168.1.47</td>
+</tr>
+<tr>
+<td>7</td>
+<td>192.168.1.48</td>
+<td>192.168.1.49</td>
+<td>192.168.1.54</td>
+<td>192.168.1.55</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="4-routing-protocollen">4. Routing Protocollen</h2>
+<h3 id="4-1-rip-rip-v2">4.1 RIP / RIP v2</h3>
+<ul>
+<li>
+<p>RIP v1: classful, broadcast updates</p>
+</li>
+<li>
+<p>RIP v2: ondersteunt subnetten, multicast updates</p>
+</li>
+<li>
+<p>RIPNG: IPv6</p>
+</li>
+<li>
+<p>Configuratie voorbeeld R0:
+Router Rip
+Network 192.168.1.0
+Network 192.168.2.0
+Version 2</p>
+</li>
+<li>
+<p>Show: <code>show ip route</code></p>
+</li>
+<li>
+<p>Administrative Distance (AD): belangrijk bij meerdere protocollen</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>AD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct verbonden</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Static Route</td>
+<td>1</td>
+</tr>
+<tr>
+<td>EIGRP (internal)</td>
+<td>90</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>110</td>
+</tr>
+<tr>
+<td>RIP</td>
+<td>120</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Belangrijke RIP-commando’s:</strong></p>
+<ul>
+<li><code>passive-interface s0/1/0</code> → interface ontvangt RIP, zendt zelf niets uit</li>
+<li><code>distance 1</code> → AD aanpassen voor voorkeur</li>
+<li><code>default-information originate</code> → default route in updates opnemen</li>
+</ul>
+<hr>
+<h3 id="4-2-ospf">4.2 OSPF</h3>
+<ul>
+<li>
+<p>Werkt met <strong>areas</strong>, DR/BDR kiezen op basis van router-ID</p>
+</li>
+<li>
+<p>Backbone: Area 0</p>
+</li>
+<li>
+<p>Configuratie voorbeeld:
+Router OSPF 1
+Network 192.168.1.0 0.0.0.3 Area 0</p>
+</li>
+<li>
+<p>Stub-area's: beperken inter-area updates, default route vanuit ABR</p>
+</li>
+<li>
+<p>Belangrijk: <code>clear ip ospf process</code> bij wijzigingen in router-ID of area</p>
+</li>
+</ul>
+<hr>
+<h3 id="4-3-eigrp">4.3 EIGRP</h3>
+<ul>
+<li>
+<p>Hybride protocol, Cisco-specifiek</p>
+</li>
+<li>
+<p>Werkt met Autonomous Systems (AS)</p>
+</li>
+<li>
+<p>Snelle failover, variance voor load-balancing</p>
+</li>
+<li>
+<p>Configuratie voorbeeld:
+Router EIGRP 1
+Network 192.168.1.0 0.0.0.3</p>
+</li>
+<li>
+<p>Belangrijke commando’s:</p>
+<ul>
+<li><code>show ip eigrp neighbors</code></li>
+<li><code>show ip eigrp interfaces</code></li>
+<li><code>passive-interface</code></li>
+<li><code>variance &lt;waarde&gt;</code> → load-balancing</li>
+</ul>
+</li>
+<li>
+<p>Redistribute commando: routes tussen AS’en uitwisselen</p>
+</li>
+</ul>
+<hr>
+<h2 id="5-ipv6-routing">5. IPv6 Routing</h2>
+<h3 id="5-1-verschillen-ipv4-vs-ipv6">5.1 Verschillen IPv4 vs IPv6</h3>
+<table>
+<thead>
+<tr>
+<th>Kenmerk</th>
+<th>IPv4</th>
+<th>IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bits</td>
+<td>32</td>
+<td>128</td>
+</tr>
+<tr>
+<td>Adressering</td>
+<td>Statisch / DHCP</td>
+<td>Statisch / DHCPv6 / SLAAC</td>
+</tr>
+<tr>
+<td>IP→MAC</td>
+<td>ARP broadcasts</td>
+<td>Neighbor Solicitation multicast</td>
+</tr>
+<tr>
+<td>Notatie</td>
+<td>Decimaal</td>
+<td>Hexadecimaal</td>
+</tr>
+<tr>
+<td>Voorbeeld</td>
+<td>8.8.8.8</td>
+<td>2001:4860:4860::8888</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-2-ipv6-configuratie">5.2 IPv6 Configuratie</h3>
+<ul>
+<li>PC: auto-config of handmatig</li>
+<li>Router: <code>ipv6 address &lt;adres&gt;/&lt;prefix&gt;</code></li>
+<li>IPv6 routing: <code>ipv6 unicast-routing</code></li>
+</ul>
+<p><strong>Static IPv6 route:</strong>
+Router0(config)# ipv6 route 2003::/64 2002::2</p>
+<hr>
+<h3 id="5-3-ipv6-dynamische-protocollen">5.3 IPv6 Dynamische protocollen</h3>
+<h4 id="ripng-ipv6">RIPNG (IPv6)</h4>
+<ul>
+<li>Configuratie per interface, niet op routerniveau
+Router0(config)# interface fa0/0
+Router0(config)# ipv6 rip <naam> enable</naam></li>
+</ul>
+<h4 id="ospfv3-ipv6">OSPFv3 (IPv6)</h4>
+<p>Router0(config)# ipv6 router ospf 1
+Router0(config-rtr)# router-id 1.1.1.1
+Router0(config-if)# ipv6 ospf 1 area 0</p>
+<ul>
+<li>Zelfde principes als IPv4 OSPF: DR/BDR, areas, backbone area 0</li>
+</ul>
+<h4 id="eigrp-for-ipv6">EIGRP for IPv6</h4>
+<ul>
+<li>Vergelijkbaar met OSPF configuratie</li>
+<li>Activeer <code>ipv6 unicast-routing</code> en configureer per interface met <code>ipv6 eigrp &lt;AS&gt;</code></li>
+</ul>
+<hr>
+<h2 id="6-praktische-tips">6. Praktische Tips</h2>
+<ul>
+<li>Controleer altijd routing tables: <code>show ip route</code> / <code>show ipv6 route</code></li>
+<li>Test connectiviteit: <code>ping</code>, <code>tracert</code></li>
+<li>Pas default routes en stub areas toe om routing efficiënt te maken</li>
+<li>Gebruik AD om voorkeuren van protocollen te bepalen</li>
+<li>IPv6: gebruik SLAAC of DHCPv6 voor automatische adressering</li>
+</ul>
+<hr>
+<p><strong>Conclusie:</strong><br>
+Routing vereist goed begrip van protocollen, subnetting, en netwerktopologie. Dynamische protocollen zoals RIP, OSPF en EIGRP automatiseren het proces en verbeteren schaalbaarheid en betrouwbaarheid. IPv6 introduceert nieuwe adressering en protocollen, maar de concepten blijven vergelijkbaar met IPv4.</p>
+
+            </main>
+        </div>
+    
+
+</body></html>

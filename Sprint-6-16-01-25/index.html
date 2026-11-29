@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sprint 6 · Check-out 10 · 16-01-25</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h2"><a href="#sprint-6-the-startup">Sprint 6: The Startup</a></li><li class="toc-h3"><a href="#datum-16-01-25">Datum: 16/01/25</a></li><li class="toc-h4"><a href="#tips-tricks">tips &amp; tricks</a></li><li class="toc-h4"><a href="#wat-doet-inert">wat doet inert:</a></li><li class="toc-h4"><a href="#menu-gemaakt-die-ook-werkt-zonder-js">menu gemaakt die ook werkt zonder js.</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <!-- 16/01/25 -->
+<article>
+    <h2 id="sprint-6-the-startup">Sprint 6: The Startup</h2>
+    <h3 id="datum-16-01-25">Datum: 16/01/25</h3>
+    <p>
+        </p><h4 id="tips-tricks">tips &amp; tricks</h4>
+        voor nav menu kan je inert gebruiken om ervoor te zorgen dat je niet met tab op elementen terecht komt die niet op screen zijn. 
+        bijvoorbeeld een nav die je van scherm weg schijf, om het later met een transitie terug te brengen.
+        als het menu niet op screen is dan wil je dat de gebruiker niet perongeluk erbij komt.
+    <p></p>
+    <p>
+        </p><h4 id="wat-doet-inert">wat doet inert:</h4>
+        haalt het element weg van de accessibility terecht. 
+        zorgt ervoor dat er niet naar het element ge-tabbed kan worden.
+        het element wordt niet doorzichtig of gaat weg uit de DOM (het gaat niet op display: none)
+    <p></p>
+    <p>
+        </p><h4 id="menu-gemaakt-die-ook-werkt-zonder-js">menu gemaakt die ook werkt zonder js.</h4>
+        js geeft alle classes die het nodig heeft om op scherm te komen en om ervan weg te gaan. 
+        js geeft ook inert voor betere toegankelijkheid. 
+        ik heb een skip link button toegevoegd voor screen readers, zodat het gelijk naar de main content kan, en de nav skipt. 
+        hover op de linkjes en buttons gezet.
+        <a href="https://github.com/vsheo/the-startup-responsive-interactive-website/issues/18">accessdash interactions</a>
+    <p></p>
+</article>
+            </main>
+        </div>
+    
+
+</body></html>

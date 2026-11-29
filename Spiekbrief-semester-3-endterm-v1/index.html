@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Semester 3 · endterm (v1)</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h1"><a href="#bewijslast">Bewijslast</a></li><li class="toc-h2"><a href="#methodisch-handelen">Methodisch handelen</a></li><li class="toc-h3"><a href="#3-1-1-richt-in-overleg-projecten-in-volgens-de-development-lifecycle">3.1.1 Richt in overleg projecten in volgens de development-lifecycle.</a></li><li class="toc-h3"><a href="#3-1-2-combineert-onderbouwd-principes-standaarden-en-best-practices-op-het-gebied-van-frontend-design-en-development-om-een-oplossing-voor-een-opdrachtgever-te-realiseren">3.1.2 Combineert onderbouwd principes, standaarden en best-practices op het gebied van frontend design en development om een oplossing voor een opdrachtgever te realiseren.</a></li><li class="toc-h3"><a href="#3-1-3-houdt-rekening-met-belangen-van-eindgebruikers-valideert-door-middel-van-testen-en-verwerkt-testresultaten">3.1.3 Houdt rekening met belangen van eindgebruikers, valideert door middel van testen en verwerkt testresultaten.</a></li><li class="toc-h2"><a href="#samenwerken">Samenwerken</a></li><li class="toc-h3"><a href="#3-2-1-organiseert-samenwerking-en-signaleert-verbeterpunten-op-gebied-van-efficientie-en-effectiviteit">3.2.1 Organiseert samenwerking en signaleert verbeterpunten op gebied van efficiëntie en effectiviteit.</a></li><li class="toc-h3"><a href="#3-2-2-draagt-verantwoording-voor-eigen-resultaten-benoemt-teamresultaten-en-informeert-belanghebbenden-over-de-voortgang">3.2.2 Draagt verantwoording voor eigen resultaten, benoemt teamresultaten en informeert belanghebbenden over de voortgang.</a></li><li class="toc-h3"><a href="#3-2-3-kan-omgaan-met-diversiteit-binnen-teams-en-handelt-respectvol-naar-anderen">3.2.3 Kan omgaan met diversiteit binnen teams en handelt respectvol naar anderen.</a></li><li class="toc-h2"><a href="#communiceren">Communiceren</a></li><li class="toc-h3"><a href="#3-3-1-luistert-vat-samen-verifieert-en-vraagt-door-tot-een-boodschap-helder-is">3.3.1 Luistert, vat samen, verifieert en vraagt door tot een boodschap helder is.</a></li><li class="toc-h3"><a href="#3-3-2-kan-ontwerpkeuzes-eigen-ideeen-en-producten-overtuigend-overbrengen-aan-belanghebbenden">3.3.2 Kan ontwerpkeuzes, eigen ideeën en producten overtuigend overbrengen aan belanghebbenden.</a></li><li class="toc-h3"><a href="#3-3-3-documenteert-op-professionele-wijze-en-bespreekt-voortgang-binnen-het-team">3.3.3 Documenteert op professionele wijze en bespreekt voortgang binnen het team.</a></li><li class="toc-h2"><a href="#probleemoplossend-vermogen">Probleemoplossend vermogen</a></li><li class="toc-h3"><a href="#3-4-1-analyseert-een-vraag-signaleert-knelpunten-en-kiest-onderbouwd-een-oplossingsrichting">3.4.1 Analyseert een vraag, signaleert knelpunten en kiest onderbouwd een oplossingsrichting.</a></li><li class="toc-h3"><a href="#3-4-2-schetst-om-gedachten-en-processen-te-verkennen-abstracte-begrippen-over-te-brengen-en-de-oplossingsrichting-inzichtelijk-te-maken">3.4.2 Schetst om gedachten en processen te verkennen, abstracte begrippen over te brengen en de oplossingsrichting inzichtelijk te maken.</a></li><li class="toc-h3"><a href="#3-4-3-bedenkt-en-implementeert-complexe-frontend-code-en-gebruikt-daarbij-tools-en-frameworks">3.4.3 Bedenkt en implementeert complexe frontend code en gebruikt daarbij tools en frameworks.</a></li><li class="toc-h2"><a href="#lerend-vermogen">Lerend vermogen</a></li><li class="toc-h3"><a href="#3-5-1-volgt-aangeboden-internationale-ontwikkelingen-in-het-vakgebied-en-maakt-onder-begeleiding-keuzes-over-eigen-ontwikkeling">3.5.1 Volgt aangeboden internationale ontwikkelingen in het vakgebied en maakt onder begeleiding keuzes over eigen ontwikkeling.</a></li><li class="toc-h3"><a href="#3-5-2-maakt-aangeboden-en-zelf-gevonden-materie-eigen-gebruikt-dit-bij-leertaken-deelt-ervaring-binnen-de-tribe-en-leert-van-anderen">3.5.2 Maakt aangeboden en zelf gevonden materie eigen, gebruikt dit bij leertaken, deelt ervaring binnen de tribe en leert van anderen.</a></li><li class="toc-h3"><a href="#3-5-3-kent-eigen-capaciteiten-en-beperkingen-waardeert-het-vermogen-van-anderen-en-maakt-dit-bespreekbaar">3.5.3 Kent eigen capaciteiten en beperkingen, waardeert het vermogen van anderen en maakt dit bespreekbaar.</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h1 id="bewijslast">Bewijslast</h1>
+<h2 id="methodisch-handelen">Methodisch handelen</h2>
+<h3 id="3-1-1-richt-in-overleg-projecten-in-volgens-de-development-lifecycle">3.1.1 Richt in overleg projecten in volgens de development-lifecycle.</h3>
+<blockquote>
+<p>project board opschonen voor volgende team<br>
+moscow, user story<br>
+hoeveel grip je hebt op je werk</p>
+</blockquote>
+<ul>
+<li>Sprint 18 planning: https://docs.google.com/document/d/108Pg6UWYMck9Yy7_mnb_iPttRg715DCzJ8K1rnexwKo/edit?tab=t.6m75rk8jr3gv
+<ul>
+<li>hier laat ik zien hoe we sprint planning opzetten</li>
+</ul>
+</li>
+<li>retrospect 16 wat we gedaan hebben + verbeter punten: https://github.com/fdnd-agency/designingforrecognition/blob/dev/CONTRIBUTING.md#agreements-from-retrospective-sprint-16</li>
+<li>PR header opnieuw gebouwed en feedback verwerkt; https://github.com/fdnd-agency/designingforrecognition/pull/155
+<ul>
+<li>een nieuw itteratie op een component die al gemaakt was</li>
+</ul>
+</li>
+<li>filters ui verbeterd: https://github.com/fdnd-agency/designingforrecognition/issues/151</li>
+<li>filter component bestond al maar op nieuw ge itterteed om te verbeteren: https://github.com/fdnd-agency/designingforrecognition/issues/58
+<ul>
+<li>een hele cycle erin</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-1-2-combineert-onderbouwd-principes-standaarden-en-best-practices-op-het-gebied-van-frontend-design-en-development-om-een-oplossing-voor-een-opdrachtgever-te-realiseren">3.1.2 Combineert onderbouwd principes, standaarden en best-practices op het gebied van frontend design en development om een oplossing voor een opdrachtgever te realiseren.</h3>
+<blockquote>
+<p>DRY, PE, hoe import en export je files, wit ruimte, regels per regel centreren text, contrast, contributing en verwijzen naar waar je die afspraken gebruikt</p>
+</blockquote>
+<ul>
+<li>sveltekit componenten volgen atomic design: https://github.com/fdnd-agency/designingforrecognition/tree/dev/src/lib</li>
+<li>RAPPE websites/ componenten: https://github.com/fdnd-agency/designingforrecognition/blob/dev/src/lib/molecules/ProjectCard.svelte
+<ul>
+<li>screenreader, keyboard, pe tests</li>
+</ul>
+</li>
+<li>refactor project card aan de hand van morphological chart: https://github.com/fdnd-agency/designingforrecognition/issues/91</li>
+<li>lighthouse en AXE test: https://github.com/fdnd-agency/designingforrecognition/issues/178</li>
+</ul>
+<h3 id="3-1-3-houdt-rekening-met-belangen-van-eindgebruikers-valideert-door-middel-van-testen-en-verwerkt-testresultaten">3.1.3 Houdt rekening met belangen van eindgebruikers, valideert door middel van testen en verwerkt testresultaten.</h3>
+<blockquote>
+<p>alles wat testing is, gerichtheid op de gebruiker. contrast performance. pr daarin staat testen die je oppakt.<br>
+een verhaal hoe je test om rekening te houden voor de eind gebruiker</p>
+</blockquote>
+<ul>
+<li>test resultaten accessibility: https://github.com/fdnd-agency/designingforrecognition/issues/177#issuecomment-3772276937</li>
+<li>test resultaten - macOS testing; https://github.com/fdnd-agency/designingforrecognition/issues/179#issuecomment-3774706704</li>
+<li>test resultaten - windows: https://github.com/fdnd-agency/designingforrecognition/issues/179#issuecomment-3774762363
+in de vorige voor en na</li>
+<li>PR met professionals feedback verwerken videos + images before en erna: https://github.com/fdnd-agency/designingforrecognition/pull/188</li>
+<li>PR design consitency: https://github.com/fdnd-agency/designingforrecognition/pull/198</li>
+</ul>
+<hr>
+<h2 id="samenwerken">Samenwerken</h2>
+<h3 id="3-2-1-organiseert-samenwerking-en-signaleert-verbeterpunten-op-gebied-van-efficientie-en-effectiviteit">3.2.1 Organiseert samenwerking en signaleert verbeterpunten op gebied van efficiëntie en effectiviteit.</h3>
+<blockquote>
+<p>campvuur en retrospect, inhoeverre je hebt gedacht over de manier van samen werken verbeteren</p>
+</blockquote>
+<ul>
+<li>retospect gepland en uitgevoerd en verbeter punten: https://github.com/fdnd-agency/designingforrecognition/blob/dev/CONTRIBUTING.md#agreements-from-retrospective-sprint-16</li>
+<li>als PR maken en gelijk vragen voor feedback, als dat niet gedaan werd vragen om feedback wanneer we in het lokaal zitten.</li>
+<li>zelf zo snel als moglijk pr review geven</li>
+<li>zo goed als mogelijk feedback geven en en kijken naar de code begrijpen voordat ik fgeedback geef zodat dev branch zo goed als mogelijk blijft. nadat de persoon feedback verwerkt heeft controleren als het goed gedaan is: https://github.com/fdnd-agency/designingforrecognition/pull/192</li>
+</ul>
+<h3 id="3-2-2-draagt-verantwoording-voor-eigen-resultaten-benoemt-teamresultaten-en-informeert-belanghebbenden-over-de-voortgang">3.2.2 Draagt verantwoording voor eigen resultaten, benoemt teamresultaten en informeert belanghebbenden over de voortgang.</h3>
+<blockquote>
+<p>taken optijd af. geven ebn verwerken van feedback</p>
+</blockquote>
+<ul>
+<li>PR met duidelijke beschrijving en review vragen
+<ul>
+<li>https://github.com/fdnd-agency/designingforrecognition/pull/156</li>
+<li>https://github.com/fdnd-agency/designingforrecognition/pull/198</li>
+<li>https://github.com/fdnd-agency/designingforrecognition/pull/193</li>
+<li>https://github.com/fdnd-agency/designingforrecognition/pull/189</li>
+</ul>
+</li>
+<li>nadat inez uit onze groep was hebben wij haar taken opgesplitst, ik heb de header en footer reworked. mikiyas heeft haar hero section van begin opgepakt</li>
+</ul>
+<h3 id="3-2-3-kan-omgaan-met-diversiteit-binnen-teams-en-handelt-respectvol-naar-anderen">3.2.3 Kan omgaan met diversiteit binnen teams en handelt respectvol naar anderen.</h3>
+<blockquote>
+<p>mentor programma</p>
+</blockquote>
+<ul>
+<li>mikiyas heeft een full time job en wanneer hij wat later zijn later afmaakt of vergraagd wordt hou ik wel rekening daarmee</li>
+<li>ook is hij alleen savonds avaible dus ik probeer met hem dan in de bieb te zeitten en helpen</li>
+<li>1ste jaars geholpen met JS; https://github.com/MathijsN/the-startup-responsive-interactive-website/blob/bec1f4af24b3f9c1ce10123320f20661f900f212/script.js#L84-L97C7</li>
+</ul>
+<hr>
+<h2 id="communiceren">Communiceren</h2>
+<h3 id="3-3-1-luistert-vat-samen-verifieert-en-vraagt-door-tot-een-boodschap-helder-is">3.3.1 Luistert, vat samen, verifieert en vraagt door tot een boodschap helder is.</h3>
+<blockquote>
+<p>sprint review, contact met de opdracht gever en hoe je met die feedback omgaat</p>
+</blockquote>
+<ul>
+<li>sprint reviews
+<ul>
+<li>17: https://docs.google.com/document/d/1434IDpzRE0rNigCJOtbOvXu93MHiUILBZWm7ghJjEP8/edit?tab=t.0</li>
+<li>18: https://docs.google.com/document/d/1xjgSgZ_JZCkW_AcdWanJNHKiIHTR1JBkjgMQiNmPwRs/edit?tab=t.0</li>
+<li>feedback van professionals: https://github.com/fdnd-agency/designingforrecognition/issues/187</li>
+<li>na PR feedback verwerken melden wat ik heb aangepast en before en after laten zien voor controle als het goed is verwerkt: https://github.com/fdnd-agency/designingforrecognition/pull/156#issuecomment-3744850414</li>
+<li>na sprint review samenvatting met dingen die verbeterd zulen worden: https://github.com/fdnd-agency/designingforrecognition/issues/135</li>
+<li>in PR vraag stellen voor wat ik niet begrijp: https://github.com/fdnd-agency/designingforrecognition/pull/192#pullrequestreview-3678340111
+<ul>
+<li>na dat hij feedback verwerkt had opnieuw vragen als hij iets niet heeft opgepakt: https://github.com/fdnd-agency/designingforrecognition/pull/192#pullrequestreview-3693335195</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-3-2-kan-ontwerpkeuzes-eigen-ideeen-en-producten-overtuigend-overbrengen-aan-belanghebbenden">3.3.2 Kan ontwerpkeuzes, eigen ideeën en producten overtuigend overbrengen aan belanghebbenden.</h3>
+<blockquote>
+<p>technische docs<br>
+alles wat je hebt gepresenteerd tijdens de opleiding. mooiste, aan verschillende typen doelgroepen presenteren<br>
+sprint review voorbereiding<br>
+expert review hoe je daar hebt gepresenteerd</p>
+</blockquote>
+<ul>
+<li>in deze issue heb ik gekeken naar design consitency en aan gegeven waarom het niet overeen kwam en wat ik heb aangepast: https://github.com/fdnd-agency/designingforrecognition/issues/181#issuecomment-3777870823
+<ul>
+<li>in de bijbehorende PR heb ik samengevat wat ik veranderd heb: https://github.com/fdnd-agency/designingforrecognition/pull/198#issue-3842963122</li>
+</ul>
+</li>
+<li>in deze PR hetzelfde gedaan: https://github.com/fdnd-agency/designingforrecognition/pull/195#issue-3835890903</li>
+</ul>
+<h3 id="3-3-3-documenteert-op-professionele-wijze-en-bespreekt-voortgang-binnen-het-team">3.3.3 Documenteert op professionele wijze en bespreekt voortgang binnen het team.</h3>
+<blockquote>
+<p>pull request maybe retrospect<br>
+commit messages, pull requests en issues<br>
+readme contibuting en hand over ook</p>
+</blockquote>
+<ul>
+<li>in de sub issues van deze issue heb ik aangegeven wat ik heb gedaan voor documentatie: https://github.com/fdnd-agency/designingforrecognition/issues/164
+<ul>
+<li>readme: https://github.com/fdnd-agency/designingforrecognition/blob/dev/README.md</li>
+<li>techniche docs: https://github.com/fdnd-agency/designingforrecognition/blob/dev/HANDOVER.md</li>
+</ul>
+</li>
+<li>in deze issue heb ik stap voor stap bijgehouden wat per commit veranderd is, wat problemen waren tot hoe ik naar een oplossing ben gekomen: https://github.com/fdnd-agency/designingforrecognition/issues/58</li>
+</ul>
+<hr>
+<h2 id="probleemoplossend-vermogen">Probleemoplossend vermogen</h2>
+<h3 id="3-4-1-analyseert-een-vraag-signaleert-knelpunten-en-kiest-onderbouwd-een-oplossingsrichting">3.4.1 Analyseert een vraag, signaleert knelpunten en kiest onderbouwd een oplossingsrichting.</h3>
+<blockquote>
+<p>user stories, filter component, coding spike<br>
+gaat om knel punten die je tegen komt. hoe je met de team contact op neemt en hoe je daarmee  omgaat<br>
+je stappen plan die je standaard neemt<br>
+star reflectie</p>
+</blockquote>
+<ul>
+<li>als ik een probleem zag probeer de in het om te zetten naar een user story, en die user story uit werken volgende de definitions of readfy, en daarna de user story voor te stellen aan de team</li>
+<li>user stories:
+<ul>
+<li>https://github.com/fdnd-agency/designingforrecognition/issues/75</li>
+<li>https://github.com/fdnd-agency/designingforrecognition/issues/88</li>
+<li>https://github.com/fdnd-agency/designingforrecognition/issues/121</li>
+<li>https://github.com/fdnd-agency/designingforrecognition/issues/126</li>
+<li>https://github.com/fdnd-agency/designingforrecognition/issues/162</li>
+</ul>
+</li>
+<li>in deze issue staat meerdere keer wat voor probleem ik tegen kwam en hoe ik die heb opgelost: https://github.com/fdnd-agency/designingforrecognition/issues/58
+<ul>
+<li>ook in deze tijdens het testen van de vorige issue: https://github.com/fdnd-agency/designingforrecognition/issues/147</li>
+</ul>
+</li>
+<li>remote function onderzoek: https://github.com/fdnd-agency/designingforrecognition/issues/58#issuecomment-3589140873</li>
+</ul>
+<h3 id="3-4-2-schetst-om-gedachten-en-processen-te-verkennen-abstracte-begrippen-over-te-brengen-en-de-oplossingsrichting-inzichtelijk-te-maken">3.4.2 Schetst om gedachten en processen te verkennen, abstracte begrippen over te brengen en de oplossingsrichting inzichtelijk te maken.</h3>
+<blockquote>
+<p>schetsen en redigns zoeken coding spike issues en filter figma</p>
+</blockquote>
+<ul>
+<li>filter breakdowns: https://github.com/fdnd-agency/designingforrecognition/issues/58#issuecomment-3664684065</li>
+<li>morpholigical chart (check ook gelinkte pr): https://github.com/fdnd-agency/designingforrecognition/issues/91
+<ul>
+<li>zeggen hoe de morpho chart hielp met het simpler maken van project card</li>
+</ul>
+</li>
+<li>schetsen van hoe data verstuurt wordt naar componenten</li>
+</ul>
+<h3 id="3-4-3-bedenkt-en-implementeert-complexe-frontend-code-en-gebruikt-daarbij-tools-en-frameworks">3.4.3 Bedenkt en implementeert complexe frontend code en gebruikt daarbij tools en frameworks.</h3>
+<blockquote>
+<p>verbetering op CSS colors<br>
+laat de meeste interesante code zien, laat zien waar je van alles met elkaar combineert. moet kunnen uitleggen<br>
+als gevraagd wordt voor iets soortgelijks</p>
+</blockquote>
+<ul>
+<li>remote function</li>
+<li>Header rebuild</li>
+</ul>
+<hr>
+<h2 id="lerend-vermogen">Lerend vermogen</h2>
+<h3 id="3-5-1-volgt-aangeboden-internationale-ontwikkelingen-in-het-vakgebied-en-maakt-onder-begeleiding-keuzes-over-eigen-ontwikkeling">3.5.1 Volgt aangeboden internationale ontwikkelingen in het vakgebied en maakt onder begeleiding keuzes over eigen ontwikkeling.</h3>
+<blockquote>
+<p>codepen mini projects met link naar blog waar ik zelf test
+artiekelen noemen en zeggen wat je hebt meegenomen
+onder begeleiding, wat voor type frontender ben jij. na sem 4 moet je duidelijk antwoord op kunnen geven
+CSS weekly frontend focus blogs</p>
+</blockquote>
+<ul>
+<li>remote functions</li>
+<li>living standards</li>
+</ul>
+<h3 id="3-5-2-maakt-aangeboden-en-zelf-gevonden-materie-eigen-gebruikt-dit-bij-leertaken-deelt-ervaring-binnen-de-tribe-en-leert-van-anderen">3.5.2 Maakt aangeboden en zelf gevonden materie eigen, gebruikt dit bij leertaken, deelt ervaring binnen de tribe en leert van anderen.</h3>
+<blockquote>
+<p>bij mentor programma issues met linkjes</p>
+</blockquote>
+<ul>
+<li>remote functio blog: /i-love-web/Sveltekit-remote-functions/
+<ul>
+<li>gedeelt met mede studenten</li>
+</ul>
+</li>
+<li>eerst een gezaamelijke review doen zodat ze zien hoe ik dat aan neem zodat ze erna zelf beter beeld hebben van waarnaar gekeken moet of kan worden
+<ul>
+<li>
+<p>feedback aan eerste jaars: https://github.com/ahlamad/fix-the-flow-interactive-website/issues/7#issuecomment-3614020079</p>
+</li>
+<li>
+<p>https://github.com/Tjeerd-JW/the-startup-responsive-interactive-website/issues/8#event-22158078990</p>
+</li>
+<li>
+<p>https://github.com/gijscreator/look-and-feel-styleguide/issues/11#event-20939894850</p>
+</li>
+<li>
+<p>https://github.com/IsaacEswa/look-and-feel-styleguide/issues/6</p>
+</li>
+<li>
+<p>advies aan 2de jaars met voorbeeld: https://github.com/fdnd-agency/bijlmerchronicles/pull/133</p>
+</li>
+<li>
+<p>fedback geven 2de jaars: https://github.com/fdnd-agency/bijlmerchronicles/issues/135#event-22184905862</p>
+</li>
+<li>
+<p>https://github.com/Tjeerd-JW/the-startup-responsive-interactive-website/issues/2#event-22134374396</p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-5-3-kent-eigen-capaciteiten-en-beperkingen-waardeert-het-vermogen-van-anderen-en-maakt-dit-bespreekbaar">3.5.3 Kent eigen capaciteiten en beperkingen, waardeert het vermogen van anderen en maakt dit bespreekbaar.</h3>
+<blockquote>
+<p>inschatten van je eigen niveau opzichte van alle andere studenten<br>
+waarmee ben ik bezeig wat doen anderen. wat kan ik dat andere niet kunnen. wat zet mij apart van anderen</p>
+</blockquote>
+<ul>
+<li>
+<p>ik denk zelf verder waarvoor kan dit handig zijn, bijvoorbeeld met we kregen CSS color workshop van koop, en ik zocht daarna voor een manier hoe ik dat kon toepassen, maar ook hoe het handig te gebruiken is. het zlfde met sveltekit, we kregen school basis mee in sprint 13 heel weinig maar ik was zelf op zoek naar hoe kan ik dit indelen, wat is handig ook vaan de team om tye gebruiken, hoe kan ik het verder schalern, waarvoor worde welke files gebruikt. en daarna zat ik vast met wat ik nu doe zou ik eingelijk ook in liquid kunnen doen, zo kwam ik bij meer geadvanceerde svelte concepten zoal remote functions</p>
+</li>
+<li>
+<p>Ik merk dat ik sterk ben in het structureren van frontend-projecten en het zoeken naar schaalbare oplossingen. Tegelijk liep ik vast bij complexere architectuurkeuzes, zoals de vraag of functionaliteit ook in Liquid kon worden opgelost. Door dit bespreekbaar te maken en mij te verdiepen in geavanceerdere SvelteKit-concepten zoals remote functions, heb ik mijn grenzen verlegd en geleerd wanneer ik hulp of verdieping nodig heb</p>
+</li>
+</ul>
+<blockquote>
+<p>voor volgende assesment bedenk leervragen en voeg die toe in portflow</p>
+</blockquote>
+<p>ontvangen feedback verwerken: https://github.com/fdnd-agency/designingforrecognition/pull/188
+in detail feedback geven: https://github.com/fdnd-agency/footguard/issues/167#issuecomment-3647321677</p>
+
+            </main>
+        </div>
+    
+
+</body></html>

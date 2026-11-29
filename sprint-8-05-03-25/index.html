@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sprint 8 · Check-out 3 · 05-03-25</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                
+            </div>
+            <main>
+                <p>workshop van vandaag
+https://github.com/fdnd-task/server-side-rendering-server-side-website/blob/main/docs/templating-met-json.md</p>
+<p>sitemap maken
+https://github.com/fdnd-task/the-client-website/blob/main/docs/prototyping.md#sitemap</p>
+<p>fetch URL maken
+milledoni url met alle data
+https://fdnd-agency.directus.app/items/milledoni_products</p>
+<p>index pagina fetch url
+https://fdnd-agency.directus.app/items/milledoni_products/?fields=name,image,tags</p>
+<p>index fetch url met filter (als 1 van de 3 field leeg is, dan komen de 2 die wel ingevuld mzijn ook niet)
+https://fdnd-agency.directus.app/items/milledoni_products/?fields=tags,image,name&amp;filter={"_and":[{"tags":{"_neq":"null"}},{"image":{"_neq":"null"}},{"name":{"_neq":"null"}}]}</p>
+<p>details pagina fetrch url
+https://fdnd-agency.directus.app/items/milledoni_products/?fields=name,image,description,url</p>
+<p>alle tags die niet leeg(null) zijn
+https://fdnd-agency.directus.app/items/milledoni_products/?fields=tags&amp;filter={ "tags": { "_neq": "null" } }</p>
+<p>dezelfde data maar andere url
+https://fdnd-agency.directus.app/items/milledoni_products/?fields=tags&amp;filter[tags][_nnull]</p>
+<p>https://fdnd-agency.directus.app/items/milledoni_products/?fields=tags,image,name&amp;filter={"_or":[{"tags":{"_neq":"null"}},{"name":{"_neq":"null"}},{"name":{"_neq":"null"}}]}</p>
+<p>dieper gaan in de data
+https://github.com/fdnd-task/server-side-rendering-server-side-website/blob/main/docs/templating-met-json.md#data-analyseren</p>
+<p>base url
+https://fdnd.directus.app/items/squad/12</p>
+<p>hiermee krijg je alle velden. Met een komma kan je meer velden laten zien
+?fields=*</p>
+<p>bijvoorbeeld bij deze krijg je data van de gelinkte personen
+?fields=<em>,persons.</em></p>
+<p>En zo kan je nog een niveau dieper. Hiermee krijg je alle data van alle gelinkte personen
+?fields=<em>,persons.person_id.</em></p>
+<p>lukt het je om alleen de namen te tonen van de gelinkte personen?
+https://fdnd.directus.app/items/squad/12/?fields=*,persons.person_id.name</p>
+
+            </main>
+        </div>
+    
+
+</body></html>

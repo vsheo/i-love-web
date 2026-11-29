@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sprint 10 · We Love Web · Niels Leenheer</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                
+            </div>
+            <main>
+                <p>niels leenheer website: https://nielsleenheer.com/</p>
+<p>werkt bij een bedrijf die kassa systeems voor kapsalons maken</p>
+<p>maar in basis is hij een web developor</p>
+<p>informatica voor de helft
+en kunst academie voor de helft</p>
+<p>in zijn tijd werd het webmasters genoemd</p>
+<p>zn eerste website</p>
+<p>was een image met He-man</p>
+<p>noscript tag</p>
+<p>waarover hebben wij het vandaag:
+HTML
+geen javascript, wel noscript tag in html</p>
+<p>kan je 2 noscript tags hebben</p>
+<p>kan je een noscript tag stylen</p>
+<p>als je een fout maakt in html dan werkt het gewoon resicliance
+html is bedoeld voor iedereen, en mensen maken fouten</p>
+<p>in javascript stopt het met werken</p>
+<p>hij is begonnen mety broncpde van websites lezen</p>
+<p>hij kijkt naar hoe anderenj het doen en dat probeerd hij na te doen
+in basis denkt hij dat hij nog steeds een webmatser is geen front ender of web developer</p>
+<p>tim was een webdeveloper in de jaren 80
+hij wou het publiceren van informatie makkelijker maken
+hij zocht een heel moeilijke oplossing voor een simple probleeem
+'
+hij wou een world wide web of knowledge maken</p>
+<p>hij schreef een voorstel
+information management A. proposal</p>
+<p>hieruit is de world wide web onstaan</p>
+<p>hij maakte een browser maar tegelijker tijd was het ook een editor.
+dus hij kon website maken en bekijken</p>
+<p>het concept van resiliance was hierin al aanwezig
+dat conecpt had tim burners lee
+the webdeveloper toen al bedacht</p>
+<p>oude website die life staat
+https://info.cern.ch/hypertext/WWW/TheProject.html</p>
+<p>de websites van toen werken nog steeds op moderne browsers
+waarom werkt dat
+omdat browswers html elementen en attributes die ze niet herkennen negeren</p>
+<p>browser negeert het zonder fout meldingen laten zien</p>
+<p>in de dom komen deze elementen wel voor
+maar het doet niks een beetje net als een div</p>
+<p>als je browser noscript tag ziet dan negeert het deze tag</p>
+<p>functie van noscript als de browser het niet ondersteund dan negeer alles wat erin staan.
+het komt wel in de dom maar het is niet zichtbaar</p>
+<p>dat is 1 van de basis principes van html het ondersteund oude en nieuwe dingen
+backwards compatibility</p>
+<p>mosiac browser ondersteund nogsteeds morderne browsers, maar zonder css en JS</p>
+<p>als de basis van je website in JS is dan werkt het op oude browser zoals mosiac niet</p>
+<p>framewordk hebben ook backwards compatibilty maar tot een bepaald moment</p>
+<p>polyfills voor onbekende tags maken</p>
+<p>blink tag
+dat is een oude tag
+big deal in de jaren 90
+wordt nu niet meer ondersteund
+deze tag was overral
+bij deze trag hebben ze besloten niet meer te ondersteunen
+dit zorgerde dat je tekst knippert
+een van de weinige momenten waar backwards compatibility niet meer ondersteund wordt</p>
+<p>je dit namaken met met JS en CSS
+om tekst wel te laten knipperen</p>
+<p>marquee tag</p>
+<p>laat tekst over het scherm lopen
+dit wordt nog steeds in browsers ondersteund
+1 van de weinige tags van 90 die nog steeds ondersteund wordt, maart het wordt niet meer gebruikt</p>
+<p>wat maakt html resiliant
+dat gebeurt tussen de html en dom
+dat gebeurt wannerr de browser je html parsed en gebruikt een tokenizer  en een treebuilder
+dat zorght ervoor dat html resiliant is</p>
+<p>tokenizer
+teken voor teken door html gaan en informatie eruit halen</p>
+<a href="#">
+van links naar rechtt wordt dit letter voor letter gelezen
+eerst &lt;
+daarna a
+daarna spatie
+daarna h
+enzo
+<p>van token naar tree builder
+er zijn 68 verschillende states waarmee dit rekening mee houd</p>
+<p>als er een parse error state voorkomt dan gaat het gewoon naar de volgende state</p>
+</a><p><a href="#">dat betekent dat dit mag
+&lt;a&lt;a</a><a>dit is een tag&lt;/a&lt;a</a><a>
+dit is een tag maar geen html tag
+de browser zal dit gewoon renderen</a></p><a>
+<p>zolang de eerste letter een ascii letter is maakt het njiet uit wat erachter staat</p>
+</a><a href="#">
+een figure space tussen a en href zal ervoor zorgen dat het geen tag is
+checvk als dit kklopt
+<p>zolang je tag met een notrmale letter begint ookal zijn er emojis erna
+enm stylen met css</p>
+<p>mhtml
+van google dat is te herkennen met een emoji in de html tag</p>
+<p>dit is een knop
+<button>
+niet dit
+<my-button>
+of dit<p></p>
+<div class="my-button"></div>
+<p>de tree builde
+maakt de dom tree
+de tokenizer geneereed 3 dingen
+de open tag de info en de closing tag</p>
+<p>de tree builder maakrt ook nieuwe ontbrekende elementen aan
+dingen die verplicht zijn in jou html</p>
+<p>het maakt eerst de htmlhtml element
+daarna de htmlheadelement
+daasrna htmlbodyelement
+en daarna htmlanchorelement</p>
+<p>voor de browser maakt het niet uit als jde de html tag erbij zet, zoals hirboven maakt de browser dat zelf aan</p>
+<p>fouten herstellen</p>
+<p>de tree builder een html deel tegenkomt dat mniet goed genest is, dan lost hij dat op</p>
+<p>in xhtml als er een fout is in html dan krijg je een fout meldimng.
+daarom is xhtml er niet meer</p>
+<p>verkeerde nest in html:
+<b> 1 <i> 2 </i></b><i> 3 </i>
+wat is resultaat?
+de browser maakt een nieuwe i element aan
+dus nu hebben we 2
+het genereed extra elementen om de fout op te vangen.</p>
+<p>als je een oude browser door html haalt dan zijn er fouten
+https://info.cern.ch/hypertext/WWW/TheProject.html
+maar de website komt nog steeds op beeld</p>
+<p>hij wordt een beetje verdirieting als niemand meer een persoonlijke website heft.
+hij haalt aan meeste mensen delen via facebook instagram of twitter
+hij denkt dat webdevelopment te moeilijk is geworden
+de meeste mensen zijn tegenwoordig afhankelijk van platform
+deze mensen bapalen dus wat je ziet en wat acceptabel is</p>
+<p>bruce lawson
+world wide web, not
+whealty western web</p>
+<p>na 20 jaar heeft hij weer zijn eigen website online gezet
+het werkt zelf op een browseerr uit 1997</p>
+<p>een noscript tag in een noscript tag
+de tweede is geen tag omdat alles tussen de eerste open en de laaste close behoort tot deze tag</p>
+<p>je kan geen  noscript stylen
+definitie van noscript is dat het niet gerenderd woerdt het enige html element dat niet doet</p>
+<p>script tag in noscript werkt ook niet</p>
+
+            </my-button></button></p></a></main><a href="#">
+        </a></div><a href="#">
+    
+
+</a></body></html>

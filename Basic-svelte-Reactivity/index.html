@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Svelte Reactivity</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h1"><a href="#reactivity">Reactivity</a></li><li class="toc-h2"><a href="#script-tag">script tag</a></li><li class="toc-h1"><a href="#name-uppercase">{name.uppercase()}</a></li><li class="toc-h2"><a href="#css">CSS</a></li><li class="toc-h2"><a href="#string-met-html-opslaan">string met HTML opslaan</a></li><li class="toc-h2"><a href="#state-rune">$state rune</a></li><li class="toc-h2"><a href="#derived-rune">$derived rune</a></li><li class="toc-h2"><a href="#console-log-in-svelte">console log in svelte</a></li><li class="toc-h2"><a href="#effect-rune">$effect rune</a></li><li class="toc-h2"><a href="#runes-outside-of-components">runes outside of components</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h1 id="reactivity">Reactivity</h1>
+<p><a href="https://svelte.dev/tutorial/svelte/welcome-to-svelte">sveltekit interactive tutorial</a></p>
+<h2 id="script-tag">script tag</h2>
+<p>in svelte kan je JS variables aanmaken met de script tag</p>
+<pre class="language-JS"><code class="language-JS">&lt;script&gt;
+let name = bob;
+&lt;/script&gt;</code></pre>
+<p>name kan je daarna gebruiken in HTMl</p>
+<pre class="language-HTML"><code class="language-HTML">&lt;h1 id="name-uppercase"&gt;{name.uppercase()}&lt;/h1&gt;</code></pre>
+<h2 id="css">CSS</h2>
+<p>in je component kan je CSS schrijven met de CSS tag</p>
+<pre class="language-CSS"><code class="language-CSS">&lt;p&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;style&gt;
+	p {
+		color: orange;
+		font-weight: bold;
+	}
+&lt;/style&gt;</code></pre>
+<p>hier roepen we de p aan. als we dat ook doen in een ander component(p aanroepen voor styling) dan worden ze niet overschreven/ beinvloeden ze elkaar niet</p>
+<p>als we een ander component willen toevoegen (nested component) dan kunnen we die eerst importeren met JS</p>
+<pre class="language-JS"><code class="language-JS">&lt;script&gt;
+	import Nested from './Nested.svelte';
+&lt;/script&gt;</code></pre>
+<p>en daarna plaatsen waar we die nodig hebbeb:</p>
+<pre class="language-HTML"><code class="language-HTML">&lt;nested&gt;&lt;/nested&gt;</code></pre>
+<p>als er in deze Nested.svelte file een p was met zijn eigen styling, dan veranderd dat niet als het geimporteerd wordt</p>
+<h2 id="string-met-html-opslaan">string met HTML opslaan</h2>
+<p>normaal als je een string maak dan wordt het opgeslagen al plain text. ook als hierin HTML elementen in staan.</p>
+<p>als je de HTML werken wil hebben wanneer je de string gebruikt dan moet je eerst <code>@html</code> ervoor plaatsen</p>
+<pre class="language-svelte"><code class="language-svelte">&lt;script&gt;
+	let string = `this string contains some &lt;strong&gt;HTML!!!&lt;/strong&gt;`;
+&lt;/script&gt;
+
+&lt;p&gt;{@html string}&lt;/p&gt;</code></pre>
+<h2 id="state-rune">$state rune</h2>
+<p>$state is een rune in Svelte en geeft aan dat een variabele, zoals count, speciaal is en niet gewoon. Dit is een deel van Svelte-taal. in dit geval zorgt het ervoor dat de variable veranderd als er op de button geklikt wordt.</p>
+<p>$state reageert hier met de reassignment van de count variable. als count veranderd dan veranderd het gelijk in de button</p>
+<pre class="language-svelte"><code class="language-svelte">&lt;script&gt;
+	let count = $state(0);
+
+	function increment() {
+		count += 1;
+	}
+&lt;/script&gt;
+
+&lt;button onclick="{increment}"&gt;
+	Clicked {count}
+	{count === 1 ? 'time' : 'times'}
+&lt;/button&gt;</code></pre>
+<h2 id="derived-rune">$derived rune</h2>
+<pre class="language-svelte"><code class="language-svelte">&lt;script&gt;
+	let numbers = $state([1, 2, 3, 4]);
+	let total = $derived(numbers.reduce((t, n) =&gt; t + n, 0));
+
+	function addNumber() {
+		numbers.push(numbers.length + 1);
+	}
+&lt;/script&gt;
+
+&lt;p&gt;{numbers.join(' + ')} = {total}&lt;/p&gt;
+
+&lt;button onclick="{addNumber}"&gt;
+	Add a number
+&lt;/button&gt;</code></pre>
+<p>De expression binnen de $derived wordt opnieuw uitgevoerd elke keer wanneer de numbers waarden worden bijgewerkt.</p>
+<h2 id="console-log-in-svelte">console log in svelte</h2>
+<p>dit kan met:</p>
+<ul>
+<li><code>$state.snapshot(...)</code></li>
+<li><code>$inspect(...)</code>
+beide laten hetzelfde zien</li>
+</ul>
+<pre class="language-svelte"><code class="language-svelte">&lt;script&gt;
+	let numbers = $state([1, 2, 3, 4]);
+	let total = $derived(numbers.reduce((t, n) =&gt; t + n, 0));
+
+	function addNumber() {
+		numbers.push(numbers.length + 1);
+		console.log($state.snapshot(numbers));
+	}
+	$inspect(numbers);
+&lt;/script&gt;</code></pre>
+<h2 id="effect-rune">$effect rune</h2>
+<p>Svelte maakt zelf effects aan om de DOM bij te werken, maar je kunt ook zelf een effect maken met de $effect rune.
+Dat moet je zo min als mogelijk doen. gebruik het meer als een ‘noodoplossing’. Vaak is een event handler een betere plek voor je side effects.</p>
+<p>dit is een $effect die de teller sneller of langzamer laat gaan. dit lijkt op een functie</p>
+<pre class="language-svelte"><code class="language-svelte">&lt;script&gt;
+	let elapsed = $state(0);
+	let interval = $state(1000);
+
+	$effect(() =&gt; {
+		const id = setInterval(() =&gt; {
+			elapsed += 1;
+		}, interval);
+
+		return () =&gt; {
+			clearInterval(id);
+		};
+	});
+&lt;/script&gt;
+
+&lt;button onclick="{()" ==""&gt; interval /= 2}&amp;gt;speed up&lt;/button&gt;
+&lt;button onclick="{()" ==""&gt; interval *= 2}&amp;gt;slow down&lt;/button&gt;
+
+&lt;p&gt;elapsed: {elapsed}&lt;/p&gt;</code></pre>
+<h2 id="runes-outside-of-components">runes outside of components</h2>
+<p>als je een JS file hebt met de logica van je component. kan je hem importeren naar een andere file</p>
+<pre class="language-svelte"><code class="language-svelte">export const counter = $state({
+	count: 0
+});</code></pre>
+<p>dit mag geen <code>.js</code> file heten omdat we een rune hierin gebruiken. dus dan moeten wij het zo noemen <code>.svelte.js</code>
+in dit geval <code>shared.svelte.js</code></p>
+<p>in je andere file kan je dit importeren en iets ermee doen:</p>
+<pre class="language-svelte"><code class="language-svelte">&lt;script&gt;
+	import { counter } from './shared.svelte.js';
+&lt;/script&gt;
+
+&lt;button onclick="{()" ==""&gt; counter.count += 1}&amp;gt;
+	clicks: {counter.count}
+&lt;/button&gt;</code></pre>
+<p>(file naam <code>counter.svelte</code>)</p>
+<p>als je dit ergens wilt weer geven, kan je bijvoorbeeld je <code>app.svelte</code> file. hier hoef je dan alleen de counter te importeren</p>
+<pre class="language-svelte"><code class="language-svelte">&lt;script&gt;
+	import Counter from './Counter.svelte';
+&lt;/script&gt;
+
+&lt;counter&gt;
+&lt;counter&gt;
+&lt;counter&gt;&lt;/counter&gt;&lt;/counter&gt;&lt;/counter&gt;</code></pre>
+
+            </main>
+        </div>
+    
+
+</body></html>

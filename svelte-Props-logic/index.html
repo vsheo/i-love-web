@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Svelte Props &amp; logic</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h2"><a href="#props-rune">$props rune</a></li><li class="toc-h2"><a href="#logic">logic</a></li><li class="toc-h2"><a href="#else">else</a></li><li class="toc-h2"><a href="#else-if">else if</a></li><li class="toc-h2"><a href="#each-blocks">each blocks</a></li><li class="toc-h2"><a href="#keyed-each-blocks">keyed each blocks</a></li><li class="toc-h2"><a href="#await">await</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h2 id="props-rune"><a href="https://svelte.dev/tutorial/svelte/declaring-props">$props rune</a></h2>
+<p>deze rune wordt gebruikt om data van de parent component mee te geven aan de children</p>
+<p>dit werkt door een variable aan te maken met $props, en in een ander file een waarde te geven aan $props
+file 1:</p>
+<pre class="language-svelte"><code class="language-svelte">&lt;script&gt;
+	let { answer } = $props();
+&lt;/script&gt;
+
+&lt;p&gt;The answer is {answer}&lt;/p&gt;</code></pre>
+<p>file 2:</p>
+<pre class="language-svelte"><code class="language-svelte">&lt;script&gt;
+	import Nested from './Nested.svelte';
+&lt;/script&gt;
+
+&lt;nested answer="{42}"&gt;&lt;/nested&gt;</code></pre>
+<h2 id="logic"><a href="https://svelte.dev/tutorial/svelte/if-blocks">logic</a></h2>
+<p>In svelte kan je ook if/else statement en loops maken</p>
+<pre class="language-svelte"><code class="language-svelte">{#if count &amp;gt; 10}
+	&lt;p&gt;{count} is greater than 10&lt;/p&gt;
+{/if}</code></pre>
+<h2 id="else"><a href="https://svelte.dev/tutorial/svelte/else-blocks">else</a></h2>
+<pre class="language-svelte"><code class="language-svelte">{#if count &amp;gt; 10}
+	&lt;p&gt;{count} is greater than 10&lt;/p&gt;
+{:else}
+	&lt;p&gt;{count} is between 0 and 10&lt;/p&gt;
+{/if}</code></pre>
+<h2 id="else-if"><a href="https://svelte.dev/tutorial/svelte/else-if-blocks">else if</a></h2>
+<pre class="language-svelte"><code class="language-svelte">{#if count &amp;gt; 10}
+	&lt;p&gt;{count} is greater than 10&lt;/p&gt;
+{:else if count &amp;lt; 5}
+	&lt;p&gt;{count} is less than 5&lt;/p&gt;
+{:else}
+	&lt;p&gt;{count} is between 5 and 10&lt;/p&gt;
+{/if}</code></pre>
+<h2 id="each-blocks"><a href="https://svelte.dev/tutorial/svelte/each-blocks">each blocks</a></h2>
+<p>Each blocks in svelte zijn loop, die gebruikt worden om over iet te itereren</p>
+<pre class="language-svelte"><code class="language-svelte">&lt;div&gt;
+	{#each colors as color, i}
+		&lt;button style="background: {color}" aria-label="{color}" aria-current="{selected" =="=" color}="" onclick="{()"&gt; selected = color}
+		&amp;gt;{i + 1}&lt;/button&gt;
+	{/each}
+&lt;/div&gt;</code></pre>
+<h2 id="keyed-each-blocks"><a href="https://svelte.dev/tutorial/svelte/keyed-each-blocks">keyed each blocks</a></h2>
+<p>ik kan deze niet uitleggen,... gebruik link</p>
+<h2 id="await"><a href="https://svelte.dev/tutorial/svelte/await-blocks">await</a></h2>
+<p>await wordt in svelte ook gebruik als je op asynchronous data moet wachten.
+zie voorbeeld in link</p>
+
+            </main>
+        </div>
+    
+
+</body></html>

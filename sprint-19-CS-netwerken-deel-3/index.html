@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sprint 19 · Cyber security · Netwerken deel 3</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h1"><a href="#samenvatting-netwerken-deel-3-t-m-17">Samenvatting Netwerken – Deel 3 t/m 17</a></li><li class="toc-h2"><a href="#1-switchgebruik-en-netwerklagen">1. Switchgebruik en Netwerklagen</a></li><li class="toc-h2"><a href="#2-vlan-s">2. VLAN’s</a></li><li class="toc-h2"><a href="#3-intervlan-routing">3. InterVLAN Routing</a></li><li class="toc-h2"><a href="#4-vtp-vlan-trunking-protocol">4. VTP (VLAN Trunking Protocol)</a></li><li class="toc-h2"><a href="#5-netwerkberichten">5. Netwerkberichten</a></li><li class="toc-h2"><a href="#6-netwerksnelheden">6. Netwerksnelheden</a></li><li class="toc-h2"><a href="#7-etherchannel">7. EtherChannel</a></li><li class="toc-h2"><a href="#8-multilayer-switch-mls">8. Multilayer Switch (MLS)</a></li><li class="toc-h2"><a href="#9-beveiliging-accesslaag">9. Beveiliging Accesslaag</a></li><li class="toc-h2"><a href="#10-show-commando-s-belangrijk">10. Show-commando’s Belangrijk</a></li><li class="toc-h2"><a href="#11-samengevat">11. Samengevat</a></li><li class="toc-h2"><a href="#vragen-voorbeeld">Vragen Voorbeeld</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h1 id="samenvatting-netwerken-deel-3-t-m-17">Samenvatting Netwerken – Deel 3 t/m 17</h1>
+<h2 id="1-switchgebruik-en-netwerklagen">1. Switchgebruik en Netwerklagen</h2>
+<ul>
+<li><strong>Accesslaag:</strong> Eindgebruikers, geen redundantie, loopdetectie belangrijk.</li>
+<li><strong>Distributielaag:</strong> Verbindt accesslagen, redundant, routers als gateways.</li>
+<li><strong>Corelaag:</strong> Verbindt distributielagen, “zware” switches, redundantie via EtherChannel.</li>
+</ul>
+<h2 id="2-vlan-s">2. VLAN’s</h2>
+<ul>
+<li>Virtuele scheiding van netwerkverkeer per groep.</li>
+<li><strong>Commando’s:</strong>
+<ul>
+<li><code>vlan 10</code> → VLAN 10 aanmaken</li>
+<li><code>name Inkoop</code> → naam toewijzen</li>
+<li><code>interface Fa0/1</code> → interface selecteren</li>
+<li><code>switchport access vlan 10</code> → interface in VLAN 10 zetten</li>
+</ul>
+</li>
+<li><strong>Access vs Trunk:</strong>
+<ul>
+<li>Access: 1 VLAN, native VLAN standaard 1</li>
+<li>Trunk: alle VLAN-verkeer, gebruikt voor switch-to-switch verbindingen</li>
+</ul>
+</li>
+<li>VLAN opslaan in <code>vlan.dat</code>; verwijderen met <code>delete flash:vlan.dat</code></li>
+<li>Show-commando’s: <code>show vlan</code>, <code>show ip interface brief</code>, <code>show interface switchport</code></li>
+</ul>
+<h2 id="3-intervlan-routing">3. InterVLAN Routing</h2>
+<ul>
+<li>VLAN’s in verschillende subnetten hebben router nodig.</li>
+<li><strong>Router-on-a-stick:</strong>
+<ul>
+<li>Subinterfaces aanmaken: <code>interface fa0/0.10</code>, <code>encapsulation dot1q 10</code></li>
+<li>IP-adres instellen: <code>ip address 192.168.1.1 255.255.255.0</code></li>
+<li>Switchinterface naar trunk: <code>switchport mode trunk</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="4-vtp-vlan-trunking-protocol">4. VTP (VLAN Trunking Protocol)</h2>
+<ul>
+<li>VLAN-gegevens centraliseren via VTP.</li>
+<li><strong>S0 (Server):</strong>
+<ul>
+<li><code>vtp mode server</code></li>
+<li><code>vtp domain Packettracer.nl</code></li>
+<li><code>vtp password Welkom01</code></li>
+<li>VLAN aanmaken: <code>vlan 10</code>, <code>name Tien</code>, <code>vlan 20</code>, <code>name Twintig</code></li>
+</ul>
+</li>
+<li><strong>S1 (Transparent):</strong> alleen doorgeven, geen lokale database</li>
+<li><strong>S2 (Client):</strong> ontvangt VLAN-data van Server</li>
+<li><strong>Debug commando:</strong> <code>debug sw-vlan vtp events</code></li>
+<li>Show-commando: <code>show vlan</code></li>
+</ul>
+<h2 id="5-netwerkberichten">5. Netwerkberichten</h2>
+<ul>
+<li><strong>Unicast:</strong> 1 apparaat → 1 apparaat</li>
+<li><strong>Multicast:</strong> 1 → groep apparaten</li>
+<li><strong>Broadcast:</strong> 1 → alle apparaten</li>
+<li>Loops voorkomen met <strong>STP</strong> (Spanning-Tree Protocol)
+<ul>
+<li>Verkiezing root: laagste <code>priority + MAC-address</code></li>
+<li>Poortmodi: Root, Alternative, Designated, Disabled</li>
+<li>Show: <code>show spanning-tree</code>, <code>show spanning-tree summary</code></li>
+<li>Cost per link: 10Mbit=100, 100Mbit=19, 1Gbit=4</li>
+<li>Root aanpassen: <code>spanning-tree vlan 1 root primary/secondary</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="6-netwerksnelheden">6. Netwerksnelheden</h2>
+<ul>
+<li>Standaard: 10Mbit, 100Mbit, 1Gbit, 10Gbit</li>
+<li>Bottlenecks door te weinig capaciteit tussen switches</li>
+<li><strong>Oplossing:</strong> EtherChannel</li>
+</ul>
+<h2 id="7-etherchannel">7. EtherChannel</h2>
+<ul>
+<li>Combineert meerdere lijnen tot één logische verbinding</li>
+<li>Drie typen:
+<ul>
+<li><strong>LACP:</strong> <code>channel-protocol lacp</code>, <code>mode active/passive</code></li>
+<li><strong>PAgP:</strong> <code>channel-protocol pagp</code>, <code>mode desirable/auto</code></li>
+<li><strong>On:</strong> geen overleg, direct bundelen</li>
+</ul>
+</li>
+<li>Commando’s:
+<ul>
+<li><code>interface port-channel 1</code></li>
+<li><code>interface range Fa0/1-5</code></li>
+<li><code>channel-group 1 mode &lt;type&gt;</code></li>
+</ul>
+</li>
+<li>Show: <code>show etherchannel summary</code>, <code>show etherchannel load-balance</code></li>
+<li>Load balancing: <code>port-channel load-balance &lt;optie&gt;</code></li>
+</ul>
+<h2 id="8-multilayer-switch-mls">8. Multilayer Switch (MLS)</h2>
+<ul>
+<li>Combineert router en switch functionaliteit</li>
+<li>Poort als switchpoort of routingpoort</li>
+<li>Geen seriële verbinding</li>
+<li>IP-adres instellen: <code>no switchport</code> + <code>ip address &lt;ip&gt; &lt;mask&gt;</code></li>
+<li>Routing inschakelen: <code>ip routing</code></li>
+</ul>
+<h2 id="9-beveiliging-accesslaag">9. Beveiliging Accesslaag</h2>
+<ul>
+<li>Risico’s: eigen switch aansluiten, loops, root switch worden, VLAN-database lek, sniffing</li>
+<li><strong>VTP beveiliging:</strong> <code>vtp password Welkom01</code>, <code>vtp mode server</code></li>
+<li><strong>STP beveiliging:</strong>
+<ul>
+<li><code>spanning-tree bpduguard enable</code> → BPDU-berichten uitschakelen</li>
+<li><code>spanning-tree guard root</code> → poort mag geen root worden</li>
+</ul>
+</li>
+<li><strong>Port-security:</strong>
+<ul>
+<li><code>switchport mode access</code></li>
+<li><code>switchport port-security</code></li>
+<li><code>switchport port-security maximum &lt;aantal&gt;</code></li>
+<li><code>switchport port-security mac-address &lt;adres&gt;</code> of <code>sticky</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="10-show-commando-s-belangrijk">10. Show-commando’s Belangrijk</h2>
+<ul>
+<li><code>show version</code> → IOS-versie</li>
+<li><code>show mac address-table</code> → verbonden apparaten</li>
+<li><code>show arp</code> → IP ↔ MAC</li>
+<li><code>show ip interface brief</code> → status interfaces</li>
+<li><code>show history</code> → eerdere commando’s</li>
+<li><code>show tech-support</code> → combo van versie/config/interfaces</li>
+<li><code>show users</code> → ingelogde gebruikers</li>
+<li><code>show ip route</code> → routing table</li>
+<li>Show commando in config-mode: <code>do &lt;show commando&gt;</code></li>
+</ul>
+<h2 id="11-samengevat">11. Samengevat</h2>
+<ul>
+<li>VLAN’s scheiden netwerkverkeer per afdeling/subnet</li>
+<li>InterVLAN routing nodig voor communicatie tussen VLAN’s</li>
+<li>VTP centraliseert VLAN-configuratie</li>
+<li>STP voorkomt loops in redundante netwerken</li>
+<li>EtherChannel verhoogt capaciteit en redundantie</li>
+<li>MLS kan routeren + switchen op één apparaat</li>
+<li>Port-security, VTP-passwords en STP-opties beveiligen netwerk tegen onbevoegde wijzigingen</li>
+</ul>
+<h2 id="vragen-voorbeeld">Vragen Voorbeeld</h2>
+<ul>
+<li>Show IP Interface Brief → status per interface</li>
+<li>Show Interface Switchport → access/trunk, VLAN</li>
+<li>Show VLAN → VLAN-lijst</li>
+<li>Root switch verkiezing → laagste priority + MAC</li>
+<li>DHCP/Static IP → lease toewijzing</li>
+<li>VTP-mode testen → server, client, transparent</li>
+<li>STP-prioriteit wijzigen → <code>root primary/secondary</code></li>
+<li>EtherChannel status → <code>show etherchannel summary</code></li>
+</ul>
+
+            </main>
+        </div>
+    
+
+</body></html>

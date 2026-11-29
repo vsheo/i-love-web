@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sprint 12 · Check-out 5 · 16-6-25</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h2"><a href="#code-conventies-html-css">code conventies: HTML &amp; CSS</a></li><li class="toc-h2"><a href="#code-conventies-javascript">code conventies: JavaScript</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <p><a href="https://github.com/fdnd-task/proof-of-concept/blob/main/docs/refactoring-code-conventions.md">workshop code refactoring</a></p>
+<h2 id="code-conventies-html-css"><a href="https://google.github.io/styleguide/htmlcssguide.html">code conventies: HTML &amp; CSS</a></h2>
+<p>General Style Rules</p>
+<ul>
+<li>als je een url gebruikt, zorg ervoor dat je <code>https</code> gebruikt zodat de request veiliger is</li>
+<li>tabs gebruiken(geen spaties) en tab ingesteld op 4 spaties</li>
+<li>alle classes van HTML en CSS kleinletters met een <code>-</code> tussen woorden (html elementen, attributes, attribute values, CSS selectors, properties, and property values)</li>
+<li>voor JavaScript gebruik ik camelCase, alle woorden aan elkaar vast, elke nieuw woord een hoofdletter</li>
+<li>regels niet beindigen op een whitespace</li>
+<li>zorg ervoor dat je editor UTF-8 as character encoding gebruikt</li>
+<li>comment alleen als het nodig is</li>
+</ul>
+<p>code conventies toevoegen</p>
+<ul>
+<li>gebruik <a href="https://google.github.io/styleguide/htmlcssguide.html#Action_Items">TODO in comments</a> als je daar nog verder aan moet werken of iest moet veranderen</li>
+</ul>
+<p>HTML Style Rules</p>
+<ul>
+<li>start HTML altijd met <code>&lt;!doctype html&gt;</code>\</li>
+<li>gebruik sematische HTML</li>
+<li>Multimedia Fallback, gebruik beschrijvende alt teksten voor img</li>
+<li>hou HTML, CSS en JavaScript in aparte files</li>
+<li>als je UTF-8 encoding  gebruikt dan hoef je bijvoor beeld euro niet zo te schrijven: <code>&amp;eur;</code> maar dit: <code>€</code>. behalve voor <code>&amp;</code> en <code>&lt;, &gt;</code> , omdat je deze anders niet op de pagina krijgt</li>
+<li>probeer optional tags niet te gebruiken</li>
+<li>gebruik geen type attributes. HTML5 voegt deze zelf toe</li>
+<li>gebruik class voor styling. als je id nodig hebt schrijf het zo: <code>user-profile</code> ipv zo <code>userProfile</code> om verwarring met JS te voorkomen</li>
+<li>indent elke child element.</li>
+<li>laat elk nieuw element op een newline starten</li>
+<li>gebruik double quotes <code>""</code> voor attribuut values</li>
+</ul>
+<p>CSS Style Rules</p>
+<ul>
+<li>gebruik valid CSS, gebruik <a href="https://jigsaw.w3.org/css-validator/">CSS validator</a> om dit te controleren</li>
+<li>gebruik beschrijvende namen. wees niet te specifiek tenzij het echt nodig is</li>
+<li>gebruik class names die zo kort als mogelijk zijn</li>
+<li>gebruik <code>-</code> tussen woorden</li>
+<li>gebruik geen <a href="https://google.github.io/styleguide/htmlcssguide.html#Type_Selectors">qualifying class names</a> tenzij het echt nodig is</li>
+<li>gebruik Class selectors ipv id selectors</li>
+<li>gebruik <a href="https://google.github.io/styleguide/htmlcssguide.html#Shorthand_Properties">Shorthand Properties</a> voor border, font, padding, margin enz</li>
+<li>als je value <code>0</code> is zet geen <code>px</code>(Unit) erachter</li>
+<li>als je value tussen 0 en 1 is(bijvoorbeeld) zet een 0 voor de <code>.</code>: 0.8</li>
+<li>gebruik geen <code>!important</code> dit zorgt voor problemen met de rest van de styling op dat element</li>
+</ul>
+<p>CSS Formatting Rules</p>
+<ul>
+<li>besluit op een volgorde voor de volgorde van je <a href="https://www.w3schools.com/CSSref/index.php">CSS properties</a> op een element. Dit kan je zelf bepalen en aanhouden (bijvoorbeeld alphabetische volgorde)</li>
+<li>Indent all block content. bijvoorbeeld een block element in HTMl is in CSS een genest(als block, dus alle child elementen zijn erin gestyled)</li>
+<li>gebruik semicolon, <code>;</code> om elke CSS propetie te beindigen</li>
+<li>zet een spatie na de property name’s colon <code>:</code></li>
+<li>gebruik een lege regel tussen CSS selectors (lege regel boven en eronder)</li>
+<li>als je <a href="https://google.github.io/styleguide/htmlcssguide.html#Selector_and_Declaration_Separation">meerdere selectors</a> nodig heb, plaats ze onder elkaar ipv op 1 regel</li>
+<li>gebruik single quotes, <code>''</code>, voor attribute selectors and property values.</li>
+<li>gebruik geen quotes bij <code>url(https://www.google.com/)</code></li>
+</ul>
+<p>CSS Meta Rules</p>
+<ul>
+<li><a href="https://google.github.io/styleguide/htmlcssguide.html#Section_Comments">Group sections by a section comment</a> (optional).</li>
+</ul>
+<h2 id="code-conventies-javascript"><a href="https://google.github.io/styleguide/jsguide.html">code conventies: JavaScript</a></h2>
+
+            </main>
+        </div>
+    
+
+</body></html>

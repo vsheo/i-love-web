@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>@function</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h1"><a href="#function">@function</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h1 id="function">@function</h1>
+<ul>
+<li><a href="https://frontendmasters.com/blog/what-you-need-to-know-about-modern-css-2025-edition/#what-is-this">first found it here</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function#:~:text=The%20%40function%20CSS%20at%2Drule,">@function MDN</a>%20)%20within%20any%20property%20value.)</li>
+</ul>
+<p>@function in CSS maakt het mogelijk om functies te definiëren binnen je stylesheet.<br>
+Dit is handig wanneer je complexe berekeningen of lastig leesbare code hebt.<br>
+Met een functie kun je die logica op een plek schrijven, waardoor je code eenvoudiger, overzichtelijker en beter onderhoudbaar wordt.<br>
+Daarnaast voorkomt het herhaling en werk je volgens het DRY principe (Don’t Repeat Yourself).</p>
+<p>Dit is de syntax:</p>
+<pre class="language-CSS"><code class="language-CSS">@function --function-name(&lt;function-parameter&gt;#?) {
+  &lt;declaration-rule-list&gt;
+}&lt;/declaration-rule-list&gt;&lt;/function-parameter&gt;</code></pre>
+<ul>
+<li>function-name mag je zelf bepalen</li>
+<li>parameters zijn variablen die je functie nodig heeft om te werken.
+<ul>
+<li>bijvoorbeeld je geeft een kleur mee, en de functie veranderd die kleur</li>
+</ul>
+</li>
+<li>returns is wat uit de functie komt</li>
+</ul>
+<p>en zo wordt je functie in code gebruikt:</p>
+<pre class="language-CSS"><code class="language-CSS">@function --transparent(--color, --alpha) {
+	result: oklch(from var(--color) l c h / var(--alpha));
+}
+
+li:nth-of-type(1) {
+	--base-color: #faa6ff;
+	background-color: --transparent(var(--base-color), 0.8);
+}</code></pre>
+<p>het is ook mogelijk om functies te nesten.
+de geneste functie heeft toegang tot alle variables/custom properties in de 'parrent functie'</p>
+<p>ik heb de voorbeeld van MDN kunnen gebruiken in een voorbeeld:</p>
+<pre class="language-CSS"><code class="language-CSS">@function --outer(--outer-arg) {
+	--outer-local: 2;
+	result: --inner();
+}
+
+@function --inner() returns &lt;number&gt; {
+	result: calc(var(--outer-arg) + var(--outer-local));
+}
+
+li:nth-of-type(3) {
+	background-color: oklch(from red --outer(1) c h);
+}&lt;/number&gt;</code></pre>
+<p>De outer() functie neemt een waarde aan<br>
+en geeft deze samen met een tweede waarde door aan inner().<br>
+De inner() functie telt vervolgens deze twee waarden bij elkaar op.<br>
+<em>Ik heb dit getest binnen een relative-color-functie om te controleren of het werkt.</em></p>
+<p>Ik ben hier kort mee bezig geweest, maar ik wil me er graag verder in verdiepen.<br>
+Nu we veel in teams werken, lijkt het me heel handig om vaak gebruikte code, of moeilijke code in functies onder te schrijven, zodat de rest van het team die eenvoudig kan hergebruiken.<br>
+Het is daarnaast verstandig om terug te kijken naar code die je zelf vaak gebruikt en die om te zetten naar functies.
+Op die manier kun je jouw eigen code veel makkelijker opnieuw inzetten in andere projecten.
+Zo kan je een soort eigen library maken van code die je zelf vaak gebruikt</p>
+<p><em>voor nu is het alleen in chrome en edge supported</em></p>
+
+            </main>
+        </div>
+    
+
+</body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Svelte Events</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h2"><a href="#dom-events">DOM events</a></li><li class="toc-h2"><a href="#inline-handlers">inline handlers</a></li><li class="toc-h2"><a href="#capturing">Capturing</a></li><li class="toc-h2"><a href="#component-events">Component events</a></li><li class="toc-h2"><a href="#spreading-events">Spreading events</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h2 id="dom-events"><a href="https://svelte.dev/tutorial/svelte/dom-events">DOM events</a></h2>
+<p>met svelte kan naar elke DOM event luisteren</p>
+<p>als de naam van de value hetzelfde is al de naam van de protery dan kan je het shorthand schrijven</p>
+<pre class="language-svelte"><code class="language-svelte">&lt;div onpointermove="{onpointermove}"&gt;
+	The pointer is at {Math.round(m.x)} x {Math.round(m.y)}
+&lt;/div&gt;</code></pre>
+<pre class="language-svelte"><code class="language-svelte">&lt;div {onpointermove}=""&gt;
+	The pointer is at {Math.round(m.x)} x {Math.round(m.y)}
+&lt;/div&gt;</code></pre>
+<h2 id="inline-handlers"><a href="https://svelte.dev/tutorial/svelte/inline-handlers">inline handlers</a></h2>
+<p>je kan ook de functie in line schrijven ipv in een Script tag</p>
+<h2 id="capturing"><a href="https://svelte.dev/tutorial/svelte/capturing">Capturing</a></h2>
+<p>ik begrijp niks van dit</p>
+<h2 id="component-events"><a href="https://svelte.dev/tutorial/svelte/component-events">Component events</a></h2>
+<p>event handlers kan je door sturen net als $props</p>
+<p>event handler is iets dat uitgevoerd wordt in response van een event. bijvoorbleed onclick, en dan gebeurt er iets.</p>
+<h2 id="spreading-events"><a href="https://svelte.dev/tutorial/svelte/spreading-events">Spreading events</a></h2>
+
+            </main>
+        </div>
+    
+
+</body></html>

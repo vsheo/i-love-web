@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Semester 3 · midterm</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h1"><a href="#spiekbrief">Spiekbrief</a></li><li class="toc-h2"><a href="#portflow">PORTFLOW</a></li><li class="toc-h3"><a href="#methodisch-handelen">Methodisch handelen</a></li><li class="toc-h3"><a href="#samenwerken">Samenwerken</a></li><li class="toc-h3"><a href="#communiceren">Communiceren</a></li><li class="toc-h3"><a href="#probleemoplossend-vermogen">Probleemoplossend vermogen</a></li><li class="toc-h3"><a href="#lerend-vermogen">Lerend vermogen</a></li><li class="toc-h2"><a href="#buiten-portflow">BUITEN PORTFLOW</a></li><li class="toc-h3"><a href="#methodisch-handelen-2">Methodisch handelen</a></li><li class="toc-h4"><a href="#3-1-1-richt-in-overleg-projecten-in-volgens-de-development-lifecycle">3.1.1 Richt in overleg projecten in volgens de development-lifecycle.</a></li><li class="toc-h4"><a href="#3-1-2-combineert-onderbouwd-principes-standaarden-en-best-practices-op-het-gebied-van-frontend-design-en-development-om-een-oplossing-voor-een-opdrachtgever-te-realiseren">3.1.2 Combineert onderbouwd principes, standaarden en best-practices op het gebied van frontend design en development om een oplossing voor een opdrachtgever te realiseren.</a></li><li class="toc-h4"><a href="#3-1-3-houdt-rekening-met-belangen-van-eindgebruikers-valideert-door-middel-van-testen-en-verwerkt-testresultaten">3.1.3 Houdt rekening met belangen van eindgebruikers, valideert door middel van testen en verwerkt testresultaten.</a></li><li class="toc-h3"><a href="#samenwerken-2">Samenwerken</a></li><li class="toc-h4"><a href="#3-2-1-organiseert-samenwerking-en-signaleert-verbeterpunten-op-gebied-van-efficientie-en-effectiviteit">3.2.1 Organiseert samenwerking en signaleert verbeterpunten op gebied van efficiëntie en effectiviteit.</a></li><li class="toc-h4"><a href="#3-2-2-draagt-verantwoording-voor-eigen-resultaten-benoemt-teamresultaten-en-informeert-belanghebbenden-over-de-voortgang">3.2.2 Draagt verantwoording voor eigen resultaten, benoemt teamresultaten en informeert belanghebbenden over de voortgang.</a></li><li class="toc-h4"><a href="#3-2-3-kan-omgaan-met-diversiteit-binnen-teams-en-handelt-respectvol-naar-anderen">3.2.3 Kan omgaan met diversiteit binnen teams en handelt respectvol naar anderen.</a></li><li class="toc-h3"><a href="#communiceren-2">Communiceren</a></li><li class="toc-h4"><a href="#3-3-1-luistert-vat-samen-verifieert-en-vraagt-door-tot-een-boodschap-helder-is">3.3.1 Luistert, vat samen, verifieert en vraagt door tot een boodschap helder is.</a></li><li class="toc-h4"><a href="#3-3-2-kan-ontwerpkeuzes-eigen-ideeen-en-producten-overtuigend-overbrengen-aan-belanghebbenden">3.3.2 Kan ontwerpkeuzes, eigen ideeën en producten overtuigend overbrengen aan belanghebbenden.</a></li><li class="toc-h4"><a href="#3-3-3-documenteert-op-professionele-wijze-en-bespreekt-voortgang-binnen-het-team">3.3.3 Documenteert op professionele wijze en bespreekt voortgang binnen het team.</a></li><li class="toc-h3"><a href="#probleemoplossend-vermogen-2">Probleemoplossend vermogen</a></li><li class="toc-h4"><a href="#3-4-1-analyseert-een-vraag-signaleert-knelpunten-en-kiest-onderbouwd-een-oplossingsrichting">3.4.1 Analyseert een vraag, signaleert knelpunten en kiest onderbouwd een oplossingsrichting.</a></li><li class="toc-h4"><a href="#3-4-2-schetst-om-gedachten-en-processen-te-verkennen-abstracte-begrippen-over-te-brengen-en-de-oplossingsrichting-inzichtelijk-te-maken">3.4.2 Schetst om gedachten en processen te verkennen, abstracte begrippen over te brengen en de oplossingsrichting inzichtelijk te maken.</a></li><li class="toc-h4"><a href="#3-4-3-bedenkt-en-implementeert-complexe-frontend-code-en-gebruikt-daarbij-tools-en-frameworks">3.4.3 Bedenkt en implementeert complexe frontend code en gebruikt daarbij tools en frameworks.</a></li><li class="toc-h3"><a href="#lerend-vermogen-2">Lerend vermogen</a></li><li class="toc-h4"><a href="#3-5-1-volgt-aangeboden-internationale-ontwikkelingen-in-het-vakgebied-en-maakt-onder-begeleiding-keuzes-over-eigen-ontwikkeling">3.5.1 Volgt aangeboden internationale ontwikkelingen in het vakgebied en maakt onder begeleiding keuzes over eigen ontwikkeling.</a></li><li class="toc-h4"><a href="#3-5-2-maakt-aangeboden-en-zelf-gevonden-materie-eigen-gebruikt-dit-bij-leertaken-deelt-ervaring-binnen-de-tribe-en-leert-van-anderen">3.5.2 Maakt aangeboden en zelf gevonden materie eigen, gebruikt dit bij leertaken, deelt ervaring binnen de tribe en leert van anderen.</a></li><li class="toc-h4"><a href="#3-5-3-kent-eigen-capaciteiten-en-beperkingen-waardeert-het-vermogen-van-anderen-en-maakt-dit-bespreekbaar">3.5.3 Kent eigen capaciteiten en beperkingen, waardeert het vermogen van anderen en maakt dit bespreekbaar.</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h1 id="spiekbrief">Spiekbrief</h1>
+<h2 id="portflow">PORTFLOW</h2>
+<h3 id="methodisch-handelen">Methodisch handelen</h3>
+<ul>
+<li>s13: projectboard
+<ul>
+<li>3.1.1: omdat het gaat over het organiseren van een project volgens een gestructureerde workflow</li>
+</ul>
+</li>
+<li>s13: code &amp; design review w2
+<ul>
+<li>3.4.1:</li>
+</ul>
+</li>
+<li>s13: rest verbinding maken met directus api
+<ul>
+<li>3.1.2: laat zien dat je methodisch te werk gaat en best practices toepast</li>
+</ul>
+</li>
+<li>s14: project inrichting
+<ul>
+<li>3.1.1: project structureert, in overleg werkt en de development-lifecycle voorbereidt en organiseert</li>
+</ul>
+</li>
+<li>s14: styleguide
+<ul>
+<li>3.1.2: principes en standaarden toepast om een gestructureerde en bruikbare oplossing te realiseren</li>
+</ul>
+</li>
+</ul>
+<h3 id="samenwerken">Samenwerken</h3>
+<ul>
+<li>s13: team afspraken
+<ul>
+<li>3.2.3: omdat het gaat over respectvol samenwerken, waarderen van diversiteit en gezamenlijk beslissingen nemen</li>
+</ul>
+</li>
+<li>s13: kampvuur sessie
+<ul>
+<li>3.2.1: gaat om het organiseren van samenwerking en het nadenken over efficiëntere werkprocessen</li>
+</ul>
+</li>
+<li>s14: code &amp; design review w1
+<ul>
+<li>3.2.1</li>
+</ul>
+</li>
+<li>s14: standup
+<ul>
+<li>3.2.2: eigen resultaten als die van het team benoemt en deelt, en dit actief communiceert binnen het team</li>
+</ul>
+</li>
+<li>s15: refinement
+<ul>
+<li>3.2.1: organiseren van samenwerking, het vastleggen van processen en het signaleren van verbeterpunten om de efficiëntie te verhogen</li>
+</ul>
+</li>
+<li>s15: mentorschap
+<ul>
+<li>3.2.3: omdat het gaat om reflectie op je rol, rekening houden met anderen en respectvol handelen binnen een teamcontext</li>
+</ul>
+</li>
+<li>s15: code &amp; design review w1
+<ul>
+<li>3.2.1: organiseren van samenwerking en het verbeteren van teamprocessen</li>
+</ul>
+</li>
+</ul>
+<h3 id="communiceren">Communiceren</h3>
+<ul>
+<li>s14: sprint review
+<ul>
+<li>3.3.1: actief luisteren, verifiëren van informatie en zorgen dat de boodschap correct wordt verwerkt en toegepast</li>
+</ul>
+</li>
+<li>s14: design critique
+<ul>
+<li>3.3.2: gaat om het overtuigend overbrengen van ontwerpkeuzes en het onderbouwen van je beslissingen aan belanghebbenden</li>
+</ul>
+</li>
+<li>s14: color generator</li>
+<li>3.3.3: gaat om het professioneel documenteren van werk, zorgen dat het team het kan gebruiken, en communiceren van oplossingen en voortgang</li>
+</ul>
+<h3 id="probleemoplossend-vermogen">Probleemoplossend vermogen</h3>
+<ul>
+<li>s13: layouts &amp; components
+<ul>
+<li>3.4.3: Bedenkt en implementeert complexe frontend code</li>
+</ul>
+</li>
+<li>s14: datamodel
+<ul>
+<li>3.4.1: analyse en oplossingsrichting en 3.4.2: schetsen van gedachten en processen</li>
+</ul>
+</li>
+<li>s15: techstack beargumentatie
+<ul>
+<li>3.4.1 &amp; 3.4.2:</li>
+</ul>
+</li>
+<li>s14: color generator
+<ul>
+<li>3.4.1 &amp; 3.4.3: 3.4.1 en 3.4.3, omdat je een probleem analyseert, een systematische oplossing bedenkt en implementeert die zowel efficiënt als herbruikbaar</li>
+</ul>
+</li>
+</ul>
+<h3 id="lerend-vermogen">Lerend vermogen</h3>
+<ul>
+<li>s13: creative coding &amp; inspiratie
+<ul>
+<li>3.5.2: omdat je de geleerde materie zelfstandig toepast, ervaring opdoet, problemen analyseert en jezelf voorbereidt om dit beter te doen in de toekomst</li>
+</ul>
+</li>
+<li>s13: living standards
+<ul>
+<li>3.5.2, omdat je nieuwe kennis zelfstandig onderzoekt, eigen maakt, toepast en documenteert voor toekomstig gebruik</li>
+</ul>
+</li>
+<li>s14: svelte principe gist
+<ul>
+<li>3.5.2: omdat je zelfstandig materie onderzoekt, eigen maakt, documenteert en reflecteert op verdere toepassing</li>
+</ul>
+</li>
+<li>s15: performance now
+<ul>
+<li>3.5.1, omdat je internationale vakontwikkelingen volgt, informatie verwerkt en keuzes maakt om je eigen kennis en vaardigheden verder te ontwikkelen</li>
+</ul>
+</li>
+</ul>
+<h2 id="buiten-portflow">BUITEN PORTFLOW</h2>
+<h3 id="methodisch-handelen-2">Methodisch handelen</h3>
+<h4 id="3-1-1-richt-in-overleg-projecten-in-volgens-de-development-lifecycle">3.1.1 Richt in overleg projecten in volgens de development-lifecycle.</h4>
+<ul>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/73">user-story</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/13">user-story</a>
+<ul>
+<li>in subissues is dlc</li>
+</ul>
+</li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/pull/81">pull request</a></li>
+</ul>
+<h4 id="3-1-2-combineert-onderbouwd-principes-standaarden-en-best-practices-op-het-gebied-van-frontend-design-en-development-om-een-oplossing-voor-een-opdrachtgever-te-realiseren">3.1.2 Combineert onderbouwd principes, standaarden en best-practices op het gebied van frontend design en development om een oplossing voor een opdrachtgever te realiseren.</h4>
+<ul>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/19">sveltekit structuur</a>
+<ul>
+<li><a href="https://github.com/vsheo/your-tribe-for-life-profile-card/issues/21">profile card structuur</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/44">mappen structuur na feedback</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/35">dry code: colors</a></li>
+</ul>
+<h4 id="3-1-3-houdt-rekening-met-belangen-van-eindgebruikers-valideert-door-middel-van-testen-en-verwerkt-testresultaten">3.1.3 Houdt rekening met belangen van eindgebruikers, valideert door middel van testen en verwerkt testresultaten.</h4>
+<ul>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/63">component testing 1</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/71">component testing 2</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/pull/65">PR team heeft component getest en ik heb feedback verwerkt</a></li>
+</ul>
+<h3 id="samenwerken-2">Samenwerken</h3>
+<h4 id="3-2-1-organiseert-samenwerking-en-signaleert-verbeterpunten-op-gebied-van-efficientie-en-effectiviteit">3.2.1 Organiseert samenwerking en signaleert verbeterpunten op gebied van efficiëntie en effectiviteit.</h4>
+<ul>
+<li><a href="https://github.com/orgs/fdnd-agency/projects/81/views/1">issues toewijzen</a>
+<ul>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/blob/dev/CONTRIBUTING.md#issues-toegewezen">issues toewijzen</a></li>
+</ul>
+</li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/pull/79">feedback PR 1</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/pull/83">feedback PR 2</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/pull/80">feedback PR 3</a></li>
+</ul>
+<h4 id="3-2-2-draagt-verantwoording-voor-eigen-resultaten-benoemt-teamresultaten-en-informeert-belanghebbenden-over-de-voortgang">3.2.2 Draagt verantwoording voor eigen resultaten, benoemt teamresultaten en informeert belanghebbenden over de voortgang.</h4>
+<ul>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/35">goede uitleg van wat ik doe</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/33">datamap</a></li>
+</ul>
+<h4 id="3-2-3-kan-omgaan-met-diversiteit-binnen-teams-en-handelt-respectvol-naar-anderen">3.2.3 Kan omgaan met diversiteit binnen teams en handelt respectvol naar anderen.</h4>
+<ul>
+<li>ines ik vaak stil als ik en mikiyas aan het overleggen/discusieren zijn. ik vraag dan regelmatig wat ines ervan vindt en dan geeft ze wel haar mening</li>
+<li>ik praat respectvol men mijn teamleden</li>
+<li>als ik niet aanwezzig kan zijn, dan meld ik dat optijd</li>
+</ul>
+<h3 id="communiceren-2">Communiceren</h3>
+<h4 id="3-3-1-luistert-vat-samen-verifieert-en-vraagt-door-tot-een-boodschap-helder-is">3.3.1 Luistert, vat samen, verifieert en vraagt door tot een boodschap helder is.</h4>
+<ul>
+<li><a href="https://docs.google.com/document/d/16YHfHRR1KZUtSo1DnBd9UUtTft9ifPG6e_3LImPG0Nk/edit?tab=t.0">sprint review notes</a>\</li>
+<li>debriefing in downloads</li>
+</ul>
+<h4 id="3-3-2-kan-ontwerpkeuzes-eigen-ideeen-en-producten-overtuigend-overbrengen-aan-belanghebbenden">3.3.2 Kan ontwerpkeuzes, eigen ideeën en producten overtuigend overbrengen aan belanghebbenden.</h4>
+<ul>
+<li><a href="https://codepen.io/vrsh/pen/GgoNRgZ?editors=0100">codepen playground area waar teamleden kunnen oefenen/kijken hoe onze kleuren werken</a></li>
+<li><a href="https://github.com/vsheo/jam-staq-stakk-and-stack-archive/wiki">frameworks samenvatting instalatie &amp; project inrichting</a>
+<ul>
+<li><a href="https://gist.github.com/vsheo">framework UX &amp; DX plus en min punten</a></li>
+</ul>
+</li>
+</ul>
+<h4 id="3-3-3-documenteert-op-professionele-wijze-en-bespreekt-voortgang-binnen-het-team">3.3.3 Documenteert op professionele wijze en bespreekt voortgang binnen het team.</h4>
+<ul>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/63">testing issues</a>
+<ul>
+<li>documenteerd de problemen en hoe ik die opgelost heb</li>
+</ul>
+</li>
+</ul>
+<h3 id="probleemoplossend-vermogen-2">Probleemoplossend vermogen</h3>
+<h4 id="3-4-1-analyseert-een-vraag-signaleert-knelpunten-en-kiest-onderbouwd-een-oplossingsrichting">3.4.1 Analyseert een vraag, signaleert knelpunten en kiest onderbouwd een oplossingsrichting.</h4>
+<ul>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/76">directus add html elementen aan tekst</a></li>
+</ul>
+<h4 id="3-4-2-schetst-om-gedachten-en-processen-te-verkennen-abstracte-begrippen-over-te-brengen-en-de-oplossingsrichting-inzichtelijk-te-maken">3.4.2 Schetst om gedachten en processen te verkennen, abstracte begrippen over te brengen en de oplossingsrichting inzichtelijk te maken.</h4>
+<ul>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/3#issuecomment-3325437106">shets 1</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/16#issuecomment-3325440878">schets 2</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/19">schets 3</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/33">schets 4</a></li>
+</ul>
+<h4 id="3-4-3-bedenkt-en-implementeert-complexe-frontend-code-en-gebruikt-daarbij-tools-en-frameworks">3.4.3 Bedenkt en implementeert complexe frontend code en gebruikt daarbij tools en frameworks.</h4>
+<ul>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/blob/dev/src/lib/components/ContainerProjectCard.svelte">component</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/blob/dev/static/styles/styleguide.css">CSS: color function &amp; color-mix</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/blob/dev/src/lib/index.js">index.js export</a>
+<ul>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/blob/dev/src/routes/%2Bpage.svelte">page import</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="lerend-vermogen-2">Lerend vermogen</h3>
+<h4 id="3-5-1-volgt-aangeboden-internationale-ontwikkelingen-in-het-vakgebied-en-maakt-onder-begeleiding-keuzes-over-eigen-ontwikkeling">3.5.1 Volgt aangeboden internationale ontwikkelingen in het vakgebied en maakt onder begeleiding keuzes over eigen ontwikkeling.</h4>
+<ul>
+<li><a href="/i-love-web/performance-now-dag-1/">perf now bijgewoond en aantekeningen gemaakt zodat ik later zelf verder kan onderzoeken</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/35">materie eigen gemaakt CSS</a></li>
+<li><a href="https://github.com/fdnd-agency/designingforrecognition/issues/19">materie eigen gemaakt svelte structuur</a>
+<ul>
+<li><a href="https://github.com/vsheo/your-tribe-for-life-profile-card/issues/21">samenvatting mappen en files</a></li>
+</ul>
+</li>
+<li><a href="https://codepen.io/vrsh/pen/bNEGMJO">corner-shape uitgezocht</a>
+<ul>
+<li><a href="/i-love-web/Living-standards-S14/">wiki samenvatting</a></li>
+</ul>
+</li>
+</ul>
+<h4 id="3-5-2-maakt-aangeboden-en-zelf-gevonden-materie-eigen-gebruikt-dit-bij-leertaken-deelt-ervaring-binnen-de-tribe-en-leert-van-anderen">3.5.2 Maakt aangeboden en zelf gevonden materie eigen, gebruikt dit bij leertaken, deelt ervaring binnen de tribe en leert van anderen.</h4>
+<ul>
+<li><a href="https://github.com/vsheo/jam-staq-stakk-and-stack-archive/wiki">frameworks opzetten samenvattingen</a></li>
+<li><a href="https://codepen.io/vrsh/pen/myVKYWp">codepen nav to id</a></li>
+<li><a href="https://codepen.io/vrsh/pen/myVWJJL">codepen intersection ob vb</a></li>
+<li><a href="https://codepen.io/vrsh/pen/dPGOOWQ">codepen form voorbeeld</a></li>
+<li><a href="https://codepen.io/vrsh/pen/Ggojboj">codepen slider vb</a></li>
+</ul>
+<h4 id="3-5-3-kent-eigen-capaciteiten-en-beperkingen-waardeert-het-vermogen-van-anderen-en-maakt-dit-bespreekbaar">3.5.3 Kent eigen capaciteiten en beperkingen, waardeert het vermogen van anderen en maakt dit bespreekbaar.</h4>
+<ul>
+<li><a href="/i-love-web/sprint-15-checkout-4/#mentor-feedback">mentor reflectie</a></li>
+</ul>
+
+            </main>
+        </div>
+    
+
+</body></html>

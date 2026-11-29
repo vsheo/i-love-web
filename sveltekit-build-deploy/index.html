@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sveltekit build &amp; deploy</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h2"><a href="#commands-in-volgorde">commands in volgorde</a></li><li class="toc-h2"><a href="#files-aangemaakt">files aangemaakt</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <p><a href="https://svelte.dev/docs/kit/building-your-app">build &amp; deploy uitleg</a></p>
+<p>hieruit alleen <code>building your app</code>, <code>addapters</code> en <code>netlify gevolgd</code></p>
+<h2 id="commands-in-volgorde">commands in volgorde</h2>
+<ul>
+<li>npm install</li>
+<li>npm i -D @sveltejs/adapter-netlify</li>
+<li>npx sv create . (package.json file aanmaken in de huidige project)</li>
+<li>npm run dev om localhost te starten</li>
+</ul>
+<h2 id="files-aangemaakt">files aangemaakt</h2>
+<ul>
+<li>+layout.server.js</li>
+<li>+svelte.config.js</li>
+<li>netlify.toml</li>
+<li>+page.server.js</li>
+</ul>
+
+            </main>
+        </div>
+    
+
+</body></html>

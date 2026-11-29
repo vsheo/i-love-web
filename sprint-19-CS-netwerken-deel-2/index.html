@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sprint 19 · Cyber security · Netwerken deel 2</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h1"><a href="#packet-tracer-cli-geavanceerde-router-switch-configuratie-samenvatting">Packet Tracer CLI &amp; Geavanceerde Router/Switch Configuratie - Samenvatting</a></li><li class="toc-h2"><a href="#1-cli-command-line-interface">1. CLI (Command Line Interface)</a></li><li class="toc-h2"><a href="#2-router-configuratie-basis">2. Router Configuratie (Basis)</a></li><li class="toc-h2"><a href="#3-static-routing">3. Static Routing</a></li><li class="toc-h2"><a href="#4-beveiliging-van-apparaten">4. Beveiliging van apparaten</a></li><li class="toc-h2"><a href="#5-show-commando-s-monitoren">5. Show Commando’s (Monitoren)</a></li><li class="toc-h2"><a href="#6-back-up-configuratie-via-ftp">6. Back-up configuratie via FTP</a></li><li class="toc-h2"><a href="#7-router-als-dhcp-server">7. Router als DHCP-server</a></li><li class="toc-h2"><a href="#8-praktische-tips-cli">8. Praktische tips CLI</a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <h1 id="packet-tracer-cli-geavanceerde-router-switch-configuratie-samenvatting">Packet Tracer CLI &amp; Geavanceerde Router/Switch Configuratie - Samenvatting</h1>
+<hr>
+<h2 id="1-cli-command-line-interface">1. CLI (Command Line Interface)</h2>
+<ul>
+<li>
+<p>GUI is makkelijk om te leren, CLI is realistischer en krachtiger.</p>
+</li>
+<li>
+<p>Toegang tot CLI:</p>
+<ul>
+<li>Verbind via consolekabel (admin-pc → switch/router)</li>
+<li>Open terminal op PC → instellingen laten zoals ze zijn → OK</li>
+</ul>
+</li>
+<li>
+<p>Modusniveaus:</p>
+<table>
+<thead>
+<tr>
+<th>Modus</th>
+<th>Prompt</th>
+<th>Mogelijkheden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User</td>
+<td>Switch&gt;</td>
+<td>Enkel basis show commando’s</td>
+</tr>
+<tr>
+<td>Privileged</td>
+<td>Switch#</td>
+<td>Alle show commando’s + configuratie starten</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>Switch(config)#</td>
+<td>Apparaten en interfaces configureren</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Switch(config-if)#</td>
+<td>Poorten configureren (speed, duplex, shutdown)</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Handige commando’s:</p>
+<ul>
+<li>enable: ga van user naar privileged modus</li>
+<li>configure terminal / conf t: ga naar configuratiemodus</li>
+<li>interface FastEthernet 0/x: selecteer een poort om te configureren</li>
+<li>shutdown / no shutdown: poort uit / aan</li>
+<li>speed 10 / speed 100: poortsnelheid instellen</li>
+<li>duplex half / duplex full: half / full duplex instellen</li>
+<li>show running-config: toon huidige configuratie</li>
+<li>hostname <naam>: pas de hostnaam aan</naam></li>
+<li>show ip interface brief: overzicht van poorten en IP-status</li>
+<li>reload: herstart apparaat</li>
+<li>copy running-config startup-config: sla configuratie op</li>
+<li>write erase: reset configuratie</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="2-router-configuratie-basis">2. Router Configuratie (Basis)</h2>
+<ul>
+<li>IP-adressen instellen op interfaces:
+<ul>
+<li>R0&gt; enable</li>
+<li>R0# configure terminal</li>
+<li>R0(config)# interface FastEthernet0/0</li>
+<li>R0(config-if)# ip address 192.168.1.1 255.255.255.0</li>
+<li>R0(config-if)# no shutdown</li>
+</ul>
+</li>
+<li>Serial interface extra: clock-rate nodig voor router-naar-router verbinding:
+<ul>
+<li>R0(config)# interface Serial0/1/0</li>
+<li>R0(config-if)# ip address 192.168.2.1 255.255.255.0</li>
+<li>R0(config-if)# clock rate 64000</li>
+<li>R0(config-if)# no shutdown</li>
+</ul>
+</li>
+<li>Hostnaam instellen: hostname R0</li>
+</ul>
+<hr>
+<h2 id="3-static-routing">3. Static Routing</h2>
+<ul>
+<li>Nodig om routers te leren onbekende netwerken te bereiken</li>
+<li>Commando: ip route <network-id> <subnet-mask> <next-hop-ip></next-hop-ip></subnet-mask></network-id></li>
+<li>Voorbeeld:
+<ul>
+<li>R0(config)# ip route 192.168.3.0 255.255.255.0 192.168.2.2</li>
+<li>R1(config)# ip route 192.168.1.0 255.255.255.0 192.168.2.1</li>
+</ul>
+</li>
+<li>Controle: show ip route toont welke netwerken bekend zijn</li>
+</ul>
+<hr>
+<h2 id="4-beveiliging-van-apparaten">4. Beveiliging van apparaten</h2>
+<ol>
+<li>Console-wachtwoord:
+<ul>
+<li>line console 0</li>
+<li>login</li>
+<li>password Welkom01</li>
+</ul>
+</li>
+<li>Telnet-wachtwoord / remote login:
+<ul>
+<li>line vty 0 4</li>
+<li>login local</li>
+<li>username Adnan password Welkom01</li>
+</ul>
+</li>
+<li>Enable-password (privileged mode):
+<ul>
+<li>enable password Welkom01</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li>Test: console / telnet vraagt eerst login, daarna enable password</li>
+</ul>
+<hr>
+<h2 id="5-show-commando-s-monitoren">5. Show Commando’s (Monitoren)</h2>
+<table>
+<thead>
+<tr>
+<th>Commando</th>
+<th>Functie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>show version</td>
+<td>IOS-versie en apparaatinfo</td>
+</tr>
+<tr>
+<td>show mac address-table</td>
+<td>Verbonden MAC-adressen</td>
+</tr>
+<tr>
+<td>show arp</td>
+<td>IP ↔ MAC koppeling</td>
+</tr>
+<tr>
+<td>show ip interface brief</td>
+<td>Overzicht interfaces en status</td>
+</tr>
+<tr>
+<td>show history</td>
+<td>Voorgaande commando’s</td>
+</tr>
+<tr>
+<td>show tech-support</td>
+<td>Alles in 1 overzicht (versie, config, interfaces)</td>
+</tr>
+<tr>
+<td>show users</td>
+<td>Ingelogde gebruikers</td>
+</tr>
+<tr>
+<td>show ip route</td>
+<td>Routing table</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>In configuratiemodus gebruik: do <show-commando></show-commando></li>
+</ul>
+<hr>
+<h2 id="6-back-up-configuratie-via-ftp">6. Back-up configuratie via FTP</h2>
+<ul>
+<li>Back-up running-config naar FTP-server:
+<ul>
+<li>Router&gt; enable</li>
+<li>Router# configure terminal</li>
+<li>Router(config)# ip ftp username cisco</li>
+<li>Router(config)# ip ftp password cisco</li>
+<li>Router(config)# do copy running-config ftp:</li>
+</ul>
+</li>
+<li>Herstel: copy ftp: running-config</li>
+</ul>
+<hr>
+<h2 id="7-router-als-dhcp-server">7. Router als DHCP-server</h2>
+<ul>
+<li>DHCP geeft automatisch IP-adressen uit:
+<ul>
+<li>Router&gt; enable</li>
+<li>Router# configure terminal</li>
+<li>Router(config)# ip dhcp pool Adressen</li>
+<li>Router(dhcp-config)# network 192.168.1.0 255.255.255.0</li>
+<li>Router(dhcp-config)# default-router 192.168.1.1</li>
+</ul>
+</li>
+<li>Controle: show ip dhcp binding toont toegewezen IP’s</li>
+<li>Remote DHCP via router (ip helper-address):
+<ul>
+<li>R2(config)# interface fa0/0</li>
+<li>R2(config-if)# ip helper-address 192.168.1.1</li>
+</ul>
+</li>
+<li>Hiermee worden broadcast DHCP-verzoeken omgezet naar unicast naar de DHCP-server</li>
+</ul>
+<hr>
+<h2 id="8-praktische-tips-cli">8. Praktische tips CLI</h2>
+<ul>
+<li>Leer modusniveaus goed: User → Privileged → Config → Interface</li>
+<li>Gebruik ? om beschikbare commando’s te zien</li>
+<li>Save configuratie: copy running-config startup-config</li>
+<li>Test connectiviteit:
+<ul>
+<li>ping <ip>: check of apparaat bereikbaar is</ip></li>
+<li>tracert <ip>: volg pakketpad door netwerk</ip></li>
+</ul>
+</li>
+<li>DHCP dynamisch, statisch IP handmatig instellen</li>
+<li>Beveiliging: Console, Telnet en Enable passwords altijd instellen</li>
+</ul>
+
+            </main>
+        </div>
+    
+
+</body></html>

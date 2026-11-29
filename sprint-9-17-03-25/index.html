@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sprint 9 · Check-out 1 · 17-03-25</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                
+            </div>
+            <main>
+                <p>workshop van vandaag
+https://github.com/fdnd-task/the-web-is-for-everyone-interactive-functionality/blob/main/docs/user-generated-content.md</p>
+<p>progressive enhancement
+bepaal de core functionaliteit van wat je wilt gaan maken
+volgende stap bouwen met de simpleste techniek die je kent. vaak is dat html en daarna mobile firtst css.
+daarna komt enhancen, dat is beter css of client side javascript</p>
+<p>rappe websites
+responsiev
+accessible
+performant
+progressive enhancement</p>
+<p>schetsen en wireflow gemaakt voor een user story.
+https://github.com/vsheo/the-web-is-for-everyone-interactive-functionality/issues/15</p>
+<p>post url voor milledoni bookmark lijst
+https://fdnd-agency.directus.app/items/milledoni_users?fields=<em>.</em></p>
+<p>post route code voor een like</p>
+<p>/ Maak een POST route voor de index; hiermee kun je bijvoorbeeld formulieren afvangen
+app.post('/student/:id', async function (request, response) {
+// Je zou hier data kunnen opslaan, of veranderen, of wat je maar wilt
+console.log('wheee ik heb een post gekregen')</p>
+<p>// Haal de data van de persoon op
+const personDetailResponse = await fetch('https://fdnd.directus.app/items/person/' + request.params.id)
+const personDetailResponseJSON = await personDetailResponse.json()
+console.log(personDetailResponseJSON.data.team)</p>
+<p>// Bereken de nieuwe waarde voor likes
+let newLikes = personDetailResponseJSON.data.team + 1
+console.log(newLikes)</p>
+<p>// Voeg de nieuwe waarde toe aan de persoon in directus
+const patchResponse = await fetch('https://fdnd.directus.app/items/person/' + request.params.id, {
+method: 'PATCH',
+headers: {
+'Content-Type': 'application/json',
+},
+body: JSON.stringify({
+team: newLikes,
+}),
+})
+console.log(patchResponse)</p>
+<p>// Redirect naar GET op /student/:id
+response.redirect(303, '/student/' + request.params.id)
+})</p>
+
+            </main>
+        </div>
+    
+
+</body></html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sprint 8 · Check-out 6 · 12-03-25</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                
+            </div>
+            <main>
+                <p>dit was de workshop van vandaag
+https://github.com/fdnd-task/server-side-rendering-server-side-website/blob/main/docs/data-filtering-en-template-filters.md</p>
+<p>dit zijn de lin kjes die ik heb gemaakt
+Experiment 1: Ik wil alle studenten gesorteerd op name
+https://fdnd.directus.app/items/person/?fields=name&amp;sort=name</p>
+<p>👉 Experiment 2: Ik wil alle names van studenten die een name hebben die begint met de letter D
+https://fdnd.directus.app/items/person/?fields=name&amp;sort=name&amp;filter={ "name": { "_istarts_with": "D" } }</p>
+<p>👉 Experiment 3: Ik wil alle names van studenten die een name hebben die begint met de letter D of K
+https://fdnd.directus.app/items/person/?fields=name&amp;sort=name&amp;filter={"_or":[{"name":{"_istarts_with":"d"}},{"name":{"_istarts_with":"k"}}]}</p>
+<p>👉 Experiment 4: Ik wil alle names en birthdates van studenten die een birthdate hebben ingevuld
+https://fdnd.directus.app/items/person/?fields=name,birthdate&amp;filter={"_and":[{"name":{"_neq":"null"}},{"birthdate":{"_neq":"null"}}]}
+https://fdnd.directus.app/items/person/?fields=name,birthdate&amp;filter={"_and":[{"name":{"_nnull":"true"}},{"birthdate":{"_nnull":"true"}}]}</p>
+<p>👉 Experiment 5: Ik wil alle names en birthdates van studenten met een birthdate in 2002</p>
+<p>👉 Experiment 6: Haal een lijst van alle unieke fav_tag op, en laat zien hoeveel mensen die tag hebben</p>
+<p>liquid documentatie
+https://shopify.github.io/liquid/</p>
+<p>floor
+join
+replace
+where
+reverse</p>
+<p>floor
+Rounds an input down to the nearest whole number. Liquid tries to convert the input to a number before the filter is applied</p>
+<p>join
+Combines the items in an array into a single string using the argument as a separator</p>
+<p>replace
+Replaces every occurrence of the first argument in a string with the second argument</p>
+<p>where
+Creates an array including only the objects with a given property value, or any truthy value by default</p>
+<p>reverse
+Reverses the order of the items in an array. reverse cannot reverse a string</p>
+
+            </main>
+        </div>
+    
+
+</body></html>

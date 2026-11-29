@@ -1,0 +1,809 @@
+<!DOCTYPE html><html lang="en"><head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Semester 4 · midterm (v1)</title>
+        <link rel="stylesheet" href="/i-love-web/assets/ilw.css">
+        <link rel="stylesheet" href="/i-love-web/assets/style.css">
+        <script src="/i-love-web/assets/main.js" defer=""></script>
+        <link rel="stylesheet" href="/i-love-web/assets/prism-vsc-dark-plus.css">
+        <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    </head>
+    <body class="neutral">
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol><li class="toc-h1"><a href="#bewijslast">Bewijslast</a></li><li class="toc-h2"><a href="#methodisch-handelen">Methodisch handelen</a></li><li class="toc-h3"><a href="#4-1-1-richt-projecten-efficient-en-effectief-in-volgens-de-development-lifecycle-en-houdt-rekening-met-de-beschikbare-tijd">4.1.1 Richt projecten efficiënt en effectief in volgens de development-lifecycle en houdt rekening met de beschikbare tijd.</a></li><li class="toc-h3"><a href="#arkaive-project-setup-en-documentatie">Arkaive project setup en documentatie</a></li><li class="toc-h3"><a href="#4-1-2-combineert-principes-standaarden-best-practices-en-conventies-op-het-gebied-van-frontend-design-en-development-en-zet-deze-flexibel-en-onderbouwd-in-om-een-passende-oplossing-voor-een-opdrachtgever-te-realiseren">4.1.2 Combineert principes, standaarden, best-practices en conventies op het gebied van frontend design en development en zet deze flexibel en onderbouwd in om een passende oplossing voor een opdrachtgever te realiseren.</a></li><li class="toc-h3"><a href="#frontend-best-practices-zoals-atomic-design-toepassen-op-een-python-project">Frontend best practices zoals Atomic Design toepassen op een Python project</a></li><li class="toc-h3"><a href="#dry-code-python">DRY code Python</a></li><li class="toc-h3"><a href="#variable-font-arkaive">Variable font Arkaive</a></li><li class="toc-h3"><a href="#4-1-3-bewaakt-belangen-van-eindgebruikers-valideert-door-middel-van-testen-en-verwerkt-testresultaten">4.1.3 Bewaakt belangen van eindgebruikers, valideert door middel van testen en verwerkt testresultaten.</a></li><li class="toc-h3"><a href="#color-palette-arkaive">Color palette Arkaive</a></li><li class="toc-h3"><a href="#controls-terugbrengen-na-interactie-hackathon">Controls terugbrengen na interactie (Hackathon)</a></li><li class="toc-h2"><a href="#samenwerken">Samenwerken</a></li><li class="toc-h3"><a href="#4-2-1-organiseert-samenwerking-reflecteert-op-efficientie-en-effectiviteit-en-stuurt-bij-waar-nodig">4.2.1 Organiseert samenwerking, reflecteert op efficiëntie en effectiviteit en stuurt bij waar nodig.</a></li><li class="toc-h3"><a href="#teamgenoot-begeleiden-tijdens-python-opdracht">Teamgenoot begeleiden tijdens Python opdracht</a></li><li class="toc-h3"><a href="#samenwerken-aan-risicomanagement-opdracht">Samenwerken aan risicomanagement opdracht</a></li><li class="toc-h3"><a href="#4-2-2-draagt-verantwoording-voor-eigen-en-teamresultaten-en-stuurt-verwachtingen-van-belanghebbenden">4.2.2 Draagt verantwoording voor eigen en teamresultaten en stuurt verwachtingen van belanghebbenden.</a></li><li class="toc-h3"><a href="#feedback-geven-en-ontvangen-tijdens-hackathon">Feedback geven en ontvangen tijdens hackathon</a></li><li class="toc-h3"><a href="#4-2-3-houdt-rekening-met-diversiteit-binnen-teams-en-handelt-respectvol-naar-anderen">4.2.3 Houdt rekening met diversiteit binnen teams en handelt respectvol naar anderen.</a></li><li class="toc-h3"><a href="#teamgenoot-begeleiden-tijdens-python-opdracht-2">Teamgenoot begeleiden tijdens Python opdracht</a></li><li class="toc-h2"><a href="#communiceren">Communiceren</a></li><li class="toc-h3"><a href="#4-3-1-betrekt-gesprekspartners-luistert-vat-samen-verifieert-en-vraagt-door-tot-een-boodschap-helder-is">4.3.1 Betrekt gesprekspartners, luistert, vat samen, verifieert en vraagt door tot een boodschap helder is.</a></li><li class="toc-h3"><a href="#database-feedback-vragen-bij-fdnd-agency">Database feedback vragen bij FDND Agency</a></li><li class="toc-h3"><a href="#4-3-2-presenteert-en-onderbouwt-op-overtuigende-wijze-ontwerpkeuzes-eigen-ideeen-en-producten-passend-bij-het-publiek">4.3.2 Presenteert en onderbouwt op overtuigende wijze ontwerpkeuzes, eigen ideeën en producten passend bij het publiek.</a></li><li class="toc-h3"><a href="#weekly-hack-presentatie-firefox-148">Weekly hack presentatie: Firefox 148</a></li><li class="toc-h3"><a href="#4-3-3-documenteert-op-professionele-wijze-en-bespreekt-voortgang-met-belanghebbenden">4.3.3 Documenteert op professionele wijze en bespreekt voortgang met belanghebbenden.</a></li><li class="toc-h3"><a href="#documentatie-bijhouden-voor-arkaive">Documentatie bijhouden voor Arkaive</a></li><li class="toc-h2"><a href="#probleemoplossend-vermogen">Probleemoplossend vermogen</a></li><li class="toc-h3"><a href="#4-4-1-analyseert-een-vraag-signaleert-knelpunten-kiest-onderbouwd-oplossingsrichting-en-valideert-resultaten">4.4.1 Analyseert een vraag, signaleert knelpunten, kiest onderbouwd oplossingsrichting en valideert resultaten.</a></li><li class="toc-h3"><a href="#issue-templates-als-plan-van-aanpak-voor-arkaive">Issue templates als plan van aanpak voor Arkaive</a></li><li class="toc-h3"><a href="#windows-gebruiker-aanmaken-via-python-en-telegram-bot">Windows gebruiker aanmaken via Python en Telegram bot</a></li><li class="toc-h3"><a href="#4-4-2-schetst-om-gedachten-en-processen-bespreekbaar-te-maken-abstracte-begrippen-over-te-brengen-en-de-oplossingsrichting-inzichtelijk-te-maken">4.4.2 Schetst om gedachten en processen bespreekbaar te maken, abstracte begrippen over te brengen en de oplossingsrichting inzichtelijk te maken.</a></li><li class="toc-h3"><a href="#designs-maken-voor-arkaive">Designs maken voor Arkaive</a></li><li class="toc-h3"><a href="#4-4-3-bedenkt-en-implementeert-complexe-frontend-code-en-gebruikt-daarbij-de-fundamentele-principes-van-het-web-api-s-databases-tools-en-frameworks">4.4.3 Bedenkt en implementeert complexe frontend code en gebruikt daarbij de fundamentele principes van het web, API's, databases, tools en frameworks.</a></li><li class="toc-h2"><a href="#lerend-vermogen">Lerend vermogen</a></li><li class="toc-h3"><a href="#4-5-1-blijft-op-de-hoogte-van-internationale-ontwikkelingen-in-het-vakgebied-omarmt-verandering-en-maakt-zelfstandig-keuzes-over-eigen-ontwikkeling">4.5.1 Blijft op de hoogte van internationale ontwikkelingen in het vakgebied, omarmt verandering en maakt zelfstandig keuzes over eigen ontwikkeling.</a></li><li class="toc-h3"><a href="#full-stack-development-uitproberen-met-arkaive">Full stack development uitproberen met Arkaive</a></li><li class="toc-h3"><a href="#wekelijkse-voorbereiding-weekly-hack-presentaties">Wekelijkse voorbereiding Weekly Hack presentaties</a></li><li class="toc-h3"><a href="#4-5-2-maakt-zelfstandig-nieuwe-materie-eigen-gebruikt-dit-bij-beroepstaken-deelt-ervaring-met-belanghebbenden-en-leert-van-anderen">4.5.2 Maakt zelfstandig nieuwe materie eigen, gebruikt dit bij beroepstaken, deelt ervaring met belanghebbenden en leert van anderen.</a></li><li class="toc-h3"><a href="#project-board-opzetten-voor-arkaive">Project board opzetten voor Arkaive</a></li><li class="toc-h3"><a href="#figma-zelfstandig-leren-en-kennis-delen-met-de-squad">Figma zelfstandig leren en kennis delen met de squad</a></li><li class="toc-h3"><a href="#4-5-3-kent-eigen-capaciteiten-en-beperkingen-waardeert-het-vermogen-van-anderen-maakt-dit-bespreekbaar-en-schakelt-zelfstandig-hulp-in-waar-nodig">4.5.3 Kent eigen capaciteiten en beperkingen, waardeert het vermogen van anderen, maakt dit bespreekbaar en schakelt zelfstandig hulp in waar nodig.</a></li><li class="toc-h3"><a href="#stappen-zetten-richting-full-stack-development-in-sprint-19">Stappen zetten richting full stack development in sprint 19</a></li><li class="toc-h3"><a href="#section"></a></li></ol>
+                </aside>
+            </div>
+            <main>
+                <p>Template:</p>
+<pre><code>### 
+&amp;lt;details&amp;gt;
+&amp;lt;summary&amp;gt;STARR&amp;lt;/summary&amp;gt;
+
+**Situatie**  
+
+**Taak**  
+
+**Actie**  
+
+**Resultaat**  
+&amp;lt;/details&amp;gt;
+</code></pre>
+<h1 id="bewijslast">Bewijslast</h1>
+<h2 id="methodisch-handelen">Methodisch handelen</h2>
+<h3 id="4-1-1-richt-projecten-efficient-en-effectief-in-volgens-de-development-lifecycle-en-houdt-rekening-met-de-beschikbare-tijd">4.1.1 Richt projecten efficiënt en effectief in volgens de development-lifecycle en houdt rekening met de beschikbare tijd.</h3>
+<blockquote>
+<p>project board opschonen voor volgende team<br>
+moscow, user story<br>
+hoeveel grip je hebt op je werk</p>
+</blockquote>
+<hr>
+<h3 id="arkaive-project-setup-en-documentatie">Arkaive project setup en documentatie</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie</strong><br>
+Aan het begin van semester 2 startte ik een eigen project genaamd Arkaive. Omdat mijn aandacht voornamelijk bij mijn cybersecurity minor lag, besteedde ik weinig tijd aan dit project en werkte ik er onregelmatig aan.</p>
+<p><strong>Taak</strong><br>
+Ik wilde het project goed opzetten zodat ik, ondanks de onregelmatige aandacht, altijd snel weer kon oppakken waar ik gebleven was.</p>
+<p><strong>Actie</strong><br>
+Ik heb een projectboard opgezet en issue templates aangemaakt met bijbehorende documentatie over waarvoor elke template gebruikt wordt. Daarnaast heb ik de issues geprioriteerd: eerst fonts en kleuren kiezen, daarna designs maken, vervolgens de database opzetten en tot slot API endpoints aanmaken zodat frontend en backend met elkaar kunnen communiceren.</p>
+<p><strong>Resultaat</strong><br>
+Door het projectboard en de documentatie goed op te zetten kon ik makkelijk terugvinden wat mijn ideeën waren en hoe ik te werk moest gaan. Hoewel ik door de lange tussenpozen soms vergat welke issue template ik nodig had of wat mijn ideeën waren, zorgde de documentatie ervoor dat ik nieuwe issues consistent kon aanmaken op dezelfde manier als voorheen.</p>
+<p>Bewijs:</p>
+<ul>
+<li><a href="/i-love-web/Project-Board-Workflow/">Projectboard blog</a></li>
+<li><a href="https://github.com/vsheo/Arkaive/blob/main/docs/workflow/issue-templates.md">issue templates documentatie</a></li>
+<li><a href="https://github.com/vsheo/Arkaive/tree/main/.github/ISSUE_TEMPLATE">issue templates</a></li>
+</ul>
+<details>
+<summary>Projectboard overzicht</summary>
+<p><img src="https://github.com/user-attachments/assets/d4a297e2-a476-4010-9777-9357cc7b1294" alt="411-arkaive-projectboard"></p>
+</details>
+<details>
+<summary>Epic template</summary>
+<p><img src="https://github.com/user-attachments/assets/1ef898fb-b379-4577-9577-a3ceb4d73614" alt="411-arkaive-epic"></p>
+</details>
+<details>
+<summary>User story template</summary>
+<p><img src="https://github.com/user-attachments/assets/977610ca-08c1-483d-9f55-bec360e0b382" alt="411-arkaive-user-story"></p>
+</details>
+<details>
+<summary>Task template</summary>
+<p><img src="https://github.com/user-attachments/assets/9154ecb1-f8cf-446e-b096-7c2d6ebe5d0b" alt="411-arkaive-task"></p>
+</details>
+<details>
+<summary>Blog delen op projectboard</summary>
+<p><img src="https://github.com/user-attachments/assets/74834cd5-1a55-47b7-9167-5e43ce18821a" alt="projectboard blog delen"></p>
+</details>
+</details>
+<hr>
+<h3 id="4-1-2-combineert-principes-standaarden-best-practices-en-conventies-op-het-gebied-van-frontend-design-en-development-en-zet-deze-flexibel-en-onderbouwd-in-om-een-passende-oplossing-voor-een-opdrachtgever-te-realiseren">4.1.2 Combineert principes, standaarden, best-practices en conventies op het gebied van frontend design en development en zet deze flexibel en onderbouwd in om een passende oplossing voor een opdrachtgever te realiseren.</h3>
+<blockquote>
+<p>DRY, PE, hoe import en export je files, wit ruimte, regels per regel centreren text, contrast, contributing en verwijzen naar waar je die afspraken gebruikt</p>
+</blockquote>
+<hr>
+<h3 id="frontend-best-practices-zoals-atomic-design-toepassen-op-een-python-project">Frontend best practices zoals Atomic Design toepassen op een Python project</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Tijdens mijn cybersecurity minor kreeg ik een Python leertaak waarbij ik samen met een teamgenoot een lijst van functies werkend moest krijgen. We verdeelden de taken onderling.</p>
+<details>
+<summary>Trello Python eindopdracht</summary>
+<p><img src="https://github.com/user-attachments/assets/e74568c8-3182-4fb0-9827-e3752c9e7bb0" alt="412-trello-python-eind-opdracht"></p>
+</details>
+<p><strong>Taak (T)</strong>
+Mijn verantwoordelijkheid was om een deel van de functies te implementeren. Al snel merkte ik dat mijn code, verdeeld over slechts 2 bestanden, rommelig en onoverzichtelijk werd.</p>
+<p><strong>Actie (A)</strong>
+Ik dacht na over hoe ik de code beter kon indelen en kwam uit op Atomic Design. Ik paste dit als volgt toe:</p>
+<ul>
+<li><strong>Atoms</strong> -&gt; de kleinste functies, zonder geneste zelfgemaakte functies</li>
+<li><strong>Molecules</strong> -&gt; functies die een of meerdere atoms bevatten met extra logica</li>
+<li><strong>Organisms</strong> -&gt; async functies die als slash commands in een Telegram-chat worden uitgevoerd</li>
+</ul>
+<p><a href="https://github.com/vsheo/Minor-AD-CS-blok-3/issues/33">refactor volgens atomic design</a></p>
+<details>
+<summary>Python atomic refactor</summary>
+<p><img src="https://github.com/user-attachments/assets/55e7518d-8692-4cb2-806c-6fd25b9bcebb" alt="412-python-atomic-refactor"></p>
+</details>
+<p><strong>Resultaat (R)</strong>
+De refactor resulteerde in een goed ingedeelde codebase die makkelijk leesbaar en schaalbaar is. Het was uiteindelijk een goede keuze om de code op deze manier te herstructureren.</p>
+<p><a href="https://github.com/vsheo/Minor-AD-CS-blok-3/tree/main/pythonTelegramBot">code in github</a></p>
+<details>
+<summary>Screenshot atomic design</summary>
+<p><img src="https://github.com/user-attachments/assets/390efc7e-d11a-4b8b-a012-b6cbb04103be" alt="412-screenshot-atomic-design"></p>
+</details>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat het loont om vooraf na te denken over de structuur van je code. De volgende keer zal ik vóór ik begin al bewuster nadenken over hoe ik mijn code overzichtelijk kan houden, in plaats van achteraf te refactoren.</p>
+</details>
+<hr>
+<h3 id="dry-code-python">DRY code Python</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Tijdens mijn cybersecurity minor kreeg ik een Python leertaak waarbij ik samen met een teamgenoot een lijst van functies werkend moest krijgen.</p>
+<p><strong>Taak (T)</strong>
+Toen ik merkte dat ik dezelfde code meerdere keren nodig had, zoals een functie om een PowerShell command uit te voeren vanuit Python, besloot ik deze te refactoren naar herbruikbare functies.</p>
+<p><strong>Actie (A)</strong>
+Ik heb alle code in de vorm van functies geschreven die aangeroepen kunnen worden waar ze nodig zijn. Zo schreef ik bijvoorbeeld een functie om PowerShell command's uit te voeren, die ik uiteindelijk 7 keer hergebruikte in plaats van dezelfde code telkens te herhalen.</p>
+<p><a href="https://github.com/vsheo/Minor-AD-CS-blok-3/blob/6ae953a9fdb11a3d6a45e35f3e8f3aeaac124778/pythonTelegramBot/molecules.py#L159-L171">run powershell command functie</a></p>
+<details>
+<summary>PowerShell functie</summary>
+<p><img src="https://github.com/user-attachments/assets/1eddb6bb-4891-4bbc-b6cb-5343972517b1" alt="412-powershell-functie"></p>
+</details>
+<details>
+<summary>Functie gebruikt 1</summary>
+<p><img src="https://github.com/user-attachments/assets/7e9c5dc4-1991-4329-b267-fe5cca51934c" alt="412-functie-gebruikt-1"></p>
+</details>
+<details>
+<summary>Functie gebruikt 2</summary>
+<p><img src="https://github.com/user-attachments/assets/5e7c7fca-3bb6-4f9c-af58-c2e0f9dbfc9a" alt="412-functie-gebruikt-2"></p>
+</details>
+<p><strong>Resultaat (R)</strong>
+Dit bleek erg handig toen ik later nieuwe features wilde toevoegen, omdat ik bestaande functies eenvoudig opnieuw kon gebruiken zonder code te dupliceren.</p>
+<details>
+<summary>Functie die later gemaakt werd 1</summary>
+<p><img src="https://github.com/user-attachments/assets/b8927b71-55fd-408c-8ae6-95d3cc792454" alt="412-functie-die-later-kwam-1"></p>
+</details>
+<details>
+<summary>Functie die later gemaakt werd 2</summary>
+<p><img src="https://github.com/user-attachments/assets/d27e0d01-679c-4142-b63b-68a902a12241" alt="412-functie-die-later-kwam-2"></p>
+</details>
+<p><strong>Reflectie (R)</strong>
+Tijdens dit project heb ik ingezien waarom het altijd handig is om met functies te werken, omdat je nooit weet of je die code op een later moment opnieuw nodig hebt.</p>
+</details>
+<hr>
+<h3 id="variable-font-arkaive">Variable font Arkaive</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Voor mijn eigen project Arkaive was ik op zoek naar een geschikt font voor de website, zodat ik dit ook in mijn designs kon gebruiken en vooraf kon zien hoe het eindresultaat eruit zou zien.</p>
+<p><strong>Taak (T)</strong>
+Ik moest een font kiezen dat zowel in de designs als op de website gebruikt kon worden.</p>
+<p><a href="https://github.com/vsheo/Arkaive/issues/15">font zoeken user story</a></p>
+<details>
+<summary>Brand font</summary>
+<p><img src="https://github.com/user-attachments/assets/6e88d2f1-74a2-4b40-9a43-e23df643681f" alt="412-brand-font"></p>
+</details>
+<p><strong>Actie (A)</strong>
+Tijdens het uitkiezen van een font dacht ik terug aan een workshop van Koop en besloot me te verdiepen in variable fonts. Uiteindelijk koos ik voor Roboto Flex als variable font, zodat ik maar een font file hoef te importeren en via CSS zelf alle variaties zoals bold en italic kan instellen.</p>
+<details>
+<summary>Verdiepen in variable fonts</summary>
+<p><img src="https://github.com/user-attachments/assets/0b68b0b9-990d-49cf-ba6f-801ebc387424" alt="412-verdiepen-in-variable-fonts"></p>
+</details>
+<p><strong>Resultaat (R)</strong>
+Ik heb nu een variable font waarmee ik alle gewenste fontvariaties zelf kan aanmaken in CSS. Daarnaast ontdekte ik dat er CLI tools bestaan om variable font files kleiner te maken, maar hier heb ik dit keer geen tijd aan besteed.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb meer geleerd over variable fonts en hoe je kunt herkennen of een font een variable font is. Ook ontdekte ik dat variable fonts veel extra's bevatten die je mogelijk niet nodig hebt. De volgende keer wil ik de CLI tool gebruiken om de font file te verkleinen.</p>
+</details>
+<hr>
+<h3 id="4-1-3-bewaakt-belangen-van-eindgebruikers-valideert-door-middel-van-testen-en-verwerkt-testresultaten">4.1.3 Bewaakt belangen van eindgebruikers, valideert door middel van testen en verwerkt testresultaten.</h3>
+<blockquote>
+<p>alles wat testing is, gerichtheid op de gebruiker. contrast performance. pr daarin staat testen die je oppakt.<br>
+een verhaal hoe je test om rekening te houden voor de eind gebruiker</p>
+</blockquote>
+<hr>
+<h3 id="color-palette-arkaive">Color palette Arkaive</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Voor mijn eigen project Arkaive wilde ik eerst een kleurenpalette bepalen voordat ik begon met het maken van designs, zodat de kleuren direct in de designs gebruikt konden worden.</p>
+<details>
+<summary>Brand colors user story</summary>
+<p><img src="https://github.com/user-attachments/assets/6b18d84b-c5f3-471d-9e77-da97adee7955" alt="413-brand-colors-user-story"></p>
+</details>
+<p><strong>Taak (T)</strong>
+Het was mijn eigen verantwoordelijkheid om een passende kleurenpalette te kiezen die professioneel overkomt en de gebruiker het gevoel geeft dat de website betrouwbaar is.</p>
+<p><strong>Actie (A)</strong>
+Ik heb eerst onderzocht welk gevoel verschillende kleuren oproepen bij mensen. Daarna probeerde ik verschillende kleurenpaletten uit in CodePen om te zien hoe de kleuren op en naast elkaar eruitzien en om het contrast te controleren. Uiteindelijk koos ik voor 2 hoofdkleuren, donkergrijs en goudgeel, elk met 4 extra varianten. Ik koos bewust voor 2 hoofdkleuren zodat ik makkelijker kon zorgen dat alle kleurcombinaties voldoende contrast hebben.</p>
+<details>
+<summary>Effect of color</summary>
+<p><img src="https://github.com/user-attachments/assets/39b3b9b7-1c8d-4e7c-ab17-33adc810bab1" alt="413-effect-of-color"></p>
+</details>
+<details>
+<summary>Palettes</summary>
+<p><img src="https://github.com/user-attachments/assets/c572d069-651a-4d30-bfac-4711f8b69b1a" alt="413-palette-1">
+<img src="https://github.com/user-attachments/assets/658a041f-2fcc-4b72-9e6e-8626892173ca" alt="413-palette-2">
+<img src="https://github.com/user-attachments/assets/9705fb49-624f-4686-a5ae-d6894e2d0643" alt="413-palette-3">
+<img src="https://github.com/user-attachments/assets/dee8006d-6cdd-48c7-8b6a-d9b72c1f1f70" alt="413-palette-4">
+<img src="https://github.com/user-attachments/assets/da937c60-8da6-46bc-ad0e-462d89f708ab" alt="413-palette-5"></p>
+</details>
+<p><strong>Resultaat (R)</strong>
+Ik had een duidelijke kleurenpalette waarmee ik kon beginnen aan de designs. Tijdens het proces merkte ik echter dat het vrijwel onmogelijk is om alle kleurcombinaties een goed contrast te geven.</p>
+<details>
+<summary>Palette final</summary>
+<p><img src="https://github.com/user-attachments/assets/91a36c49-533e-4ead-9eef-0313ba409792" alt="413-palette-final"></p>
+</details>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat het niet realistisch is om te proberen alle kleurcombinaties goed contrast te geven. De volgende keer zal ik direct regels opstellen welke kleuren nooit op elkaar mogen staan, in plaats van te proberen alle combinaties werkend te krijgen.</p>
+<p><a href="https://github.com/vsheo/Arkaive/issues/14">brand colors github issue</a></p>
+</details>
+ook voor 4.1.2
+<hr>
+<h3 id="controls-terugbrengen-na-interactie-hackathon">Controls terugbrengen na interactie (Hackathon)</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Tijdens een hackathon teamproject had een teamgenoot al de functionaliteit gemaakt om controls te tonen die uitleggen welke interacties mogelijk zijn met een 3D object. Deze controls verdwenen na de eerste interactie en kwamen nooit meer terug.</p>
+<p><strong>Taak (T)</strong>
+Ik pakte het issue op om een manier te maken waarop de gebruiker de controls terug kon brengen op het scherm.</p>
+<p><strong>Actie (A)</strong>
+Ik voegde een info button toe waarmee de controls teruggebracht kunnen worden. Tijdens het testen ontdekte ik dat de afbeeldingen die de controls aanwijzen versleept konden worden, wat de gebruikerservaring verminderde. Dit loste ik op met <code>pointer-events: none</code> op de afbeeldingen en <code>user-select: none</code> op de container. Tijdens de PR review gaf mijn team feedback om het verdwijnen en terugkomen van de controls vloeiender te maken. Dit heb ik verwerkt door een fade-in/out animatie toe te voegen, het <code>click</code> event te vervangen door <code>mousedown</code> en een <code>aria-label</code> aan de knop toe te voegen.</p>
+<p><strong>Resultaat (R)</strong>
+Het eindresultaat zijn controls die de gebruiker uitleggen welke interacties mogelijk zijn met het 3D object, zonder dat de gebruiker per ongeluk iets doet wat niet de bedoeling is of de gebruikerservaring vermindert.</p>
+<p><strong>Reflectie (R)</strong>
+Tijdens de coding spike werkte ik gehaast, waardoor ik bepaalde dingen over het hoofd zag zoals een transitie. De volgende keer wil ik niet alleen letten op wat er niet mis mag gaan, maar ook bewust aandacht besteden aan kleine verbeteringen die de gebruikerservaring verbeteren.</p>
+<p><a href="https://github.com/Nayomekaia/Hackathon/issues/24">github issue</a><br>
+<a href="https://github.com/Nayomekaia/Hackathon/pull/39">github Pull request</a></p>
+<details>
+<summary>Full PR image</summary>
+<p><img src="https://github.com/user-attachments/assets/2f866f06-170e-45af-aee8-ac54a409896d" alt="413-controls-pr-feedback verwerkt"></p>
+</details>
+</details>
+<hr>
+<p>Extra</p>
+<ul>
+<li><a href="https://github.com/Nayomekaia/Hackathon/pull/36">PR getest</a> en feedback gegeven</li>
+</ul>
+<hr>
+<h2 id="samenwerken">Samenwerken</h2>
+<h3 id="4-2-1-organiseert-samenwerking-reflecteert-op-efficientie-en-effectiviteit-en-stuurt-bij-waar-nodig">4.2.1 Organiseert samenwerking, reflecteert op efficiëntie en effectiviteit en stuurt bij waar nodig.</h3>
+<blockquote>
+<p>campvuur en retrospect, inhoeverre je hebt gedacht over de manier van samen werken verbeteren<br>
+<code>muazma portflow feedback op samenwerken</code></p>
+</blockquote>
+<hr>
+<h3 id="teamgenoot-begeleiden-tijdens-python-opdracht">Teamgenoot begeleiden tijdens Python opdracht</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Tijdens een Python teamopdracht voor mijn cybersecurity minor merkte ik dat mijn teamgenoot Muazma moeite had met mijn code begrijpen. Ze riep functies aan in bestanden zonder deze te importeren, en begreep niet wat het verschil was tussen zelfgemaakte functies en functies uit imports. Zo werkte bijvoorbeeld <code>time.time()</code> in één file maar niet in een andere, omdat die geen <code>import time</code> had.</p>
+<p><strong>Taak (T)</strong>
+Omdat het een teamopdracht was en ik zag dat ze de stof niet begreep, voelde ik me verantwoordelijk om het haar uit te leggen zodat we samen verder konden werken.</p>
+<p><strong>Actie (A)</strong>
+Ik ben samen met haar opnieuw begonnen met coderen en liet haar zien hoe ik documentatie en voorbeelden opzocht. Toen ik merkte dat ze functies probeerde aan te roepen die alleen op mijn laptop bestonden, begreep ik dat ze de Python basis nog niet volledig begreep. Ik adviseerde haar om alles in één file te houden met gerelateerde code bij elkaar, zodat ze de code beter kon overzien en begrijpen.</p>
+<p><strong>Resultaat (R)</strong>
+Uiteindelijk kon Muazma zelfstandig 3 functionaliteiten schrijven en deze uitleggen tijdens het aftekenen.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat ik zelf gewend ben code op te splitsen in functies en bestanden voor meer overzicht, maar dat dit juist onoverzichtelijk is voor iemand die Python en programmeren nog niet goed begrijpt. De volgende keer zal ik eerder rekening houden met het niveau van mijn teamgenoot bij het bepalen van de codestructuur.</p>
+<details>
+<summary>Python mijn versie</summary>
+<p><a href="https://github.com/vsheo/Minor-AD-CS-blok-3/tree/main/pythonTelegramBot">- code op github</a>
+<img src="https://github.com/user-attachments/assets/904da971-08b5-413e-8d59-5ce1c5b7cddc" alt="421-python-mijn-versie"></p>
+</details>
+<ul>
+<li>muazma's versie</li>
+</ul>
+</details>
+staat ook bij 4.2.3
+<hr>
+<h3 id="samenwerken-aan-risicomanagement-opdracht">Samenwerken aan risicomanagement opdracht</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Tijdens mijn cybersecurity minor kreeg ik wekelijks een risicomanagement opdracht samen met Muazma, met elke donderdag een deadline. De opdrachten werden op maandag gegeven en bestonden uit meerdere deeltaken per week, zoals het opstellen van een scope, een assetregister en het bepalen van kroonjuwelen.</p>
+<p><strong>Taak (T)</strong>
+Omdat Muazma naast cybersecurity ook HRM studeert, had ze soms na de maandagles nog een les voor haar andere studie. Ik probeerde in dat geval samen met haar een moment in te plannen waarop we aan de opdracht konden werken.</p>
+<p><strong>Actie (A)</strong>
+De eerste twee weken probeerde ik de opdrachten thuis zelf te maken en daarna te vergelijken met Muazma. Ik merkte echter dat ik hierdoor veel over het hoofd zag omdat ik toen nog weinig wist van cybersecurity, waardoor ik dubbel werk deed. Daarna kozen we ervoor om op woensdag, een dag waarop we meestal allebei vrij waren, samen naar school te komen en in het Wibauthuis te werken. Zo kon ik Muazma vragen of ik de goede richting op ging voordat ik ergens mee begon.</p>
+<p><strong>Resultaat (R)</strong>
+We hebben alle wekelijkse deadlines gehaald. Door samen te werken in plaats van apart zag ik meer risico's in het casusdocument en voorkwam ik dubbel werk.</p>
+<p><a href="https://github.com/users/vsheo/projects/20/views/2?filterQuery=label%3Arisicomanagement">projectboard met filter op risicomanagement issues</a></p>
+<details>
+<summary>Risicomanagement in trello board</summary>
+<p><a href="https://trello.com/b/LoYPZU38/duo-blok-3">trello board</a></p>
+<p><img src="https://github.com/user-attachments/assets/dac3c2bb-e03a-4131-958c-94712445a738" alt="421-risico-1">
+<img src="https://github.com/user-attachments/assets/09def4e3-fecf-46f6-856a-08b6687cf288" alt="421-risico-2">
+<img src="https://github.com/user-attachments/assets/a4ced517-ffa8-45c0-83eb-5945c0ec0297" alt="421-risico-3">
+<img src="https://github.com/user-attachments/assets/ac3350ec-4f51-4e5d-928b-9655ae799ce5" alt="421-risico-4">
+<img src="https://github.com/user-attachments/assets/1ce79152-ea5d-4e55-9212-63426186173a" alt="421-risico-logboek-1">
+<img src="https://github.com/user-attachments/assets/c259e2a6-d7b7-498b-8d86-4092b6cc3197" alt="421-risico-logboek-2"></p>
+</details>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat risicomanagement een belangrijk onderdeel is van cybersecurity in het werkveld, maar dat mijn interesse vooral ligt bij het technische gedeelte zoals security testen. Het documenteren van risico's, toetsen aan wetgeving en management overtuigen van aanpassingen spreekt me minder aan. Dit heeft me geholpen een duidelijker beeld te krijgen van de richting waarin ik me verder wil ontwikkelen.</p>
+<p><a href="https://dlo.mijnhva.nl/d2l/common/dialogs/quickLink/quickLink.d2l?ou=6606&amp;type=lti&amp;rcode=5A5AD6A8-DE14-49BB-9121-D347F48A3226-1581090&amp;srcou=6606&amp;launchFramed=1&amp;framedName=Portflow">eindraport in portflow</a><br>
+<a href="https://github.com/vsheo/Minor-AD-CS-blok-3/tree/main/risicomanagement">risicomanagement files op github</a></p>
+<details>
+<summary>path in portflow</summary>
+<p><img src="https://github.com/user-attachments/assets/1e9bac76-e473-499e-af08-61ab73c8b529" alt="image"></p>
+</details>
+</details>
+<hr>
+<h3 id="4-2-2-draagt-verantwoording-voor-eigen-en-teamresultaten-en-stuurt-verwachtingen-van-belanghebbenden">4.2.2 Draagt verantwoording voor eigen en teamresultaten en stuurt verwachtingen van belanghebbenden.</h3>
+<blockquote>
+<p>taken optijd af. geven en verwerken van feedback</p>
+</blockquote>
+<h3 id="feedback-geven-en-ontvangen-tijdens-hackathon">Feedback geven en ontvangen tijdens hackathon</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Tijdens de CMD FDND hackathon voor Nebula Explorer maakten we in een team van 4 personen in 3,5 dag een website. We werkten met ThreeJS en hanteerden een werkwijze met pull requests voor alle wijzigingen.</p>
+<p><strong>Taak (T)</strong>
+Als er een PR werd aangemaakt probeerde ik deze zo snel mogelijk te reviewen. Dit deed ik uit eigen initiatief, omdat ik zag dat snelle reviews belangrijk waren om de voortgang van het team niet op te houden.</p>
+<p><strong>Actie (A)</strong>
+Wanneer er een PR klaarstond zette ik mijn eigen werk even stil om de review te doen. Als ik dezelfde persoon een tweede keer om feedback hoorde vragen, prioriteerde ik die review direct. Omdat we met ThreeJS werkten en ik de code niet altijd volledig begreep, testte ik de wijzigingen in de browser om te controleren of alles werkte, ook al kon ik dan geen diepgaande code feedback geven. Daarnaast verwerkte ik zelf ook feedback die ik ontving op mijn eigen PRs. In totaal gaf ik feedback op 8 PRs en ontving ik feedback op 2 PRs, van de 18 gesloten PRs in totaal.</p>
+<p><strong>Resultaat (R)</strong>
+Door snel te reviewen werd niemand te lang opgehouden. Daarnaast zorgde het ervoor dat er nooit te veel open PRs of wijzigingen tegelijk waren, waardoor merge conflicts beperkt bleven.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat het actief bijhouden van PR reviews een grote impact heeft op de voortgang van een team, vooral tijdens een korte hackathon. De volgende keer zal ik dezelfde aanpak hanteren.</p>
+<details>
+<summary>Feedback gegeven</summary>
+<ul>
+<li><a href="https://github.com/Nayomekaia/Hackathon/pull/41">PR 41</a></li>
+<li><a href="https://github.com/Nayomekaia/Hackathon/pull/40">PR 40</a></li>
+<li><a href="https://github.com/Nayomekaia/Hackathon/pull/38">PR 38</a></li>
+<li><a href="https://github.com/Nayomekaia/Hackathon/pull/36">PR 36</a></li>
+<li><a href="https://github.com/Nayomekaia/Hackathon/pull/33">PR 33</a></li>
+<li><a href="https://github.com/Nayomekaia/Hackathon/pull/8">PR 8</a></li>
+<li><a href="https://github.com/Nayomekaia/Hackathon/pull/15">PR 15</a></li>
+<li><a href="https://github.com/Nayomekaia/Hackathon/pull/17">PR 17</a></li>
+</ul>
+<p><strong>image versie van PR's</strong></p>
+<details>
+<summary>PR review 1</summary>
+<p><img src="https://github.com/user-attachments/assets/425849bc-5361-4928-b666-1485633b10e0" alt="422-pr-review-1"></p>
+</details>
+<details>
+<summary>PR review 2</summary>
+<p><img src="https://github.com/user-attachments/assets/dc30de38-1890-404f-8dbf-ab8d968cb358" alt="422-pr-review-2"></p>
+</details>
+<details>
+<summary>PR review 3</summary>
+<p><img src="https://github.com/user-attachments/assets/9eca08f7-fbf0-4674-adb1-bed06ee53f63" alt="422-pr-review-3"></p>
+</details>
+<details>
+<summary>PR review 4</summary>
+<p><img src="https://github.com/user-attachments/assets/d61c0521-58a1-4e64-8564-8552ac9d7406" alt="422-pr-review-4"></p>
+</details>
+<details>
+<summary>PR review 5</summary>
+<p><img src="https://github.com/user-attachments/assets/6ff544fb-4f17-43af-8200-18f84c8c109b" alt="422-pr-review-5"></p>
+</details>
+<details>
+<summary>PR review 6</summary>
+<p><img src="https://github.com/user-attachments/assets/86586123-a7eb-4e31-a4e9-ef4fc672ccc5" alt="422-pr-review-6"></p>
+</details>
+<details>
+<summary>PR review 7</summary>
+<p><img src="https://github.com/user-attachments/assets/393ba3ab-d1ca-4a19-b907-ce37529cc005" alt="422-pr-review-7"></p>
+</details>
+<details>
+<summary>PR review 8</summary>
+<p><img src="https://github.com/user-attachments/assets/82761faf-add1-4201-be47-ad66e4471783" alt="422-pr-review-8"></p>
+</details>
+</details>
+<details>
+<summary>Feedback ontvangen en verwerkt</summary>
+<ul>
+<li><a href="https://github.com/Nayomekaia/Hackathon/pull/39">PR 39</a></li>
+<li><a href="https://github.com/Nayomekaia/Hackathon/pull/13">PR 13</a></li>
+</ul>
+<details>
+<summary>PR feedback verwerkt 1</summary>
+<p><img src="https://github.com/user-attachments/assets/898028ad-1278-4e4b-847b-c2f487e704b8" alt="422-pr-feedback-verwerkt-1"></p>
+</details>
+<details>
+<summary>PR feedback verwerkt 2</summary>
+<p><img src="https://github.com/user-attachments/assets/6116c8e8-204b-4cc1-82da-d3f3ba93c809" alt="422-pr-feedback-verwerkt-2"></p>
+</details>
+</details>
+</details>
+<hr>
+<h3 id="4-2-3-houdt-rekening-met-diversiteit-binnen-teams-en-handelt-respectvol-naar-anderen">4.2.3 Houdt rekening met diversiteit binnen teams en handelt respectvol naar anderen.</h3>
+<blockquote>
+<p>mentor programma</p>
+</blockquote>
+<hr>
+<h3 id="teamgenoot-begeleiden-tijdens-python-opdracht-2">Teamgenoot begeleiden tijdens Python opdracht</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Tijdens een Python teamopdracht voor mijn cybersecurity minor merkte ik dat mijn teamgenoot Muazma moeite had met mijn code begrijpen. Ze riep functies aan in bestanden zonder deze te importeren, en begreep niet wat het verschil was tussen zelfgemaakte functies en functies uit imports. Zo werkte bijvoorbeeld <code>time.time()</code> in één file maar niet in een andere, omdat die geen <code>import time</code> had.</p>
+<p><strong>Taak (T)</strong>
+Omdat het een teamopdracht was en ik zag dat ze de stof niet begreep, voelde ik me verantwoordelijk om het haar uit te leggen zodat we samen verder konden werken.</p>
+<p><strong>Actie (A)</strong>
+Ik ben samen met haar opnieuw begonnen met coderen en liet haar zien hoe ik documentatie en voorbeelden opzocht. Toen ik merkte dat ze functies probeerde aan te roepen die alleen op mijn laptop bestonden, begreep ik dat ze de Python basis nog niet volledig begreep. Ik adviseerde haar om alles in één file te houden met gerelateerde code bij elkaar, zodat ze de code beter kon overzien en begrijpen.</p>
+<p><strong>Resultaat (R)</strong>
+Uiteindelijk kon Muazma zelfstandig 3 functionaliteiten schrijven en deze uitleggen tijdens het aftekenen.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat ik zelf gewend ben code op te splitsen in functies en bestanden voor meer overzicht, maar dat dit juist onoverzichtelijk is voor iemand die Python en programmeren nog niet goed begrijpt. De volgende keer zal ik eerder rekening houden met het niveau van mijn teamgenoot bij het bepalen van de codestructuur.</p>
+<p>bewijs:</p>
+<ul>
+<li><a href="https://github.com/vsheo/Minor-AD-CS-blok-3/tree/main/pythonTelegramBot">mijn code op github</a></li>
+<li>haar versie van dezelfde code op github</li>
+</ul>
+</details>
+staat ook bij 4.2.1
+<hr>
+<h2 id="communiceren">Communiceren</h2>
+<h3 id="4-3-1-betrekt-gesprekspartners-luistert-vat-samen-verifieert-en-vraagt-door-tot-een-boodschap-helder-is">4.3.1 Betrekt gesprekspartners, luistert, vat samen, verifieert en vraagt door tot een boodschap helder is.</h3>
+<blockquote>
+<p>sprint review, contact met de opdracht gever en hoe je met die feedback omgaat</p>
+</blockquote>
+<hr>
+<h3 id="database-feedback-vragen-bij-fdnd-agency">Database feedback vragen bij FDND Agency</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Voor mijn eigen project Arkaive had ik een database opgezet in Supabase. Omdat ik tijdens deze periode een minor volgde had ik niemand in mijn directe omgeving om feedback op mijn database te vragen. Op een vrijdag ging ik naar FDND Agency om te kijken of ik iemand kon vinden die feedback kon geven.</p>
+<p><strong>Taak (T)</strong>
+Ik wilde weten of mijn database opzet correct was voordat ik verder ging met het project, zodat ik niet op een verkeerd fundament verder zou bouwen.</p>
+<p><strong>Actie (A)</strong>
+Ik legde eerst het Arkaive project uit aan Justus en Joost en liet mijn designs zien. Daarna liet ik zien hoe ik van een sitemap naar een datamodel en vervolgens naar een dataschema was gekomen. Justus gaf aan dat de <code>author_handle</code> een onnodige secundaire koppeling was tussen de article en author tabel, omdat <code>author_id</code> al voldoende is. Hij noemde dat ik een SQL LEFT JOIN kon gebruiken om de <code>author_handle</code> toch op te halen. Omdat ik niet wist wat een LEFT JOIN was, vroeg ik Justus dit verder uit te leggen. Ik zocht daarna een voorbeeld op internet op en Justus bevestigde dat dit een goede uitleg was. Omdat ik FastAPI gebruik, gaf Justus aan dat ik dit via Python moest aanpakken in plaats van puur SQL. Dit zette me aan het denken over wat ik nog meer met SQL kon doen, waardoor ik ontdekte dat ik data in tabellen kon aanpassen via de Supabase SQL editor. Vervolgens onderzocht ik of ik de slug via SQL kon laten genereren en limieten kon instellen op de varchars. Dit heb ik uiteindelijk ook geïmplementeerd via SQL queries in de Supabase SQL editor, zodat de data in de kolommen correct wordt opgeslagen. Alle feedback en vervolgvragen heb ik gedocumenteerd en als nieuwe issues aangemaakt.</p>
+<p><a href="https://www.figma.com/design/qY60q86fxdFeRO5ZMdGyJt/Designs?node-id=0-1&amp;t=3YxWAFeNNKYVjEm6-1">Arkaive Hi-Fi in figma</a></p>
+<details>
+<summary>Arkaive hifi Figma</summary>
+<p><img src="https://github.com/user-attachments/assets/31c95873-f637-48aa-9368-537b7c0560f0" alt="431-arkaive-hifi-figma"></p>
+</details>
+<p><a href="https://github.com/vsheo/Arkaive/issues/26">data model issue</a></p>
+<details>
+<summary>Data model</summary>
+<p><img src="https://github.com/user-attachments/assets/4ad64f37-3b8c-4f5f-8ca6-a09dfe348f79" alt="Image"></p>
+</details>
+<p><a href="https://github.com/vsheo/Arkaive/issues/27">Data model to SQL issue</a></p>
+<details>
+<summary>Data schema</summary>
+<p><img src="https://github.com/user-attachments/assets/e8072782-2e34-4459-9613-19df2a0a2adb" alt="431-data-schema"></p>
+</details>
+<details>
+<summary>Docent feedback op database</summary>
+<p><img src="https://github.com/user-attachments/assets/cf5b453d-e89f-4057-a1a5-091f700005fb" alt="431-docent-feedback-database"></p>
+</details>
+<p><strong>Resultaat (R)</strong>
+Ik heb nu een database waarop ik kan vertrouwen en die goed zal werken als fundament voor het verdere project.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat koppelingen tussen tabellen standaard via één foreign key verlopen, en dat je extra velden uit een andere tabel kunt ophalen via SQL in plaats van een extra koppeling te leggen. Daarnaast heb ik ontdekt dat je SQL ook kunnen gebruiken om instellingen op je tabellen te plaatsen, zoals limieten op kolommen of het automatisch genereren van slugs. De volgende keer zal ik zeker weer bewust feedback vragen, ook als dat betekent dat ik daar extra moeite voor moet doen.</p>
+</details>
+ook voor 4.3.2 omdat ik eerst heb zitten uitleggen wat mijn project was. en wat ik tot nu toe had in designs
+<hr>
+<p>hackathon samen barain strom issue</p>
+<hr>
+<h3 id="4-3-2-presenteert-en-onderbouwt-op-overtuigende-wijze-ontwerpkeuzes-eigen-ideeen-en-producten-passend-bij-het-publiek">4.3.2 Presenteert en onderbouwt op overtuigende wijze ontwerpkeuzes, eigen ideeën en producten passend bij het publiek.</h3>
+<blockquote>
+<p>technische docs<br>
+alles wat je hebt gepresenteerd tijdens de opleiding. mooiste, aan verschillende typen doelgroepen presenteren<br>
+sprint review voorbereiding<br>
+expert review hoe je daar hebt gepresenteerd</p>
+</blockquote>
+<hr>
+<h3 id="weekly-hack-presentatie-firefox-148">Weekly hack presentatie: Firefox 148</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Tijdens mijn cybersecurity minor was er wekelijks een "Weekly Hack" waarbij iedereen een PowerPoint presentatie moest voorbereiden. Op maandag werd willekeurig gekozen wie er die week mocht presenteren. Het publiek bestond uit medestudenten en docenten cybersecurity.</p>
+<p><strong>Taak (T)</strong>
+De opdracht was om elke week een presentatie voorbereid te hebben. Ik zocht bewust een onderwerp dat voor mij persoonlijk ook interessant was.</p>
+<p><strong>Actie (A)</strong>
+Ik vond het onderwerp op security.nl: Firefox 148 met de nieuwe Sanitizer API en opties om AI-functies uit te zetten. De Sanitizer API biedt betere bescherming tegen XSS-aanvallen, wat directe relevantie heeft voor cybersecurity. De AI killswitch geeft gebruikers de mogelijkheid om AI-functies in de browser uit te zetten. Om me goed voor te bereiden maakte ik een speaker notes bestand met per slide de punten en tekst die ik moest aanhalen, zodat ik de presentatie goed kon structureren en niet vergat wat ik wilde zeggen.</p>
+<p><strong>Resultaat (R)</strong>
+De presentatie verliep goed. De docenten vonden het een passend onderwerp voor mijn studie FDND, omdat het raakvlakken had met zowel cybersecurity als frontend development.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd hoe ik relevante onderwerpen kan opzoeken, een PowerPoint presentatie kan opbouwen en me kan voorbereiden met speaker notes. De volgende keer zal ik dezelfde aanpak hanteren, omdat de speaker notes me hielpen om gestructureerd te presenteren.</p>
+</details>
+<p><a href="https://github.com/vsheo/Minor-AD-CS-blok-3/issues/23">github issue waar ik weekly hacks heb bijgehouden</a><br>
+<a href="https://github.com/vsheo/Minor-AD-CS-blok-3/tree/main/road-to-young-profesional/weekly-hack-w1">weekly hack 1</a>
+<a href="https://github.com/vsheo/Minor-AD-CS-blok-3/tree/main/road-to-young-profesional/weekly-hack-w3">weekly hack 2</a>
+<a href="https://github.com/vsheo/Minor-AD-CS-blok-3/tree/main/road-to-young-profesional/weekly-hack-w5">weekly hack 3 - deze gepresenteerd</a>
+<a href="https://github.com/vsheo/Minor-AD-CS-blok-3/tree/main/road-to-young-profesional/weekly-hack-w6">weekly hack 4</a></p>
+<p>weekly hacks pdf files uploaden in portflow</p>
+<hr>
+<h3 id="4-3-3-documenteert-op-professionele-wijze-en-bespreekt-voortgang-met-belanghebbenden">4.3.3 Documenteert op professionele wijze en bespreekt voortgang met belanghebbenden.</h3>
+<blockquote>
+<p>pull request maybe retrospect<br>
+commit messages, pull requests en issues<br>
+readme contibuting en hand over ook</p>
+</blockquote>
+<hr>
+<h3 id="documentatie-bijhouden-voor-arkaive">Documentatie bijhouden voor Arkaive</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Voor mijn eigen project Arkaive werkte ik onregelmatig, omdat mijn aandacht voornamelijk bij mijn cybersecurity minor lag. Hierdoor was het belangrijk om goed bij te houden hoe het project was opgezet.</p>
+<p><strong>Taak (T)</strong>
+Ik wilde voorkomen dat ik op een gegeven moment veel moest documenteren en alles opnieuw moest uitzoeken hoe het precies werkte. Daarom koos ik ervoor om de documentatie vanaf het begin bij te houden.</p>
+<p><strong>Actie (A)</strong>
+Ik maakte gelijk een docs folder aan in de repository. Het eerste dat erin kwam was een workflow voor de frontend. Daarna voegde ik documentatie toe over de GitHub issue templates en waarvoor elke template bedoeld is. Naarmate het project groeide hield ik de docs up-to-date, zoals documentatie over hoe de database in Supabase werkt en hoe de eigen API, fastAPI, in een tweede repository de data ophaalt en verstuurt naar de frontend.</p>
+<ul>
+<li><a href="https://github.com/vsheo/Arkaive/tree/main/docs">docs folder</a>
+<ul>
+<li><a href="https://github.com/vsheo/Arkaive/blob/main/docs/docs-overview.md">docs overzicht</a></li>
+<li><a href="https://github.com/vsheo/Arkaive/blob/main/docs/workflow/project-structure-frontend.md">Project Structure - Frontend</a></li>
+<li><a href="https://github.com/vsheo/Arkaive/blob/main/docs/workflow/project-structure-backend.md">Project Structure - Backend</a></li>
+<li><a href="https://github.com/vsheo/Arkaive/tree/main/docs/database">Database</a>
+<ul>
+<li>
+<details>
+<summary>New issue maken</summary>
+<p><a href="https://github.com/vsheo/Arkaive/blob/main/docs/database/datamodel.md">Datamodel</a><br>
+<img src="https://github.com/user-attachments/assets/4ad64f37-3b8c-4f5f-8ca6-a09dfe348f79" alt="433-datamodel"><br>
+<a href="https://github.com/vsheo/Arkaive/blob/main/docs/database/schema.md">Schema</a><br>
+<img src="https://github.com/user-attachments/assets/00218940-8e48-4da4-94b6-5cd3751efed0" alt="433-data-schema"></p>
+</details>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>.<a href="https://github.com/vsheo/Arkaive/tree/main/.github/ISSUE_TEMPLATE">github issue templates</a>
+<ul>
+<li>
+<details>
+  <summary>New issue maken</summary>
+<p><img src="https://github.com/user-attachments/assets/882f6a69-a9b1-4995-bfa5-23c4077d076c" alt="433-new-issue-maken"></p>
+</details>
+</li>
+</ul>
+</li>
+</ul>
+<p><strong>Resultaat (R)</strong>
+Door de documentatie regelmatig bij te houden kan ik makkelijk teruglezen wat mijn eigen afspraken en werkwijze waren. Dit hielp me om consistentie te behouden in het project, ondanks dat ik er niet regelmatig aan werkte.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat documentatie goed bijhouden makkelijker is dan alles op het laatste moment verzamelen, wat ik voor een ander project wel moest doen (designing for recognition). Ook heb ik ontdekt dat documenteren eigenlijk al begint in de issues, want daar kan ik teruglezen wat ik gedaan heb en waarom. Als ik dat goed bijhoud, is het snel over te zetten naar officiële documentatie.</p>
+<p>In issues bijhouden wat ik doe:<br>
+<a href="https://github.com/vsheo/Arkaive/issues/26">site map structure and data models</a></p>
+<details>
+<summary>screenshot versie: Datamodel issue volledig</summary>
+<p><img src="https://github.com/user-attachments/assets/87eefcca-7069-481e-88fc-625f3dd51b4d" alt="433-datamodel-issue-volledig"></p>
+</details>
+<p><a href="https://github.com/vsheo/Arkaive/issues/27">Data model to SQL</a></p>
+<details>
+<summary>screenshot versie: Data schema issue volledig</summary>
+<p><img src="https://github.com/user-attachments/assets/75308eae-5803-4283-a330-f1a899f79bb0" alt="433-data-schema-issue-volledig"></p>
+</details>
+</details>
+<hr>
+<p>Extra:</p>
+<ul>
+<li>minor projectboard met bijgehouden issues</li>
+<li>hackathon PR</li>
+</ul>
+<hr>
+<h2 id="probleemoplossend-vermogen">Probleemoplossend vermogen</h2>
+<h3 id="4-4-1-analyseert-een-vraag-signaleert-knelpunten-kiest-onderbouwd-oplossingsrichting-en-valideert-resultaten">4.4.1 Analyseert een vraag, signaleert knelpunten, kiest onderbouwd oplossingsrichting en valideert resultaten.</h3>
+<blockquote>
+<p>user stories, filter component, coding spike<br>
+gaat om knel punten die je tegen komt. hoe je met de team contact op neemt en hoe je daarmee omgaat<br>
+je stappen plan die je standaard neemt<br>
+star reflectie</p>
+</blockquote>
+<hr>
+<h3 id="issue-templates-als-plan-van-aanpak-voor-arkaive">Issue templates als plan van aanpak voor Arkaive</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Voor mijn eigen project Arkaive werkte ik onregelmatig vanwege mijn cybersecurity minor. Hierdoor was het belangrijk dat ik bij het oppakken van een nieuw idee al goed had nagedacht over de aanpak.</p>
+<p><strong>Taak (T)</strong>
+Ik wilde issue templates schrijven die me dwingen vooruit te denken, zodat ik makkelijk kon terugkomen op mijn oude gedachten ook als ik een tijdje niet aan het project had gewerkt.</p>
+<p><strong>Actie (A)</strong>
+Ik schreef issue templates met velden zoals een user story, problem, desired solution, dependencies, acceptance criteria en taken. Hierdoor was ik op het moment dat ik een issue aanmaakte al veel verder aan het nadenken over hoe ik het zou uitwerken. Zo werkte ik bijvoorbeeld voor de CRUD endpoints al uit welke GET, POST, PUT en DELETE routes er nodig waren, welke dependencies er waren en aan welke criteria het moest voldoen voordat het als klaar werd beschouwd.</p>
+<details>
+<summary>[Issue templates](https://github.com/vsheo/Arkaive/tree/main/.github/ISSUE_TEMPLATE)</summary>
+<p><img src="https://github.com/user-attachments/assets/a1d0b250-93ec-4d71-a89e-eebac75ffba3" alt="441-issue-temp-epic">
+<img src="https://github.com/user-attachments/assets/e85e53aa-ad76-4579-9e65-56c39ea85e44" alt="441-issue-temp-feedback">
+<img src="https://github.com/user-attachments/assets/c4e21b6f-d09c-48ab-aeca-f27b78bfc9fe" alt="441-issue-temp-task">
+<img src="https://github.com/user-attachments/assets/10f9d867-df77-4aff-9a66-b815824fbe66" alt="441-issue-temp-user-story">
+<img src="https://github.com/user-attachments/assets/82b7ee16-38e3-4ec4-bc14-737af40ee55a" alt="441-issue-temp-documentatie"></p>
+</details>
+<details>
+<summary>[Uitgeschreven issue](https://github.com/vsheo/Arkaive-FastAPI/issues/2)</summary>
+<p><img src="https://github.com/user-attachments/assets/49cfc042-1e93-4cdb-abf7-0895cd0010f2" alt="441-uitgeschreven-issue"></p>
+</details>
+<p><strong>Resultaat (R)</strong>
+De templates leverden duidelijke issues op die me herinnerden aan wat ik precies wilde bouwen. Daarnaast hielpen de acceptance criteria me om te controleren of ik echt klaar was. Meerdere keren dacht ik dat ik klaar was, maar zag ik bij het nalezen nog één of twee punten die ik nog niet had afgerond.</p>
+<p><strong>Reflectie (R)</strong>
+Ik zal zeker doorgaan met het gebruiken van issue templates. Ik wil wel proberen om de templates korter te maken, omdat ik nu niet uitkijk naar het schrijven van een issue omdat ik weet dat het veel tijd zal kosten.</p>
+</details>
+<hr>
+<h3 id="windows-gebruiker-aanmaken-via-python-en-telegram-bot">Windows gebruiker aanmaken via Python en Telegram bot</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Tijdens mijn cybersecurity minor kreeg ik de opdracht om een Python script te schrijven dat automatisch een Windows-gebruiker aanmaakt en dit te koppelen aan de Telegram bot die ik samen met mijn teamgenoot bouwde.</p>
+<p><strong>Taak (T)</strong>
+Mijn verantwoordelijkheid was om een werkende functie te schrijven waarmee via een slash command in Telegram een nieuwe Windows-gebruiker aangemaakt kon worden.</p>
+<p><strong>Actie (A)</strong>
+Ik begon met onderzoeken welke technieken beschikbaar waren om een Windows gebruiker aan te maken. Ik koos voor PowerShell via de bestaande <code>run_powershell_command()</code> functie die ik al had geschreven. Tijdens het uitproberen stuitte ik op twee knelpunten:</p>
+<ol>
+<li>Een nieuw aangemaakte gebruiker verscheen niet in het inlogscherm totdat ik ontdekte dat de gebruiker aan een groep toegevoegd moest worden via <code>Add-LocalGroupMember</code>.</li>
+<li>Omdat ik <code>run_powershell_command()</code> drie keer aanriep voor het instellen van het wachtwoord, aanmaken van de gebruiker en toevoegen aan een groep, werden drie aparte terminals geopend. Hierdoor kon het wachtwoord niet doorgegeven worden aan de volgende stap.</li>
+</ol>
+<p>Ik loste dit op door de drie PowerShell commands te chainen met <code>;</code>, zodat ze als één command in één terminal werden uitgevoerd.</p>
+<details>
+<summary>Uitgeschreven issue</summary>
+<p><img src="https://github.com/user-attachments/assets/a8fac75d-e32c-4335-98f9-0bae165c2536" alt="441-uitgeschreven-issue"></p>
+</details>
+<p><strong>Resultaat (R)</strong>
+De functie werkte volledig via de Telegram bot. Een gebruiker kon via een slash command een nieuwe Windows-gebruiker aanmaken, inclusief wachtwoord en groepslidmaatschap. De functie werd afgetekend en goedgekeurd.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat het belangrijk is om stap voor stap te testen en knelpunten te documenteren, zodat je gericht naar een oplossing kunt zoeken. Het chaining principe voor PowerShell commands was voor mij nieuw, maar bleek een elegante oplossing voor het probleem van meerdere terminalvensters.</p>
+<p><a href="https://github.com/vsheo/Minor-AD-CS-blok-3/issues/35">volledige issue</a></p>
+</details>
+<hr>
+<p>Extra:</p>
+<ul>
+<li><a href="https://github.com/vsheo/Minor-AD-CS-blok-3/issues/21">python telegram API</a></li>
+<li><a href="https://github.com/vsheo/Minor-AD-CS-blok-3/issues/20">windows defender uitzetten</a>
+<ul>
+<li>laten beide ook zien hoe ik de vraag analyseer en hoe ik eerst voorbeelden en documentatie opzoek voordat ik begin te werken</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="4-4-2-schetst-om-gedachten-en-processen-bespreekbaar-te-maken-abstracte-begrippen-over-te-brengen-en-de-oplossingsrichting-inzichtelijk-te-maken">4.4.2 Schetst om gedachten en processen bespreekbaar te maken, abstracte begrippen over te brengen en de oplossingsrichting inzichtelijk te maken.</h3>
+<blockquote>
+<p>schetsen en redigns zoeken coding spike issues en filter figma</p>
+</blockquote>
+<hr>
+<h3 id="designs-maken-voor-arkaive">Designs maken voor Arkaive</h3>
+<details>
+<summary>STARR</summary>
+**Situatie (S)**
+Voor mijn eigen project Arkaive moest ik designs maken voordat ik kon beginnen met bouwen.
+<p><strong>Taak (T)</strong>
+Het doel was om goede designs te maken die ik pixel perfect kon overzetten naar code.</p>
+<p><strong>Actie (A)</strong>
+Ik begon met schetsen op papier, daarna maakte ik lofi's en wireframes in Figma en als laatste hifi designs, ook in Figma. Tijdens de lofi en wireframes merkte ik dat ik moeite had met Figma, iets waar ik mezelf al vaker had voorgenomen om het te leren. Dit keer besloot ik sneller door te gaan naar de hifi fase en daar meer tijd aan te besteden, zodat ik Figma actief kon leren en toepassen tijdens het maken van de uiteindelijke designs. De hifi designs heb ik later ook gebruikt om Justus en Joost snel te laten begrijpen wat ik aan het bouwen was, voordat ik feedback vroeg op mijn database.</p>
+<details>
+<summary>[Lofi schetsen](https://github.com/vsheo/Arkaive/issues/13)</summary>
+<p><img src="https://github.com/user-attachments/assets/41d82ffc-47bd-4f53-8ddc-fc689cfda09a" alt="422-lofi-schetsen"></p>
+</details>
+<details>
+<summary>[Lofi wireframes](https://github.com/vsheo/Arkaive/issues/19)</summary>
+<p><img src="https://github.com/user-attachments/assets/f5b4bf21-6f21-4399-afaa-bd1666bb8b97" alt="442-lofi-wireframes"></p>
+</details>
+<details>
+<summary>[Figma component design](https://github.com/vsheo/Arkaive/issues/16)</summary>
+<p><img src="https://github.com/user-attachments/assets/01fdffcd-1ce2-4bf3-becc-814c20bb7b71" alt="422-figma-component-design"></p>
+</details>
+<p><strong>Resultaat (R)</strong>
+De uiteindelijke designs zien er veel beter uit dan voorheen. Ze zijn ook goed opgebouwd, waardoor ik ze makkelijk kan aanpassen en verschillende prototypes kan testen. Ik kan nu Figma gebruiken, maar ik merk dat ik moeite heb met het bedenken van ideeën en layouts voor het designen zelf en het zichtbaar maken van ideeën in designs.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd hoe ik Figma moet gebruiken, maar er is nog veel dat ik niet weet. Ik heb nu wel een goede basis om verder op te bouwen. Voortaan zal ik Figma regelmatiger gebruiken om mijn skils verder uit te bouwen en meer functionaliteiten ontdekken.</p>
+<p><a href="https://www.figma.com/design/qY60q86fxdFeRO5ZMdGyJt/Designs?node-id=0-1&amp;t=3YxWAFeNNKYVjEm6-1">Link naar figma</a></p>
+</details>
+<hr>
+<h3 id="4-4-3-bedenkt-en-implementeert-complexe-frontend-code-en-gebruikt-daarbij-de-fundamentele-principes-van-het-web-api-s-databases-tools-en-frameworks">4.4.3 Bedenkt en implementeert complexe frontend code en gebruikt daarbij de fundamentele principes van het web, API's, databases, tools en frameworks.</h3>
+<blockquote>
+<p>verbetering op CSS colors<br>
+laat de meeste interesante code zien, laat zien waar je van alles met elkaar combineert. moet kunnen uitleggen<br>
+als gevraagd wordt voor iets soortgelijks</p>
+</blockquote>
+<hr>
+<h2 id="lerend-vermogen">Lerend vermogen</h2>
+<h3 id="4-5-1-blijft-op-de-hoogte-van-internationale-ontwikkelingen-in-het-vakgebied-omarmt-verandering-en-maakt-zelfstandig-keuzes-over-eigen-ontwikkeling">4.5.1 Blijft op de hoogte van internationale ontwikkelingen in het vakgebied, omarmt verandering en maakt zelfstandig keuzes over eigen ontwikkeling.</h3>
+<blockquote>
+<p>codepen mini projects met link naar blog waar ik zelf test
+artiekelen noemen en zeggen wat je hebt meegenomen
+onder begeleiding, wat voor type frontender ben jij. na sem 4 moet je duidelijk antwoord op kunnen geven
+CSS weekly frontend focus blogs</p>
+</blockquote>
+<hr>
+<h3 id="full-stack-development-uitproberen-met-arkaive">Full stack development uitproberen met Arkaive</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Voor mijn eigen project Arkaive besloot ik alles zelf te doen om te ervaren hoe het is om een full stack developer te zijn.</p>
+<p><strong>Taak (T)</strong>
+Ik wilde meer leren over wat een full stack developer allemaal moet kunnen doen, door het zelf uit te proberen in plaats van alleen theorie te lezen.</p>
+<p><strong>Actie (A)</strong>
+Ik heb zelf een database opgezet in Supabase, een custom API geschreven in FastAPI en zelf designs gemaakt in Figma. Daarnaast ben ik van plan om DevOps uit te proberen met Docker en Kubernetes, met als doel alles zelf te hosten op een Raspberry Pi.</p>
+<p><a href="https://github.com/vsheo/Arkaive/issues/3">sveltekit repo opgzet</a></p>
+<p><a href="https://github.com/vsheo/Arkaive/issues/21">Supabase opgezet</a></p>
+<p><a href="https://github.com/vsheo/Arkaive-FastAPI/issues/1">FastAPI repo opgezet</a></p>
+<p><a href="https://www.figma.com/design/qY60q86fxdFeRO5ZMdGyJt/Designs?node-id=0-1&amp;t=3YxWAFeNNKYVjEm6-1">figma file</a></p>
+<p><strong>Resultaat (R)</strong>
+Ik heb meer geleerd over het opzetten van databases en het schrijven van een eigen API. Daarnaast heb ik ontdekt dat ik later in het werkveld liever als frontender wil werken, omdat er zoveel is dat een full stack developer moet kennen. In een werkomgeving wil ik bezig zijn met dingen waarvan ik vertrouw dat ik ze goed kan uitvoeren. In persoonlijke projecten wil ik echter wel doorgaan met het maken van full stack websites en apps.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat full stack development veel omvat en dat het waardevol is om te weten wat er achter de schermen gebeurt, ook als je je later specialiseert als frontender. Door dit zelf uit te proberen heb ik een beter beeld gekregen van mijn eigen interesses en sterktes.</p>
+</details>
+<hr>
+<p>voor cyber security heb ik wekelijks een presentatie voorbereid, meestal nam ik een onderwerpen die recent was op security.nl. zocht ik meer erover uit en bereide ik een presentatie voor.</p>
+<h3 id="wekelijkse-voorbereiding-weekly-hack-presentaties">Wekelijkse voorbereiding Weekly Hack presentaties</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Tijdens mijn cybersecurity minor was er wekelijks een "Weekly Hack" waarbij iedereen een presentatie moest voorbereiden. Op maandag werd willekeurig gekozen wie er die week mocht presenteren.</p>
+<p><strong>Taak (T)</strong>
+De opdracht was om elke week een presentatie voorbereid te hebben over een actueel cybersecurity onderwerp.</p>
+<p><strong>Actie (A)</strong>
+Ik zocht wekelijks een recent onderwerp op security.nl, zocht daar meer informatie over op en verwerkte dit in een presentatie. Deze weken werd ik niet gekozen om te presenteren, maar ik had de presentaties wel voorbereid.</p>
+<p><strong>Resultaat (R)</strong>
+Door wekelijks een onderwerp uit te zoeken leerde ik meer over cybersecurity aanvallen en bleef ik op de hoogte van actuele kwetsbaarheden.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat het belangrijk is om het cybersecurity nieuws actief te blijven volgen. Als er een kwetsbaarheid ontdekt wordt in een systeem of tool die je gebruikt, ben je dan direct op de hoogte en kun je snel actie ondernemen.</p>
+<p>weekly hacks pdfs ook hier uploaden</p>
+</details>
+<hr>
+<p>Extra:</p>
+<ul>
+<li>networking snel leren, samenvattingen maken tot eindopdracht</li>
+<li>css functions en if</li>
+</ul>
+<hr>
+<h3 id="4-5-2-maakt-zelfstandig-nieuwe-materie-eigen-gebruikt-dit-bij-beroepstaken-deelt-ervaring-met-belanghebbenden-en-leert-van-anderen">4.5.2 Maakt zelfstandig nieuwe materie eigen, gebruikt dit bij beroepstaken, deelt ervaring met belanghebbenden en leert van anderen.</h3>
+<blockquote>
+<p>bij mentor programma issues met linkjes</p>
+</blockquote>
+<hr>
+<h3 id="project-board-opzetten-voor-arkaive">Project board opzetten voor Arkaive</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Aan het begin van het blok wilde ik het projectboard voor Arkaive goed opzetten. Tijdens een eerdere teamepdracht, Designing for Recognition, had ik meerdere dingen ontdekt die ik anders wilde doen, maar niet kon aanpassen omdat het een teamopdracht was. Zo zag ik dat er meerdere labels op een issue werden gezet, zoals "Must have" en "Should have", terwijl maar één waarde per issue logisch is. Ook had ik te laat door wat iteraties waren, waardoor ik die niet had gebruikt om per sprint bij te houden wat er gedaan was.</p>
+<p><strong>Taak (T)</strong>
+Ik wilde het projectboard goed opzetten voordat ik ermee ging werken, zodat ik er daarna niet meer over hoefde na te denken en me volledig kon focussen op het project zelf.</p>
+<p><strong>Actie (A)</strong>
+Ik zocht uit wat elk veld in GitHub issues deed, zoals priority met de MoSCoW methode, size met de Fibonacci schaal voor Planning Poker, en iteraties voor sprints. Ook zocht ik uit hoe ik kon voorkomen dat issues in een "No status" kolom terechtkwamen door de standaard workflows aan te passen. Hierdoor ontdekte ik dat ik via de workflow "Pull request linked to issue" een issue automatisch naar de Review kolom kon verplaatsen zodra een PR werd aangemaakt, zonder GitHub Actions te gebruiken. Daarnaast ontdekte ik dat door bepaalde velden correct in te vullen GitHub automatisch een burndown chart kan genereren. Omdat ik vond dat dit nuttige informatie was voor medestudenten, schreef ik hier een blog over en deelde deze in Teams.</p>
+<details>
+<summary>Arkaive projectboard</summary>
+<p><img src="https://github.com/user-attachments/assets/5c9f1e5b-10b4-46e7-b2c7-cb64ba706bdc" alt="452-arkaive-projectboard"></p>
+</details>
+<p><a href="/i-love-web/Project-Board-Workflow/">Project Board Workflow blog</a> die ik heb gedeelt in teams</p>
+<details>
+<summary>Projectboard blog</summary>
+<p><img src="https://github.com/user-attachments/assets/9751ae23-5ea2-4cb6-8885-ae2cb1599866" alt="452-projectboard-blog"></p>
+</details>
+<p><strong>Resultaat (R)</strong>
+Ik heb een goed opgezet projectboard waarmee ik gestructureerd kan werken. Issues worden automatisch in de juiste kolom geplaatst en ik kan per sprint bijhouden wat er gedaan is via iteraties.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat het loont om vooraf te investeren in een goede projectboard opzet. Door eerdere ervaringen bij Designing for Recognition wist ik al wat ik wilde verbeteren, en door dit gelijk toe te passen hoefde ik er later niet meer over na te denken.</p>
+</details>
+<hr>
+<h3 id="figma-zelfstandig-leren-en-kennis-delen-met-de-squad">Figma zelfstandig leren en kennis delen met de squad</h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+Ik vond Figma altijd lastig omdat ik niet wist hoe ik het goed moest gebruiken. Vooral wanneer een design werd aangepast moest ik die wijziging overal handmatig doorvoeren.</p>
+<p><strong>Taak (T)</strong>
+Ik besloot zelfstandig meer over Figma te leren, zodat ik efficiënter kon werken met designs en minder tijd kwijt was aan handmatige aanpassingen.</p>
+<p><strong>Actie (A)</strong>
+Ik volgde een cursus op Udemy en ontdekte twee belangrijke functies. Ten eerste components, waarmee je een component aanmaakt en varianten ervan in je designs gebruikt. Als je de hoofdcomponent aanpast, veranderen alle varianten automatisch mee. Ten tweede auto layout, dat werkt als <code>display: flex</code> in CSS, waarmee je richting, padding, margins en gaps kunt instellen zonder elementen handmatig te slepen. Ik deelde deze kennis met de squad door een post te schrijven met uitleg, voorbeeldvideo's en links naar de officiële Figma documentatie.</p>
+<details>
+<summary>Figma kennis delen</summary>
+<p><img src="https://github.com/user-attachments/assets/97171372-5803-4ace-b2b7-e1e2b0524879" alt="452-figma-kennis-delen"></p>
+</details>
+<p><a href="/i-love-web/components-in-figma/">de zelfde pots maar op github</a></p>
+<p><strong>Resultaat (R)</strong>
+Ik kan nu efficiënter werken in Figma. Door components en auto layout te gebruiken hoef ik aanpassingen nog maar op één plek door te voeren in plaats van overal handmatig.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat zelfstandig een tool leren via een cursus een goede manier is om snel vooruitgang te boeken. Door de kennis daarna te delen met de squad kon ik anderen ook helpen efficiënter te werken in Figma.</p>
+</details>
+<hr>
+<h3 id="4-5-3-kent-eigen-capaciteiten-en-beperkingen-waardeert-het-vermogen-van-anderen-maakt-dit-bespreekbaar-en-schakelt-zelfstandig-hulp-in-waar-nodig">4.5.3 Kent eigen capaciteiten en beperkingen, waardeert het vermogen van anderen, maakt dit bespreekbaar en schakelt zelfstandig hulp in waar nodig.</h3>
+<blockquote>
+<p>inschatten van je eigen niveau opzichte van alle andere studenten<br>
+waarmee ben ik bezeig wat doen anderen. wat kan ik dat andere niet kunnen. wat zet mij apart van anderen</p>
+</blockquote>
+<h3 id="stappen-zetten-richting-full-stack-development-in-sprint-19">Stappen zetten richting full stack development in sprint 19</h3>
+<h3 id="section"></h3>
+<details>
+<summary>STARR</summary>
+<p><strong>Situatie (S)</strong>
+In sprint 19 werkte ik aan mijn eigen project Arkaive en mijn cybersecurity minor. Ik had altijd het idee dat full stack developer worden heel veel zou vereisen, maar door er beter naar te kijken leek het minder ver weg dan gedacht.</p>
+<p><strong>Taak (T)</strong>
+Ik wilde mezelf nieuwe dingen leren die me dichter bij een full stack developer brengen, met als doel het minimum te beheersen dat nodig is om een volledige full stack website te kunnen bouwen en deployen.</p>
+<p><strong>Actie (A)</strong>
+Op het gebied van backend leerde ik hoe ik een database opzet en een eigen API maak om data op te halen en door te sturen naar de frontend. Tijdens de cybersecurity minor leerde ik meer over netwerken, waardoor ik denk zelf een server te kunnen opzetten en websites te kunnen deployen. Daarnaast werkte ik opnieuw met Docker, dat ik in 2022 tijdens mijn cybersecurity HBO al had geleerd maar grotendeels vergeten was. Dit refreshde ik en wil ik gebruiken om mijn Arkaive project te hosten. Frontend beheerste ik al redelijk goed, waardoor ik me kon focussen op de ontbrekende onderdelen.</p>
+<p><strong>Resultaat (R)</strong>
+Ik heb concrete stappen gezet op het gebied van databases, API development, netwerken en Docker. Hoe meer ik bezig ben, hoe duidelijker het wordt wat een full stack developer moet kunnen. Mijn doel is nu om het minimum per onderdeel te beheersen en daarna in mijn project in de vorm van issues te verdiepen. Zo wil ik bijvoorbeeld een issue maken om mijn GET routes verder uit te werken, zodat de API niet per project opnieuw gebouwd hoeft te worden maar ook op andere databases toegepast kan worden.</p>
+<p><strong>Reflectie (R)</strong>
+Ik heb geleerd dat full stack development minder overweldigend is als je het opdeelt in kleine stukken en per onderdeel het minimum leert voordat je verdiept. Door stap voor stap te werken in plaats van alles tegelijk te willen leren, maak ik meer vooruitgang.</p>
+<p>project repo's:</p>
+<ul>
+<li><a href="https://github.com/vsheo/Arkaive">Arkaive (frontend)</a></li>
+<li><a href="https://github.com/vsheo/Arkaive-FastAPI">Arkaive-FastAPI</a></li>
+<li><a href="https://supabase.com/dashboard/project/rkzefstpbxaxgnowfiqy">Supabase</a></li>
+</ul>
+</details>
+
+            </main>
+        </div>
+    
+
+</body></html>
