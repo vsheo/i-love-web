@@ -6,35 +6,91 @@
         <title>{{ title or "Rishi" }}</title>
         <link rel="stylesheet" href="/i-love-web/assets/ilw.css"/>
         <link rel="stylesheet" href="/i-love-web/assets/home.css"/>
-        <script src="{{ pathPrefix }}assets/scripts.js" defer></script>
     </head>
     <body class="neutral">
-        <header>
-            <h1>{{ title }}</h1>
-        </header>
-        <main>
-            <section class="link-container">
-                <h2>Blogs</h2>
-                <ul>
-                    <li><a href="/i-love-web/CSS-color-generator/">CSS color generator</a></li>
-                    <li><a href="/i-love-web/Prettier‐code‐formatter/">Prettier code formatter</a></li>
-                    <li><a href="/i-love-web/Living-standards-S14/">Cornershape</a></li>
-                </ul>
-            </section>
-            {% set sprints = range(13, 16) %}
-            {% for sprint in sprints %}
-                {% set collectionName = "sprint " ~ sprint %}
-                <section class="link-container">
-                    <h2>Sprint {{ sprint }}</h2>
-                    <ul>
-                        {% for post in collections[collectionName] %}
+        {% set wiki = collections.wiki %}
+
+        {# Een sectie met kaarten (blogs, svelte, spiekbrieven, ...) #}
+        {% macro cardSection(id, heading, pages, unit) %}
+            {% if pages | length > 0 %}
+                <section class="group" aria-labelledby="{{ id }}-title">
+                    <div class="group-head">
+                        <h2 id="{{ id }}-title">{{ heading }}</h2>
+                        <span class="count">{{ pages | length }} {{ unit }}</span>
+                    </div>
+                    <ul class="blog-grid">
+                        {% for page in pages %}
                             <li>
-                                <a href="/i-love-web{{ post.url }}">{{ post.data.title }}</a>
+                                <a class="blog-card" href="/i-love-web{{ page.url }}">
+                                    <span class="blog-title">{{ page.data.wiki.title }}</span>
+                                    <span class="arrow" aria-hidden="true">→</span>
+                                </a>
                             </li>
                         {% endfor %}
                     </ul>
                 </section>
-            {% endfor %}
+            {% endif %}
+        {% endmacro %}
+
+        <header class="hero">
+            <p class="eyebrow">I Love Web · Learning journal</p>
+            <h1>{{ title }}</h1>
+            <p class="intro">Blogs, sprint check-outs and notes, all in one place.</p>
+            <nav class="jump" aria-label="Sections">
+                <a href="#blogs-title">Blogs</a>
+                <a href="#svelte-title">Svelte</a>
+                <a href="#sprints-title">Sprints</a>
+                <a href="#spiekbrieven-title">Spiekbrieven</a>
+                <a href="#events-title">Events</a>
+                <a href="#notities-title">Notities</a>
+            </nav>
+        </header>
+
+        <main class="overview">
+            {{ cardSection("blogs", "Blogs", wiki.blogs, "posts") }}
+            {{ cardSection("svelte", "Svelte", wiki.svelte, "notes") }}
+
+            <section class="group" aria-labelledby="sprints-title">
+                <div class="group-head">
+                    <h2 id="sprints-title">Sprints</h2>
+                    <span class="count">{{ wiki.sprints | length }} sprints</span>
+                </div>
+                <div class="sprint-grid">
+                    {% for sprint in wiki.sprints %}
+                        <article class="sprint-card" aria-labelledby="sprint-{{ sprint.number }}">
+                            <div class="sprint-head">
+                                <h3 id="sprint-{{ sprint.number }}">
+                                    <span class="label">Sprint{% if sprint.name %} · {{ sprint.name }}{% endif %}</span>
+                                    {{ sprint.number }}
+                                </h3>
+                                {% if sprint.checkouts | length > 0 %}
+                                    <span class="count">{{ sprint.checkouts | length }} check-outs</span>
+                                {% endif %}
+                            </div>
+                            {% if sprint.checkouts | length > 0 %}
+                                <ol class="checkouts">
+                                    {% for post in sprint.checkouts %}
+                                        <li>
+                                            <a href="/i-love-web{{ post.url }}" aria-label="Sprint {{ sprint.number }}, {{ post.data.wiki.title }}" data-name="{{ post.data.wiki.title }}">{{ post.data.wiki.label or loop.index }}</a>
+                                        </li>
+                                    {% endfor %}
+                                </ol>
+                            {% endif %}
+                            {% if sprint.extra | length > 0 %}
+                                <ul class="sprint-extra">
+                                    {% for post in sprint.extra %}
+                                        <li><a href="/i-love-web{{ post.url }}">{{ post.data.wiki.title }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+
+            {{ cardSection("spiekbrieven", "Spiekbrieven", wiki.spiekbrieven, "sheets") }}
+            {{ cardSection("events", "Events", wiki.events, "days") }}
+            {{ cardSection("notities", "Notities", wiki.notities, "notes") }}
         </main>
     </body>
 </html>

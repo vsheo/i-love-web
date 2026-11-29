@@ -2,7 +2,8 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>{{ post.slug }}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ title }}</title>
         <link rel="stylesheet" href="/i-love-web/assets/ilw.css"/>
         <link rel="stylesheet" href="/i-love-web/assets/style.css"/>
         <script src="/i-love-web/assets/main.js" defer></script>
@@ -10,11 +11,21 @@
         <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
     </head>
     <body class="neutral">
-        <header>
-            {% include "nav.njk" %}
-        </header>
-        <main>
-            {{ content | safe }}
-        </main>
+        <div class="page">
+            <!-- Terugknop + inhoudsopgave blijven samen in beeld (sticky) -->
+            <div class="sidebar">
+                <p class="back">
+                    <a href="/i-love-web/"><span aria-hidden="true">←</span> Back to overview</a>
+                </p>
+                <!-- Wordt gevuld door de transform in .eleventy.js -->
+                <aside class="toc" aria-labelledby="toc-title">
+                    <p class="toc-title" id="toc-title">On this page</p>
+                    <ol></ol>
+                </aside>
+            </div>
+            <main>
+                {{ content | safe }}
+            </main>
+        </div>
     </body>
 </html>

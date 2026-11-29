@@ -1,4 +1,3 @@
-{% set sprints = range(13, 21) -%}
 <a href="/i-love-web/">Home</a>
 <!-- Hamburger menu -->
 <label class="hamburger"><input type="checkbox" id="hamburger" name="hamburger"/>
@@ -40,29 +39,47 @@
             d="M3 15h18v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2z"></path>
     </svg>
 </label>
-<!-- Sprints -->
+<!-- Alle wiki-pagina's, ingedeeld in .eleventy.js (collections.wiki) -->
+{% set wiki = collections.wiki -%}
+{% set sections = [
+    { title: "Blogs", pages: wiki.blogs },
+    { title: "Svelte", pages: wiki.svelte },
+    { title: "Spiekbrieven", pages: wiki.spiekbrieven },
+    { title: "Events", pages: wiki.events },
+    { title: "Notities", pages: wiki.notities }
+] -%}
 <nav>
     <ul class="details-container">
         <li>
             <details>
                 <summary>Blogs</summary>
                 <ul>
-                    <li><a href="/i-love-web/Prettier‐code‐formatter/">Prettier code formatter</a></li>
-                    <li><a href="/i-love-web/Living-standards-S14/">Cornershape</a></li>
+                    {% for post in wiki.blogs -%}
+                        <li><a href="/i-love-web{{ post.url }}">{{ post.data.wiki.title }}</a></li>
+                    {% endfor -%}
                 </ul>
             </details>
         </li>
-        {% for sprint in sprints -%}
-            {% set collectionName = "sprint " ~ sprint -%}
-            {% if collections[collectionName] and collections[collectionName] | length > 0 -%}
+        {% for sprint in wiki.sprints -%}
+            <li>
+                <details>
+                    <summary>Sprint {{ sprint.number }}</summary>
+                    <ul>
+                        {% for post in sprint.checkouts.concat(sprint.extra) -%}
+                            <li><a href="/i-love-web{{ post.url }}">{{ post.data.wiki.title }}</a></li>
+                        {% endfor -%}
+                    </ul>
+                </details>
+            </li>
+        {% endfor -%}
+        {% for section in sections.slice(1) -%}
+            {% if section.pages | length > 0 -%}
                 <li>
                     <details>
-                        <summary>Sprint {{ sprint }}</summary>
+                        <summary>{{ section.title }}</summary>
                         <ul>
-                            {% for post in collections[collectionName] -%}
-                                <li>
-                                    <a href="/i-love-web{{ post.url }}">{{ post.data.title }}</a>
-                                </li>
+                            {% for post in section.pages -%}
+                                <li><a href="/i-love-web{{ post.url }}">{{ post.data.wiki.title }}</a></li>
                             {% endfor -%}
                         </ul>
                     </details>
