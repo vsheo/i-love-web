@@ -68,6 +68,12 @@ header.hero {
   }
 }
 
+.group-desc {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
 .count {
   font-family: var(--mono);
   font-size: 0.8rem;
