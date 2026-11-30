@@ -18,13 +18,13 @@
                 <!-- Wordt gevuld door de transform in .eleventy.js -->
                 <aside class="toc" aria-labelledby="toc-title">
                     <p class="toc-title" id="toc-title">On this page</p>
-                    <ol><li class="toc-h1"><a href="#function-box-shadow">@function - box shadow</a></li><li class="toc-h2"><a href="#first-impressions">First Impressions</a></li><li class="toc-h2"><a href="#improvements">Improvements</a></li><li class="toc-h2"><a href="#fallback">fallback</a></li><li class="toc-h2"><a href="#conclusie">conclusie</a></li></ol>
+                    <ol><li class="toc-h1"><a href="#function-box-shadow">@function - box shadow</a></li><li class="toc-h2"><a href="#first-impressions">First Impressions</a></li><li class="toc-h2"><a href="#improvements">Improvements</a></li><li class="toc-h2"><a href="#fallback">Fallback</a></li><li class="toc-h2"><a href="#conclusion">Conclusion</a></li></ol>
                 </aside>
             </div>
             <main>
                 <h1 id="function-box-shadow">@function - box shadow</h1>
 <h2 id="first-impressions">First Impressions</h2>
-<p>I was experimenting with the new <code>@function</code> rule in CSS and realized it's a perfect tool for creating consistent box shadows. I created a simple function that accepts a color and transforms it into a shadow definition:</p>
+<p>I was experimenting with the new <code>@function</code> rule in CSS and realized it's a perfect tool for creating consistent box shadows. I created a simple function that accepts a color and turns it into a shadow definition:</p>
 <pre class="language-CSS"><code class="language-CSS">@function --custom-shadow(--color) {
 	result: 0 12px 40px var(--color);
 }
@@ -32,7 +32,7 @@
 section:nth-of-type(2) {
 	box-shadow: --custom-shadow(blue);
 }</code></pre>
-<p>Initially, I thought I could achieve the same result using standard custom properties (the "old way"):</p>
+<p>At first, I thought I could get the same result with standard custom properties (the "old way"):</p>
 <pre class="language-CSS"><code class="language-CSS">:root {
 	/* same as function but the old way */
 	--color: black;
@@ -43,10 +43,10 @@ section:nth-of-type(2) {
 section:nth-of-type(1) {
 	box-shadow: var(--custom-shadow);
 }</code></pre>
-<p>However, I quickly noticed a limitation: in this version, I cannot easily change the color on the element itself. The <code>--custom-shadow</code> variable in the <code>:root</code> is "locked" to the <code>--color</code> defined at that same level. If I redefine <code>--color</code> inside a section, the shadow doesn't update because custom properties flow from parent to child, and the root variable cannot "reach down" to see the child's local variable.</p>
-<p>The <code>@function</code> solves this because it is executed at the call site, allowing it to use the specific color provided at the element level.</p>
+<p>However, I quickly ran into a limitation: in this version, I can't easily change the color on the element itself. The <code>--custom-shadow</code> variable in <code>:root</code> is "locked" to the <code>--color</code> defined at that same level. If I redefine <code>--color</code> inside a section, the shadow doesn't update. Custom properties flow from parent to child, so the root variable can't "reach down" to see the child's local variable.</p>
+<p><code>@function</code> solves this because it runs at the call site, so it can use the specific color passed in at the element level.</p>
 <h2 id="improvements">Improvements</h2>
-<p>To avoid hardcoding colors on every element, I wanted the flexibility to control the color globally while still using the function.<br>
+<p>To avoid hardcoding colors on every element, I wanted to control the color globally while still using the function.
 I tested passing a custom property as an argument to the function:</p>
 <pre class="language-CSS"><code class="language-CSS">:root {
   --sectrion3: purple;
@@ -55,20 +55,20 @@ I tested passing a custom property as an argument to the function:</p>
 section:nth-of-type(3) {
 	box-shadow: --custom-shadow(var(--sectrion3));
 }</code></pre>
-<p>Now I can update the color in the <code>:root</code>, and the <code>@function</code> dynamically updates the shadow for every element using that variable.</p>
-<h2 id="fallback">fallback</h2>
-<p>In previous projects, I noticed that advanced colors (like those created with <a href="https://ishadeed.com/article/css-relative-colors/">Relative Color Syntax</a>) would sometimes fail to render in older browsers. To solve this, I combined the function with the <code>@property</code> rule for robust fallbacks:</p>
-<p>ik een eerder project tijdens het testen op oudere browsers zag ik dat mijn kleuren niet overal op beeld kwamen, omdat ik soms met <a href="https://ishadeed.com/article/css-relative-colors/">color function</a> lichtere en donkere kleuren aan maakte</p>
-<p>hiervoor heb ik de <a href="https://lea.verou.me/blog/2021/10/custom-properties-with-defaults/">pseudo custom private property principe</a> gebruikt als oplossing</p>
-<h2 id="conclusie">conclusie</h2>
+<p>Now I can update the color in <code>:root</code>, and the <code>@function</code> automatically updates the shadow for every element that uses that variable.</p>
+<h2 id="fallback">Fallback</h2>
+<p>In previous projects, I noticed that advanced colors (like those created with <a href="https://ishadeed.com/article/css-relative-colors/">Relative Color Syntax</a>) sometimes failed to render in older browsers. To solve this, I combined the function with the <code>@property</code> rule for robust fallbacks:</p>
+<p>In an earlier project, while testing in older browsers, I noticed that my colors didn't show up everywhere, because I sometimes used a <a href="https://ishadeed.com/article/css-relative-colors/">color function</a> to create lighter and darker colors.</p>
+<p>To solve this, I used the <a href="https://lea.verou.me/blog/2021/10/custom-properties-with-defaults/">pseudo-private custom property principle</a>.</p>
+<h2 id="conclusion">Conclusion</h2>
 <ul>
-<li>fallback voor de kleuren zoeken is waardeloos.</li>
-<li>@function veel nieuwer is dan alle kleuren die nu in CSS bestaan</li>
-<li>als @function ondersteund wordt hoef ik geen fallbacks te maken ingeval de kleur niet bestaat</li>
-<li>ik moest eigenlijk zoeken voor een fallback voor de @function</li>
-<li>wat nu de eerste section is</li>
+<li>Looking for fallbacks for the colors is pointless.</li>
+<li><code>@function</code> is much newer than all the colors that currently exist in CSS.</li>
+<li>If <code>@function</code> is supported, I don't need to create fallbacks in case a color isn't supported.</li>
+<li>What I actually needed was a fallback for <code>@function</code> itself.</li>
+<li>That is now the first section.</li>
 </ul>
-<p><a href="https://codepen.io/vrsh/pen/jEravNv?editors=0100">codepen</a></p>
+<p><a href="https://codepen.io/vrsh/pen/jEravNv?editors=0100">CodePen</a></p>
 
             </main>
         </div>
