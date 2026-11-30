@@ -11,11 +11,14 @@
         {% set wiki = collections.wiki %}
 
         {# Een sectie met kaarten (blogs, svelte, spiekbrieven, ...) #}
-        {% macro cardSection(id, heading, pages, unit) %}
+        {% macro cardSection(id, heading, pages, unit, description) %}
             {% if pages | length > 0 %}
                 <section class="group" aria-labelledby="{{ id }}-title">
                     <div class="group-head">
-                        <h2 id="{{ id }}-title">{{ heading }}</h2>
+                        <div>
+                            <h2 id="{{ id }}-title">{{ heading }}</h2>
+                            {% if description %}<p class="group-desc">{{ description }}</p>{% endif %}
+                        </div>
                         <span class="count">{{ pages | length }} {{ unit }}</span>
                     </div>
                     <ul class="blog-grid">
@@ -38,8 +41,8 @@
             <p class="intro">Blogs, sprint check-outs and notes, all in one place.</p>
             <nav class="jump" aria-label="Sections">
                 <a href="#blogs-title">Blogs</a>
-                <a href="#svelte-title">Svelte</a>
                 <a href="#sprints-title">Sprints</a>
+                <a href="#svelte-title">Svelte</a>
                 <a href="#spiekbrieven-title">Spiekbrieven</a>
                 <a href="#events-title">Events</a>
                 <a href="#notities-title">Notities</a>
@@ -47,12 +50,14 @@
         </header>
 
         <main class="overview">
-            {{ cardSection("blogs", "Blogs", wiki.blogs, "posts") }}
-            {{ cardSection("svelte", "Svelte", wiki.svelte, "notes") }}
+            {{ cardSection("blogs", "Blogs", wiki.blogs, "posts", "Blogs that I wrote") }}
 
             <section class="group" aria-labelledby="sprints-title">
                 <div class="group-head">
-                    <h2 id="sprints-title">Sprints</h2>
+                    <div>
+                        <h2 id="sprints-title">Sprints</h2>
+                        <p class="group-desc">Each sprint is three weeks of building a project for a client, with check-outs reflecting on what I did, what I learned and what I still need to do.</p>
+                    </div>
                     <span class="count">{{ wiki.sprints | length }} sprints</span>
                 </div>
                 <div class="sprint-grid">
@@ -88,7 +93,8 @@
                 </div>
             </section>
 
-            {{ cardSection("spiekbrieven", "Spiekbrieven", wiki.spiekbrieven, "sheets") }}
+            {{ cardSection("svelte", "Svelte", wiki.svelte, "notes") }}
+            {{ cardSection("spiekbrieven", "Spiekbrieven", wiki.spiekbrieven, "sheets", "Overviews of what I did during the midterms and endterms, so I could quickly find and show examples of my work during the assessments.") }}
             {{ cardSection("events", "Events", wiki.events, "days") }}
             {{ cardSection("notities", "Notities", wiki.notities, "notes") }}
         </main>
